@@ -39,9 +39,10 @@
 | 🧠 AI 모델 | 새 모델 출시·업데이트, 공개 가중치 모델, 가격·성능 변화 | GPT-6.3 Astra, Qwen4-35B-A3B |
 | 🛠️ Skills·활용법 | Claude·GPT 같은 도구를 더 잘 쓰는 법: 스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소 | Anthropic 에이전트 구성 가이드, last30days-skill, DESIGN.md |
 | 🤖 에이전트 | 에이전트 제품·기능·프레임워크·운영 기반 | async tools, Gemini minis, Meta Muse, AI 브라우저(Aside) |
+| 🌐 AI 브라우저 | AI가 들어간 브라우저(대화·요약·대신 클릭), 에이전트가 사람 대신 웹을 쓰게 하는 브라우저 기술·인프라, 기업용 브라우저 통제 | Perplexity Agent API 브라우저, Kernel |
 | 🏗️ 인프라·배포 | 온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련 | AWS AI Factories, magnitude |
 | 🔬 반도체 설계 | 반도체 설계 관점의 새 기술 전반: 칩 구조(칩렛·3D 적층·뉴로모픽 등), 새 메모리 구조(HBM·3D DRAM·NAND), 설계에 영향 주는 공정·패키징 변화(후면 전력, High-NA 등), 설계·검증용 AI와 EDA 도구, 수율·계측 데이터 분석 | Synopsys Sentaurus II, TU/e AI 에이전트 칩 설계 |
-| 🔒 보안 | AI·개발 도구 취약점, 공급망 공격(악성 패키지·모델), 데이터 유출 사례, 암호·인증 관련 변화 | 양자내성 암호 전환 권고 |
+| 🔒 보안 | Windows·Linux 서버·PC 보안 패치와 실제 공격에 쓰이는 취약점(MS 월간 정기 업데이트, 커널·glibc·OpenSSH 등), 사내 인프라(웹서버·메일·AD·가상화·VPN·네트워크 장비) 취약점, AI·개발 도구 취약점, 공급망 공격, 데이터 유출, 암호·인증 변화 | MS 12월 정기 업데이트, NemesIIS, glibc 권한 상승 |
 | 📌 기타 | 정책·투자 흐름 중 사내에 영향 있는 것 | |
 
 - 모든 항목은 분류 하나에만 넣음
@@ -61,7 +62,8 @@
 | 한국어 | GeekNews(news.hada.io) | HN 위주 요약 |
 | 돈 흐름 | TechCrunch 등 투자·매출 뉴스 | 진짜 크는 곳인지 확인용 |
 | 반도체 설계 | Synopsys·Cadence·Siemens EDA 블로그, 주요 반도체 회사·파운드리·메모리 회사 발표, 학회(IEDM 12월·ISSCC 2월·VLSI 6월·DAC 6~7월·Hot Chips 8월), SemiAnalysis, Tom's Hardware 반도체, arXiv(cs.AR) | 🔬 분류용 |
-| 보안 | GitHub Security Advisories, 주요 보안 뉴스 | 🔒 분류용 |
+| 보안 | MSRC(Microsoft Security Update Guide), CISA KEV, 배포판 보안 공지(Red Hat·Ubuntu·Debian), BleepingComputer, The Hacker News, Krebs on Security, SANS ISC, 보안 회사 블로그(Tenable·Huntress 등), GitHub Security Advisories | 🔒 분류용 |
+| AI 브라우저 | Chrome·Edge·Comet·Dia·Opera 등 브라우저 공식 블로그, 에이전트 회사 API 발표, Product Hunt | 🌐 분류용 |
 
 참고: GitHub 주간 추이는 trendshift.io, ossinsight.io/trending/ai 같은 곳이 정리를 잘 해둠
 
@@ -81,7 +83,8 @@
 | 새 제품 종류 | 전에 없던 종류의 제품·기능 (예: 능동형 에이전트, 하루 단위 장시간 작업) |
 | 빠르게 크는 숫자 | GitHub 하루 +1,000 스타 이상 또는 주간 Trending 상위 / HN 첫 페이지 300점 이상 / 투자 1,000만 달러 이상을 2곳 이상이 보도 |
 | 🔬 반도체 설계 | 주요 회사의 새 칩·메모리 구조나 공정·패키징 기술 발표, 주요 학회의 눈에 띄는 논문, 칩 설계 AI·EDA 발표, 주목받는 오픈소스 (이 분야는 AI 뉴스에 묻히기 쉬워서 조금 느슨하게) |
-| 🔒 보안 | 널리 쓰는 AI·개발 도구의 심각한 취약점(CVSS 9 이상), 공급망 공격, 정부·대형 기관 권고 |
+| 🔒 보안 | 사내에서 쓸 법한 소프트웨어(Windows·Windows Server·Exchange·IIS·AD·리눅스 커널·glibc·OpenSSH·sudo·가상화·VPN·네트워크 장비·AI·개발 도구)의 ① 실제 악용 중(CISA KEV 등재·벤더가 악용 확인) ② CVSS 9 이상 ③ 긴급(out-of-band) 패치 중 하나. MS 월간 정기 업데이트(매달 둘째 화요일)는 매달 요약해서 넣음. 정부·대형 기관 권고, 공급망 공격도 포함. 보안 항목은 "어떻게 조치하나"(확인 명령·패치 버전·임시 조치)가 필수 |
+| 🌐 AI 브라우저 | 대형 회사의 AI 브라우저 기능 출시, 새 AI 브라우저 정식 출시, 에이전트용 브라우저 기술·인프라 발표, 1,000만 달러 이상 투자 |
 
 **③ 빼는 것**
 - 최근 14일 안에 이미 다룬 것 (큰 새 소식이면 "이어서 커지고 있는 것"으로)
@@ -109,6 +112,8 @@
 ### 🛠️ Skills·활용법
 (같은 표)
 ### 🤖 에이전트
+(같은 표)
+### 🌐 AI 브라우저
 (같은 표)
 ### 🏗️ 인프라·배포
 (같은 표)

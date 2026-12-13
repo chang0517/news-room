@@ -6,7 +6,7 @@
   },
   "publishedAt": "2026-12-13T10:00:00Z",
   "quiet": false,
-  "summary": "'알아서 챙기는 AI'가 정식으로 열리고, 칩 설계에서도 에이전트가 몇 달짜리 검증을 몇 시간으로 줄임.",
+  "summary": "'알아서 챙기는 AI'가 정식으로 열린 날. 칩 설계 에이전트가 검증을 몇 시간으로 줄였고, IIS 웹서버엔 긴급 패치가 나옴.",
   "top3": [
     {
       "category": "agent",
@@ -14,14 +14,14 @@
       "line": "메일·일정 보고 먼저 일 챙기는 에이전트, 150개국 정식"
     },
     {
-      "category": "semi",
-      "name": "TU/e AI 에이전트 칩 설계",
-      "line": "내부 서버 + 공개 모델로 칩 설계, 재검증 몇 달 → 3시간"
+      "category": "security",
+      "name": "IIS 웹서버 취약점 2건 (NemesIIS + 긴급 패치)",
+      "line": "로그인 없이 서버 장악, 둘 다 실제 공격 중"
     },
     {
       "category": "semi",
-      "name": "Synopsys Sentaurus II",
-      "line": "공정 시뮬레이션에 에이전트, 결과까지 최대 10배 빠름"
+      "name": "TU/e AI 에이전트 칩 설계",
+      "line": "내부 서버 + 공개 모델로 칩 설계, 재검증 몇 달 → 3시간"
     }
   ],
   "sections": {
@@ -116,6 +116,101 @@
               "title": "Anthropic takes Claude Duet out of research preview",
               "url": "https://letsdatascience.com/news/anthropic-takes-claude-duet-out-of-research-preview-295b501b",
               "site": "Let's Data Science"
+            }
+          ]
+        }
+      }
+    ],
+    "browser": [
+      {
+        "name": "Perplexity Agent API 브라우저",
+        "org": "Perplexity",
+        "date": "12/10",
+        "what": "개발자용 에이전트 API에 진짜 크롬 계열(Chromium) 브라우저를 붙임. 에이전트가 짧은 스크립트로 페이지를 열고 클릭·입력·다운로드까지. 검색으로 못 읽는 로그인·폼 뒤 페이지도 처리",
+        "signals": [
+          "BU Bench 75.1% (회사 발표)"
+        ],
+        "idea": "사내 웹 시스템(결재·포털) 반복 작업을 에이전트가 브라우저로 처리하는 구조 참고",
+        "build": {
+          "how": "구조는 구현 가능: Playwright 같은 헤드리스 브라우저를 에이전트 도구로 연결",
+          "difficulty": "중",
+          "airgap": "가능",
+          "airgapNote": "사내 모델 + 사내 브라우저 자동화로"
+        },
+        "links": [
+          "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+        ],
+        "detail": {
+          "oneLine": "AI 에이전트가 사람처럼 브라우저를 직접 열어 클릭하고 입력하면서 웹 일을 하게 해 주는 기능을, Perplexity가 개발자용으로 내놨어.",
+          "explain": [
+            "AI가 웹 정보를 쓰는 방법은 보통 두 가지였어. 검색 결과를 받아 오거나, 페이지 주소를 주고 글만 긁어 오는 거야. 그런데 요즘 웹페이지는 자바스크립트로 화면을 그리고, 로그인이나 입력 폼 뒤에 내용이 숨어 있어서 이 방식으로는 못 읽는 경우가 많아.",
+            "'AI 브라우저'는 이 문제를 브라우저 자체로 푸는 흐름이야. 사람이 쓰는 브라우저에 AI를 넣는 방향(대화하면서 탭 정리·요약·대신 클릭)도 있고, 에이전트가 쓸 브라우저를 따로 띄워 주는 방향도 있어. 이번 Perplexity 발표는 뒤쪽이야.",
+            "12/10 Perplexity가 개발자용 Agent API에 Chromium 브라우저 도구를 추가했어. 에이전트는 자기 전용 실행 공간(샌드박스) 안에서 브라우저를 띄우고, 짧은 스크립트를 직접 써서 페이지를 열고, 클릭·입력·스크린샷·파일 다운로드를 해. 설정은 API 요청의 도구 목록에 browser 하나를 추가하면 끝이고, 별도 브라우저 요금 없이 샌드박스 요금에 포함된대.",
+            "Perplexity가 공개한 브라우저 작업 시험(BU Bench V2.1)에서 75.1%를 받았고, OpenAI의 컴퓨터 사용 도구는 66.5%였어. 다만 회사 자체 측정이야. 같은 주에 에이전트용 클라우드 브라우저 회사 Kernel이 6천만 달러를 투자받는 등(12/4 항목), '에이전트가 웹을 직접 쓰는 기반'에 돈과 제품이 몰리고 있어."
+          ],
+          "summary": [
+            "12/10 Perplexity Agent API에 Chromium 브라우저 도구 추가",
+            "에이전트가 스크립트로 페이지 열기·클릭·입력·스크린샷·다운로드",
+            "검색·페이지 읽기로 못 가는 자바스크립트·로그인·폼 페이지 처리",
+            "브라우저 요금 따로 없음 (샌드박스 요금 포함)",
+            "BU Bench V2.1 75.1% vs OpenAI 컴퓨터 사용 도구 66.5% (회사 발표)"
+          ],
+          "why": "검색 회사가 '에이전트용 브라우저'를 API 기본 도구로 넣었어. AI 브라우저가 사람용 앱을 넘어 에이전트 인프라가 되는 흐름이라 여러 매체가 다뤘어.",
+          "forUs": "사내에도 API 없이 웹 화면으로만 쓰는 시스템(결재, 포털, 오래된 업무 화면)이 많을 거야. 에이전트가 이런 화면을 대신 조작하게 하려면 이 구조가 정답에 가까워. 사내 모델 + Playwright(브라우저 자동화 도구)를 에이전트 도구로 묶으면 폐쇄망에서도 같은 걸 만들 수 있어. 단, 에이전트가 사람 계정으로 클릭하는 거라 권한·기록 설계를 먼저 해야 해.",
+          "glossary": [
+            {
+              "term": "Chromium",
+              "meaning": "크롬·엣지의 바탕이 되는 오픈소스 브라우저"
+            },
+            {
+              "term": "헤드리스 브라우저",
+              "meaning": "화면 없이 프로그램이 조종하는 브라우저. 자동화·테스트에 씀"
+            },
+            {
+              "term": "샌드박스",
+              "meaning": "다른 시스템에 영향 못 주게 격리된 실행 공간"
+            },
+            {
+              "term": "Playwright",
+              "meaning": "코드로 브라우저를 조작하는 오픈소스 자동화 도구"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "BU Bench V2.1",
+              "value": "75.1% (작업당 $0.60)"
+            },
+            {
+              "label": "비교: OpenAI 컴퓨터 사용 도구",
+              "value": "66.5% (작업당 $0.49)"
+            }
+          ],
+          "howTo": [
+            "사내에서 반복적으로 손이 가는 웹 화면 작업 하나를 고름 (예: 결재 상태 조회, 포털에서 자료 내려받기)",
+            "Playwright로 그 작업을 하는 짧은 스크립트를 사람이 먼저 만들어 봄",
+            "에이전트 도구로 '브라우저 열기·클릭·입력·읽기'를 열어 주고, 사내 모델이 스크립트를 쓰게 함",
+            "에이전트 전용 계정·권한을 두고, 무엇을 클릭했는지 스크린샷과 함께 기록"
+          ],
+          "caveats": [
+            "벤치마크는 Perplexity 자체 측정",
+            "일부 클라이언트 라이브러리 버전은 browser 도구를 아직 지원 안 함"
+          ],
+          "sources": [
+            {
+              "title": "Introducing the browser in the Agent API",
+              "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+              "site": "Perplexity",
+              "date": "12/10"
+            },
+            {
+              "title": "Perplexity adds Chromium browser control to its Agent API",
+              "url": "https://www.unite.ai/perplexity-adds-chromium-browser-control-to-its-agent-api/",
+              "site": "Unite.AI"
+            },
+            {
+              "title": "Perplexity adds browser to Agent API, closing the web interaction gap",
+              "url": "https://futurumgroup.com/insights/perplexity-adds-browser-to-agent-api-closing-the-web-interaction-gap/",
+              "site": "Futurum"
             }
           ]
         }
@@ -323,7 +418,111 @@
         }
       }
     ],
-    "security": [],
+    "security": [
+      {
+        "name": "IIS 웹서버 취약점 2건 (NemesIIS + 긴급 패치)",
+        "org": "Microsoft",
+        "date": "12/8~10",
+        "what": "IIS·ASP.NET 서버를 로그인 없이 원격 장악하는 NemesIIS(CVE-2026-142748, 9.8)가 패치 하루 만에 약 1,600대 서버 공격. 12/10엔 또 다른 IIS 취약점(CVE-2026-105519, 8.1, 실제 악용) 긴급 패치. 둘 다 설치해야 함",
+        "signals": [
+          "하루 만에 서버 약 1,600대 공격"
+        ],
+        "idea": "사내 IIS 서버 목록화, 두 업데이트 모두 적용, ASP.NET 머신 키 교체",
+        "build": null,
+        "links": [
+          "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+        ],
+        "detail": {
+          "oneLine": "Windows 웹서버(IIS)에서 로그인 없이 서버를 통째로 장악할 수 있는 구멍이 두 개 연달아 나왔고, 둘 다 실제 공격 중이야. 패치 두 개를 다 깔고, 키까지 바꿔야 해.",
+          "explain": [
+            "IIS는 Windows 서버에 들어 있는 웹서버야. 사내 업무 시스템 중 ASP.NET으로 만든 웹 화면들은 대부분 IIS 위에서 돌아. 그래서 IIS에 구멍이 나면 사내 웹 시스템 상당수가 영향을 받아.",
+            "첫 번째는 'NemesIIS'(CVE-2026-142748, CVSS 9.8)야. 12/8 정기 업데이트에서 .NET Framework 패치로 고쳐졌는데, 로그인도 필요 없고 사용자 클릭도 필요 없이 서버에서 명령을 실행할 수 있어. 패치가 나오자마자 공격자들이 패치를 분석해서, 하루 만에 1,400개 넘는 조직의 서버 약 1,600대에서 실제 명령 실행이 관찰됐어. 공격자들은 특히 ASP.NET 머신 키(서버가 화면 상태·로그인 정보를 암호화하는 비밀 키)를 훔쳐 가고 있어.",
+            "두 번째는 12/10에 나온 긴급(정기 일정 밖) 패치야. 또 다른 IIS 취약점(CVE-2026-105519, CVSS 8.1, MS 등급은 긴급)이 이미 공격에 쓰이고 있어서 MS가 급하게 냈어. 두 취약점이 관련 있는지는 보안 회사마다 말이 다른데, MS는 최종적으로 '두 업데이트를 모두 설치하라'고 안내를 고쳤어. 긴급 패치는 서버 재시작이 필요해.",
+            "중요한 점: 패치를 깔아도 이미 도난당한 머신 키는 그대로 유효해. 공격자가 키를 가져갔다면 패치 후에도 그 키로 계속 들어올 수 있으니, 패치와 함께 머신 키를 새로 바꿔야 해."
+          ],
+          "summary": [
+            "NemesIIS(CVE-2026-142748, 9.8): 인증 없는 원격 코드 실행, 12/8 .NET Framework 업데이트로 수정",
+            "패치 하루 만에 1,400여 조직 서버 약 1,600대에서 실제 명령 실행 관찰",
+            "12/10 긴급 패치: 또 다른 IIS 취약점(CVE-2026-105519, 8.1) 실제 악용 중, 재시작 필요",
+            "MS 안내: 두 업데이트 모두 설치",
+            "패치해도 이미 훔쳐 간 ASP.NET 머신 키는 유효 → 키 교체 필요"
+          ],
+          "why": "패치 하루 만에 대규모 공격이 시작됐고, 이틀 뒤 또 다른 IIS 제로데이까지 나왔어. BleepingComputer·CSO·Dark Reading·Huntress 등 여러 곳에서 연달아 다뤘어.",
+          "forUs": "사내 웹 시스템 중 ASP.NET·IIS 기반이 있다면 이번 달 가장 급한 일이야. 폐쇄망이라 외부 공격자가 직접 들어오긴 어렵지만, 내부에 한 대라도 감염되면 IIS 서버들은 내부 확산 경로가 돼. 서버 목록 → 두 패치 → 머신 키 교체 → 공격 흔적 점검 순서로 하면 돼.",
+          "glossary": [
+            {
+              "term": "IIS",
+              "meaning": "Windows에 들어 있는 웹서버 프로그램"
+            },
+            {
+              "term": "ASP.NET",
+              "meaning": "MS의 웹 애플리케이션 개발 기술. 보통 IIS 위에서 돎"
+            },
+            {
+              "term": "머신 키 (machineKey)",
+              "meaning": "ASP.NET이 화면 상태·인증 쿠키를 암호화·서명하는 비밀 키. 털리면 공격자가 서버를 속일 수 있음"
+            },
+            {
+              "term": "긴급 패치 (out-of-band)",
+              "meaning": "정기 일정(Patch Tuesday)을 기다리지 않고 급하게 내는 패치"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "NemesIIS CVSS",
+              "value": "9.8 (인증 불필요)"
+            },
+            {
+              "label": "공격 확인된 서버 (하루)",
+              "value": "약 1,600대 / 1,400여 조직"
+            },
+            {
+              "label": "CVE-2026-105519 CVSS",
+              "value": "8.1 (MS 등급 긴급)"
+            }
+          ],
+          "howTo": [
+            "사내 IIS 서버 목록화: Get-WindowsFeature Web-Server (PowerShell)로 IIS가 설치된 서버를 찾음",
+            "12월 .NET Framework 보안 업데이트(NemesIIS)와 12/10 긴급 업데이트(CVE-2026-105519)를 둘 다 설치하고 재시작",
+            "web.config의 ASP.NET machineKey를 새로 생성해 교체 (자동 생성 키를 쓰면 IIS 설정에서 재생성)",
+            "IIS 로그에서 12/8 이후 이상한 POST 요청·웹셸 파일 생성 흔적 점검. 보안 회사(Huntress 등)가 공개한 탐지 규칙 참고",
+            "Defender 탐지 정보는 MS가 한 번 고쳤으니 최신 정의로 업데이트"
+          ],
+          "caveats": [
+            "두 취약점의 관계는 보안 회사마다 설명이 다름. MS 공식 안내(두 업데이트 모두 설치)를 따를 것",
+            "CVE 번호·숫자는 검색된 기사 기준"
+          ],
+          "sources": [
+            {
+              "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+              "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+              "site": "BleepingComputer",
+              "date": "12/10"
+            },
+            {
+              "title": "Critical Microsoft NemesIIS flaw exploited broadly hours after patch",
+              "url": "https://csoonline.com/article/4258791/critical-microsoft-nemesiis-flaw-exploited-broadly-hours-after-patch.html",
+              "site": "CSO Online"
+            },
+            {
+              "title": "NemesIIS exploitation surges as attackers hunt for ASP.NET keys",
+              "url": "https://darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+              "site": "Dark Reading"
+            },
+            {
+              "title": "Exploitation of NemesIIS targets IIS servers running ASP.NET",
+              "url": "https://huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+              "site": "Huntress"
+            },
+            {
+              "title": "NemesIIS and IIS2Bleed: how to check and secure your IIS servers",
+              "url": "https://lazyadmin.nl/it/nemesiis-and-iis2bleed-how-to-check-and-secure-your-iis-servers/",
+              "site": "LazyAdmin"
+            }
+          ]
+        }
+      }
+    ],
     "etc": []
   },
   "continuing": [],

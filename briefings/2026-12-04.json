@@ -6,12 +6,17 @@
   },
   "publishedAt": "2026-12-13T10:00:00Z",
   "quiet": false,
-  "summary": "중국발 공개 모델이 연달아 나옴. 특히 Qwen4-35B-A3B는 가벼운데 똑똑해서 사내 후보 1순위감.",
+  "summary": "가벼운데 똑똑한 공개 모델 Qwen4가 나오고, 에이전트용 브라우저 회사에 큰돈이 몰림.",
   "top3": [
     {
       "category": "model",
       "name": "Qwen4-35B-A3B",
       "line": "GPU 한 장에도 올라가는 가벼운 공개 모델, 같은 급에서 확 앞섬"
+    },
+    {
+      "category": "browser",
+      "name": "Kernel (에이전트용 브라우저)",
+      "line": "에이전트가 쓸 브라우저를 클라우드로, 6천만 달러 투자"
     }
   ],
   "sections": {
@@ -126,6 +131,94 @@
     ],
     "skills": [],
     "agent": [],
+    "browser": [
+      {
+        "name": "Kernel (에이전트용 브라우저)",
+        "org": "Kernel",
+        "date": "12/4",
+        "what": "AI 에이전트가 쓸 브라우저를 클라우드에서 대신 띄워 주는 회사. 로그인 유지, 봇 차단 통과, 결제까지 처리. Lightspeed 주도 시리즈 B 6천만 달러(기업 가치 6억 달러)",
+        "signals": [
+          "시리즈 B 6,000만 달러"
+        ],
+        "idea": "사내 에이전트용 '브라우저 풀'(로그인 상태 유지·기록) 설계 참고",
+        "build": {
+          "how": "구조 참고. 오픈소스 부분이 있어 사내 브라우저 자동화 서버 설계에 참고 가능",
+          "difficulty": "중",
+          "airgap": "부분",
+          "airgapNote": "서비스는 외부 클라우드. 구조만 사내 구현"
+        },
+        "links": [
+          "https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers"
+        ],
+        "detail": {
+          "oneLine": "AI 에이전트가 웹사이트를 쓸 때 필요한 '에이전트 전용 브라우저'를 클라우드로 빌려주는 회사가 큰 투자를 받았어.",
+          "explain": [
+            "AI 에이전트가 사람 대신 웹에서 일하려면 브라우저가 필요해. 그런데 에이전트마다 브라우저를 띄우면 문제가 많아. 로그인이 자꾸 풀리고, 사이트들이 '로봇 같다'며 막고, 결제 같은 민감한 단계는 어떻게 처리할지도 애매해.",
+            "Kernel은 이걸 서비스로 해결해. 클라우드에 브라우저를 대신 띄워 주고, 작업과 작업 사이에도 로그인 상태를 유지해 주고, 봇 차단을 넘어가게 해 주고, Stripe·Visa·Shopify 같은 결제사와 연결해서 결제까지 끝낼 수 있게 해. 주요 에이전트 프레임워크와 화면 조작 모델이 바로 붙도록 오픈소스 기반도 공개해 뒀어.",
+            "12/4 Lightspeed 주도로 시리즈 B 6천만 달러를 받았고 기업 가치는 6억 달러야. 1년 전 시드·시리즈 A 합계 2,200만 달러에서 빠르게 커졌어. 투자금은 에이전트 신원·인증, 결제 연동, 관찰(무슨 일을 했는지 기록), 대기업 도입에 쓴대.",
+            "정리하면, 'AI 브라우저'는 사람이 쓰는 똑똑한 브라우저만이 아니라, 에이전트가 쓰는 브라우저 인프라 쪽에서도 빠르게 시장이 생기고 있다는 신호야."
+          ],
+          "summary": [
+            "에이전트용 클라우드 브라우저: 로그인 유지, 봇 차단 통과, 결제 처리",
+            "12/4 시리즈 B 6천만 달러, 기업 가치 6억 달러, 총 투자 8,200만 달러",
+            "결제 파트너: Stripe·Adyen·Visa·Shopify",
+            "투자금은 에이전트 신원·인증, 결제, 관찰 기능, 대기업 도입에"
+          ],
+          "why": "에이전트가 웹을 직접 쓰는 일이 늘면서 그 밑단 인프라에 큰돈이 몰리기 시작했어. 여러 투자·기술 매체가 같은 날 다뤘어.",
+          "forUs": "서비스 자체는 외부 클라우드라 못 쓰지만, 사내에서 에이전트에게 웹 화면 작업을 시킬 때 필요한 부품 목록으로 보면 좋아. 에이전트별 브라우저 세션 관리, 로그인 상태 보관, 모든 클릭 기록, 민감 작업 전 승인. 이 네 가지를 사내 브라우저 자동화 서버에 넣으면 돼.",
+          "glossary": [
+            {
+              "term": "시리즈 B",
+              "meaning": "초기 투자(시드·시리즈 A) 다음 단계의 투자. 사업이 커지는 단계"
+            },
+            {
+              "term": "세션",
+              "meaning": "로그인한 상태를 유지하는 정보. 끊기면 다시 로그인해야 함"
+            },
+            {
+              "term": "봇 차단",
+              "meaning": "사이트가 사람이 아닌 자동 프로그램 접속을 막는 장치"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "시리즈 B",
+              "value": "6,000만 달러 (Lightspeed 주도)"
+            },
+            {
+              "label": "기업 가치",
+              "value": "6억 달러"
+            },
+            {
+              "label": "누적 투자",
+              "value": "8,200만 달러"
+            }
+          ],
+          "caveats": [
+            "주도 투자사를 Accel로 적은 기사도 한 곳 있음",
+            "고객 사례는 회사 발표"
+          ],
+          "sources": [
+            {
+              "title": "KERNEL raises $60M at a $600M valuation to run browsers for AI agents",
+              "url": "https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers",
+              "site": "The Next Web"
+            },
+            {
+              "title": "Kernel raises $60M Series B led by Lightspeed",
+              "url": "https://theaiinsider.tech/2026/12/04/kernel-raises-60m-series-b-led-by-lightspeed-to-build-the-best-infrastructure-layer-for-ai-agents-to-use-the-internet/",
+              "site": "The AI Insider",
+              "date": "12/4"
+            },
+            {
+              "title": "Kernel raises $60M at $600M valuation: can it become the browser layer for AI agents?",
+              "url": "https://techfundingnews.com/kernel-raises-60m-at-600m-valuation-can-it-become-the-browser-layer-for-ai-agents/",
+              "site": "Tech Funding News"
+            }
+          ]
+        }
+      }
+    ],
     "infra": [],
     "semi": [],
     "security": [],

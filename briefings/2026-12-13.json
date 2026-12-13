@@ -248,6 +248,7 @@
         }
       }
     ],
+    "browser": [],
     "infra": [
       {
         "name": "magnitude",
@@ -394,6 +395,11 @@
               "url": "https://www.techzine.eu/news/security/146340/ai-models-expose-vulnerabilities-in-cryptography/",
               "site": "Techzine"
             }
+          ],
+          "howTo": [
+            "사내 시스템별로 쓰는 암호 방식(TLS 인증서의 RSA·ECC, SSH 키, 코드 서명, VPN)을 목록으로 정리",
+            "인증서·키 만료와 교체 절차를 한곳에서 관리하게 만들어 둠 (나중에 양자내성 암호로 바꿀 때 그대로 씀)",
+            "당장 바꿀 건 없고, 보안 부서·인프라 담당과 이 소식과 목록을 공유"
           ]
         }
       }

@@ -140,7 +140,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
 
               {d.howTo?.length ? (
                 <section aria-labelledby="how-h" className="item-sec howto">
-                  <h2 id="how-h">어떻게 적용하나</h2>
+                  <h2 id="how-h">{it.category === "security" ? "어떻게 조치하나" : "어떻게 적용하나"}</h2>
                   <ol className="steps">
                     {d.howTo.map((s, i) => (
                       <li key={s}>

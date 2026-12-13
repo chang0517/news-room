@@ -27,6 +27,11 @@
      · 설계·검증용 AI와 EDA: Synopsys·Cadence·Siemens 발표, 대학·연구소의 칩 설계 에이전트 연구, 관련 스타트업 투자
      · 학회 기간엔 학회 발표: IEDM(12월), ISSCC(2월), VLSI(6월), DAC(6~7월), Hot Chips(8월)
      찾은 게 기준을 넘으면 꼭 넣어. 학회 논문은 "발표 전 미리보기"보다 실제 발표·보도가 나온 날 넣음.
+   - 🔒 보안은 사내 인프라·시스템 관리자 관점으로 매일 따로 확인해:
+     · CISA KEV 새 등재, MS 보안 업데이트(정기·긴급), 리눅스 배포판 보안 공지(커널·glibc·OpenSSH·sudo 등)
+     · 사내에서 쓸 법한 서버 소프트웨어(Exchange·IIS·AD·가상화·VPN·네트워크 장비) 취약점, AI·개발 도구 취약점, 공급망 공격
+     · 매달 둘째 화요일(미국) 다음 날엔 MS 정기 업데이트 요약을 꼭 넣음
+   - 🌐 AI 브라우저: 브라우저 회사·에이전트 회사의 브라우저 기능 발표, 에이전트용 브라우저 인프라도 확인
    - 5절 기준을 통과한 것만 남김. 하나하나 "출처 2곳 이상(또는 공식 발표)인가, + 5절의 굵직함 조건 하나 이상인가"를 확인.
    - 최근 14일 안에 이미 나온 항목은 다시 넣지 않음. 큰 새 소식(정식 출시, 숫자 크게 변함)이 있으면 continuing으로.
    - 하루 최대 6개. 넘치면 사내 영향이 큰 순서로 자름.
@@ -36,7 +41,7 @@
    - period: { start: 기간 시작, end: 오늘 }, publishedAt: 지금 시각 ISO, quiet: false.
    - summary: 오늘 소식을 한 줄로.
    - top3: 1~3개 { category, name, line }. name은 sections의 항목 이름과 똑같이.
-   - sections: model / skills / agent / infra / semi / security / etc. 비면 [].
+   - sections: model / skills / agent / browser / infra / semi / security / etc. 비면 [].
      각 항목: name, org(선택), date("MM/DD", 선택), what(숫자 포함), signals(반응 수치, 선택),
      idea(활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 null),
      links(http 주소 배열), detail(필수, 아래).
@@ -57,6 +62,7 @@
    - glossary: 어려운 용어 2~5개 { term, meaning }.
    - numbers: 주요 숫자 { label, value } (선택).
    - howTo: 적용 방법 2~8단계. skills 분류는 필수 — 설치·실행 명령, 사내(폐쇄망)에 적용하는 방법까지.
+     security 분류도 필수(화면에 "어떻게 조치하나"로 나옴) — 해당 여부 확인 명령, 고친 버전, 패치·재시작, 임시 조치, 침해 흔적 점검까지.
    - caveats: 한계·주의, 확인 못 한 것.
    - sources: [{ title, url, site, date }] 실제로 읽은 기사·문서.
    - 말투: 반말, 편하고 쉬운 우리말. 딱딱한 보고서체 금지.

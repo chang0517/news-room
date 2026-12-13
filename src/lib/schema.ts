@@ -1,16 +1,17 @@
 // 브리핑 데이터 형식. briefings/YYYY-MM-DD.json 한 파일 = 하루 업데이트 (좋은 소식이 있는 날만).
 // 사이트와 scripts/validate.ts가 같이 씀 — import 없이 두기 (node가 바로 실행).
 
-export const CATEGORY_KEYS = ["model", "skills", "agent", "infra", "semi", "security", "etc"] as const;
+export const CATEGORY_KEYS = ["model", "skills", "agent", "browser", "infra", "semi", "security", "etc"] as const;
 export type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
 export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; desc: string }> = {
   model: { emoji: "🧠", name: "AI 모델", desc: "새 모델 출시·업데이트, 공개 가중치 모델, 가격·성능 변화" },
   skills: { emoji: "🛠️", name: "Skills·활용법", desc: "스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소" },
   agent: { emoji: "🤖", name: "에이전트", desc: "에이전트 제품·기능·프레임워크·운영 기반" },
+  browser: { emoji: "🌐", name: "AI 브라우저", desc: "AI가 들어간 브라우저, 에이전트가 사람 대신 웹을 쓰게 하는 브라우저 기술, 기업용 브라우저 통제" },
   infra: { emoji: "🏗️", name: "인프라·배포", desc: "온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련" },
   semi: { emoji: "🔬", name: "반도체 설계", desc: "반도체 설계 관점의 새 기술: 칩 구조(칩렛·3D 적층), 새 메모리 구조(HBM·DRAM·NAND), 설계에 영향 주는 공정·패키징 변화, 설계·검증용 AI와 EDA 도구, 주요 학회(IEDM·ISSCC·VLSI·DAC) 발표" },
-  security: { emoji: "🔒", name: "보안", desc: "AI·개발 도구 취약점, 공급망 공격, 데이터 유출 사례, 암호·인증 관련 변화" },
+  security: { emoji: "🔒", name: "보안", desc: "Windows·Linux 서버·PC 보안 패치와 실제 공격에 쓰이는 취약점, 사내 인프라(웹서버·메일·인증·가상화·네트워크 장비) 취약점, AI·개발 도구 취약점, 공급망 공격, 데이터 유출, 암호·인증 변화" },
   etc: { emoji: "📌", name: "기타", desc: "정책·투자 흐름 중 사내에 영향 있는 것" },
 };
 
@@ -57,7 +58,7 @@ export type ItemDetail = {
   glossary?: { term: string; meaning: string }[];
   /** 주요 숫자 (선택) */
   numbers?: { label: string; value: string }[];
-  /** 적용 방법 단계. skills 분류는 필수 */
+  /** 적용 방법 단계. skills 분류는 필수. security 분류는 조치 방법으로 필수 */
   howTo?: string[];
   /** 한계·주의 (선택) */
   caveats?: string[];
@@ -161,8 +162,9 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
           str(d.forUs, `${p}.detail.forUs`, true);
           if (d.glossary !== undefined && (!Array.isArray(d.glossary) || d.glossary.some((g: any) => !g?.term || !g?.meaning)))
             e.push(`${p}.detail.glossary: { term, meaning } 배열`);
-          strArr(d.howTo, `${p}.detail.howTo`, 2, 8, k !== "skills");
+          strArr(d.howTo, `${p}.detail.howTo`, 2, 8, k !== "skills" && k !== "security");
           if (k === "skills" && d.howTo === undefined) e.push(`${p}.detail.howTo: Skills·활용법 항목은 적용 방법이 필수`);
+          if (k === "security" && d.howTo === undefined) e.push(`${p}.detail.howTo: 보안 항목은 조치 방법이 필수`);
           strArr(d.caveats, `${p}.detail.caveats`, 1, 5, true);
           if (d.numbers !== undefined && (!Array.isArray(d.numbers) || d.numbers.some((n: any) => !n?.label || !n?.value)))
             e.push(`${p}.detail.numbers: { label, value } 배열`);
