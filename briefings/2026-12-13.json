@@ -1,0 +1,146 @@
+{
+  "id": "2026-12-13",
+  "period": { "start": "2026-12-06", "end": "2026-12-13" },
+  "publishedAt": "2026-12-13T22:49:00Z",
+  "quiet": false,
+  "summary": "에이전트가 하루 넘게 혼자 일하고, 여러 개가 동시에 돌아가는 방향으로 흐름이 확 넘어간 주.",
+  "top3": [
+    { "category": "model", "name": "GPT-6.3 Astra", "line": "한 작업을 하루 넘게 붙잡는 \"persistent mode\"" },
+    { "category": "agent", "name": "Gemini 업무 에이전트 + minis", "line": "에이전트마다 신원·권한·승인 단계" },
+    { "category": "agent", "name": "에이전트 운영 기반", "line": "Anthropic async tools + GitHub orca 급상승" }
+  ],
+  "sections": {
+    "model": [
+      {
+        "name": "GPT-6.3 Astra",
+        "org": "OpenAI",
+        "date": "12/11",
+        "what": "한 문제를 하루 넘게 작업하는 persistent mode, 소리·영상 직접 이해. API는 베타로 최대 24시간. 272K 토큰 이하 가격 $8/$40 (이전과 같음)",
+        "idea": "대량 코드 정리·이관, 밤새 돌리는 분석",
+        "build": {
+          "how": "모델은 불가. \"중간 점검 → 재시도 → 진행 기록\" 장시간 작업 구조는 오픈 모델로 구현 가능",
+          "difficulty": "중",
+          "airgap": "가능"
+        },
+        "links": ["https://thenewstack.io/openai-gpt-6-3-astra"]
+      },
+      {
+        "name": "Qwen4-35B-A3B",
+        "org": "Alibaba",
+        "date": "12/3~4",
+        "what": "공개 가중치, Hugging Face·ModelScope 배포. 활성 파라미터 3B라 가벼움",
+        "idea": "사내 GPU에 올려 기존 모델과 비교",
+        "build": { "how": "바로 가능", "difficulty": "하", "airgap": "가능" },
+        "links": ["https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"]
+      },
+      {
+        "name": "MiniMax M4",
+        "org": "MiniMax",
+        "date": "12/3",
+        "what": "출시, 가중치는 몇 주 안에 공개 예정",
+        "idea": "공개되면 후보에 추가",
+        "build": { "how": "가중치 공개 후", "difficulty": "하", "airgap": "가능" },
+        "links": ["https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"]
+      }
+    ],
+    "skills": [
+      {
+        "name": "Anthropic 에이전트 구성 가이드",
+        "org": "Anthropic",
+        "date": "12/8",
+        "what": "요즘 모델에선 오히려 느리고 비싸게 만드는 에이전트 구성 습관 9가지 정리",
+        "idea": "사내 챗봇 플랫폼 프롬프트·도구 구성 점검",
+        "build": { "how": "문서 적용", "difficulty": "하", "airgap": "가능" },
+        "links": ["https://opentools.ai/news/claude-code-social-science-rct-results-research-productivity-guide"]
+      },
+      {
+        "name": "last30days-skill",
+        "what": "공개 소스 여러 곳을 동시에 검색해서 요약본 생성",
+        "signals": ["+3,692 스타"],
+        "idea": "이 레이더 기능 구조 참고",
+        "build": { "how": "가능", "difficulty": "하", "airgap": "부분", "airgapNote": "수집만 외부망 필요" },
+        "links": ["https://github.com/mvanhorn/last30days-skill"]
+      },
+      {
+        "name": "awesome-design-md",
+        "what": "디자인 규칙을 에이전트가 읽는 DESIGN.md 파일로 모음",
+        "signals": ["+7,273 스타"],
+        "idea": "사내 규정·코딩 규칙을 \"에이전트용 파일\"로 정리",
+        "build": { "how": "가능", "difficulty": "하", "airgap": "가능" },
+        "links": ["https://github.com/VoltAgent/awesome-design-md"]
+      }
+    ],
+    "agent": [
+      {
+        "name": "Gemini 업무 에이전트 + minis",
+        "org": "Google",
+        "date": "12/9",
+        "what": "기업 대상 글로벌 순차 배포, Workspace·M365·Slack·Jira 등 연결. minis는 각자 신원, 제한된 권한, 민감 작업 전 사람 승인",
+        "idea": "부서별 반복 업무 에이전트, 권한·승인 설계 참고",
+        "build": { "how": "사내 플랫폼에 에이전트별 계정·권한·승인 단계", "difficulty": "상", "airgap": "가능" },
+        "links": ["https://www.rttnews.com/3721929/google-launches-gemini-agent-with-expanded-ai.aspx"]
+      },
+      {
+        "name": "Claude async tools",
+        "org": "Anthropic",
+        "date": "12/9",
+        "what": "도구 결과 기다리는 동안 다른 일 계속. Messages API 정식, Managed Agents 베타",
+        "idea": "오래 걸리는 도구(대량 문서 검색, 테스트) 비동기 처리",
+        "build": { "how": "앱 쪽 패턴이라 모델 상관없이 구현 가능", "difficulty": "중", "airgap": "가능" },
+        "links": ["https://claude.com/blog/async-tools"]
+      },
+      {
+        "name": "stablyai/orca",
+        "what": "여러 환경의 에이전트 여러 개를 관리하는 작업공간",
+        "signals": ["한 주 +17,137 스타"],
+        "idea": "사내 에이전트 작업 대기열·상태 화면·중지 버튼",
+        "build": { "how": "참고해서 구현", "difficulty": "중", "airgap": "가능" },
+        "links": ["https://github.com/stablyai/orca"]
+      },
+      {
+        "name": "Concept",
+        "org": "a16z 투자",
+        "date": "12/8",
+        "what": "신입처럼 온보딩시키는 에이전트 Operator",
+        "signals": ["시드 1,800만 달러"],
+        "idea": "에이전트에 부서 맥락을 넣는 온보딩 절차",
+        "build": { "how": "개념 차용", "difficulty": "중", "airgap": "가능" },
+        "links": ["https://cryptobriefing.com/concept-raises-18m-ai-agents-coworkers/"]
+      }
+    ],
+    "infra": [
+      {
+        "name": "magnitude",
+        "what": "모델을 GPU·RAM·SSD에 나눠 올리는 로컬 추론",
+        "signals": ["+3,172 스타"],
+        "idea": "GPU 부족한 사내 서버에서 큰 모델 띄우기",
+        "build": { "how": "가능", "difficulty": "중", "airgap": "가능" },
+        "links": ["https://github.com/magnitudedev/magnitude"]
+      }
+    ],
+    "etc": [
+      {
+        "name": "인터넷 암호 약점 공개",
+        "what": "OpenAI·Anthropic 미공개 모델이 암호의 오래된 약점 발견, 미국 정부·대형 테크 9곳이 양자내성 암호 전환 권고",
+        "idea": "보안 부서 공유",
+        "build": null,
+        "links": ["https://mindandmachineweekly.substack.com/p/mind-and-machine-weekly-6-december"]
+      }
+    ]
+  },
+  "continuing": [
+    {
+      "title": "폐쇄망 기업용 온프레미스 모델",
+      "text": "12/1~2 re:Invent. AWS가 고객 데이터센터 안에 랙을 놓고 Claude·OpenAI 모델을 돌려줌. 현장 심사 약 6개월 + 설치 3~6개월. \"외부 모델은 망 때문에 안 된다\"는 전제를 다시 볼 만함",
+      "link": "https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/"
+    },
+    {
+      "title": "중국발 공개 모델 강세",
+      "text": "Qwen4, MiniMax M4, GLM-5.4"
+    }
+  ],
+  "tryThis": [
+    "사내 GPU에 Qwen4-35B-A3B 띄워서 기존 모델과 사내 업무 질문으로 비교",
+    "사내 챗봇 플랫폼에서 오래 걸리는 도구를 비동기로 돌리는 시제품"
+  ]
+}
