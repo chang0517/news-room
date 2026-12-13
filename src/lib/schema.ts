@@ -1,7 +1,7 @@
 // 브리핑 데이터 형식. briefings/YYYY-MM-DD.json 한 파일 = 한 주 브리핑.
 // 사이트와 scripts/validate.ts가 같이 씀 — import 없이 두기 (node가 바로 실행).
 
-export const CATEGORY_KEYS = ["model", "skills", "agent", "infra", "etc"] as const;
+export const CATEGORY_KEYS = ["model", "skills", "agent", "infra", "semi", "security", "etc"] as const;
 export type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
 export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; desc: string }> = {
@@ -9,7 +9,9 @@ export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; d
   skills: { emoji: "🛠️", name: "Skills·활용법", desc: "스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소" },
   agent: { emoji: "🤖", name: "에이전트", desc: "에이전트 제품·기능·프레임워크·운영 기반" },
   infra: { emoji: "🏗️", name: "인프라·배포", desc: "온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련" },
-  etc: { emoji: "📌", name: "기타", desc: "보안·정책·투자 흐름 중 사내에 영향 있는 것" },
+  semi: { emoji: "🔬", name: "반도체·EDA", desc: "칩 설계·검증용 AI, 회로 코드(RTL·Verilog) 생성, EDA 도구의 AI 기능, 수율·계측 데이터 분석" },
+  security: { emoji: "🔒", name: "보안", desc: "AI·개발 도구 취약점, 공급망 공격, 데이터 유출 사례, 암호·인증 관련 변화" },
+  etc: { emoji: "📌", name: "기타", desc: "정책·투자 흐름 중 사내에 영향 있는 것" },
 };
 
 export type Difficulty = "상" | "중" | "하";
@@ -50,24 +52,6 @@ export type Briefing = {
   sections: Record<CategoryKey, Item[]>;
   continuing: { title: string; text: string; link?: string }[];
   tryThis: string[];
-  /** 보안 배너. 조용한 주에도 채울 수 있음. 없으면 [] (예전 파일은 필드가 없어도 됨) */
-  security?: SecurityItem[];
-};
-
-export const SECURITY_LEVELS = ["긴급", "주의", "참고"] as const;
-export type SecurityLevel = (typeof SECURITY_LEVELS)[number];
-
-export type SecurityItem = {
-  /** 긴급: 사내에서 쓰는 것에 바로 영향, 이번 주 조치 / 주의: 점검 필요 / 참고: 알아만 두기 */
-  level: SecurityLevel;
-  title: string;
-  /** 무슨 일인지 — CVE 번호·영향 버전 등 숫자 포함 */
-  what: string;
-  /** 어디에 영향 (예: "사내 vLLM 서빙", "npm 의존성", "사내 인증") */
-  affects?: string;
-  /** 사내에서 할 일 */
-  action: string;
-  links: string[];
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -139,23 +123,6 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
   else o.continuing.forEach((c: any, i: number) => (str(c?.title, `continuing[${i}].title`), str(c?.text, `continuing[${i}].text`)));
 
   if (!Array.isArray(o.tryThis) || o.tryThis.length > 2) e.push("tryThis: 최대 2개 배열");
-
-  if (o.security !== undefined) {
-    if (!Array.isArray(o.security)) e.push("security: 배열 (없으면 [])");
-    else {
-      if (o.security.length > 5) e.push("security: 최대 5개");
-      o.security.forEach((s: any, i: number) => {
-        const p = `security[${i}]`;
-        if (!SECURITY_LEVELS.includes(s?.level)) e.push(`${p}.level: ${SECURITY_LEVELS.join("|")}`);
-        str(s?.title, `${p}.title`);
-        str(s?.what, `${p}.what`);
-        str(s?.affects, `${p}.affects`, true);
-        str(s?.action, `${p}.action`);
-        if (!Array.isArray(s?.links) || !s.links.length || s.links.some((l: unknown) => typeof l !== "string" || !/^https?:\/\//.test(l)))
-          e.push(`${p}.links: http(s) 주소 1개 이상`);
-      });
-    }
-  }
 
   return e;
 }

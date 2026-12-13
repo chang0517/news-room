@@ -118,18 +118,18 @@
         "links": ["https://github.com/magnitudedev/magnitude"]
       }
     ],
+    "semi": [],
+    "security": [
+      {
+        "name": "인터넷 암호 약점 공개",
+        "what": "OpenAI·Anthropic 미공개 모델이 암호의 오래된 약점 발견, 미국 정부·대형 테크 9곳이 양자내성 암호 전환 권고",
+        "idea": "보안 부서 공유",
+        "build": null,
+        "links": ["https://mindandmachineweekly.substack.com/p/mind-and-machine-weekly-6-december"]
+      }
+    ],
     "etc": []
   },
-  "security": [
-    {
-      "level": "주의",
-      "title": "인터넷 암호 약점 공개, 양자내성 암호 전환 권고",
-      "what": "OpenAI·Anthropic 미공개 모델이 암호의 오래된 약점 발견, 미국 정부·대형 테크 9곳이 양자내성 암호 전환 권고",
-      "affects": "사내 인증·통신 암호화",
-      "action": "보안 부서 공유, 사내 시스템이 쓰는 암호 알고리즘 목록부터 정리",
-      "links": ["https://mindandmachineweekly.substack.com/p/mind-and-machine-weekly-6-december"]
-    }
-  ],
   "continuing": [
     {
       "title": "폐쇄망 기업용 온프레미스 모델",

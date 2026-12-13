@@ -39,7 +39,9 @@
 | 🛠️ Skills·활용법 | Claude·GPT 같은 도구를 더 잘 쓰는 법: 스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소 | Anthropic 에이전트 구성 가이드, last30days-skill, DESIGN.md |
 | 🤖 에이전트 | 에이전트 제품·기능·프레임워크·운영 기반 | async tools, Gemini minis, Meta Muse, AI 브라우저(Aside) |
 | 🏗️ 인프라·배포 | 온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련 | AWS AI Factories, magnitude |
-| 📌 기타 | 보안·정책·투자 흐름 중 사내에 영향 있는 것 | 양자내성 암호 전환 권고 |
+| 🔬 반도체·EDA | 칩 설계·검증용 AI, 회로 코드(RTL·Verilog) 생성 모델, EDA 도구의 AI 기능, 수율·계측 데이터 분석 | (예시는 쌓이면 추가) |
+| 🔒 보안 | AI·개발 도구 취약점, 공급망 공격(악성 패키지·모델), 데이터 유출 사례, 암호·인증 관련 변화 | 양자내성 암호 전환 권고 |
+| 📌 기타 | 정책·투자 흐름 중 사내에 영향 있는 것 | |
 
 - 모든 항목은 분류 하나에만 넣음
 - 분류에 쓸 게 없으면 "이번 주 없음" 한 줄
@@ -57,6 +59,8 @@
 | 정리된 소식 | TLDR AI, Ben's Bites, Latent Space, Simon Willison, The Rundown AI | 하루~일주일 늦지만 걸러져 있음 |
 | 한국어 | GeekNews(news.hada.io) | HN 위주 요약 |
 | 돈 흐름 | TechCrunch 등 투자·매출 뉴스 | 진짜 크는 곳인지 확인용 |
+| 반도체·EDA | Synopsys·Cadence·Siemens EDA 블로그, SemiAnalysis, arXiv(cs.AR) 하드웨어용 LLM 논문 | 🔬 분류용 |
+| 보안 | GitHub Security Advisories, 주요 보안 뉴스 | 🔒 분류용 |
 
 참고: GitHub 주간 추이는 trendshift.io, ossinsight.io/trending/ai 같은 곳이 정리를 잘 해둠
 
@@ -81,16 +85,20 @@
 (가장 중요한 흐름 1~2줄)
 
 ## 2. 이번 주 Top 3
-- 🧠/🛠️/🤖/🏗️/📌 이름 — 한 줄 (자세한 건 아래 분류 섹션에 한 번만)
+- 🧠/🛠️/🤖/🏗️/🔬/🔒/📌 이름 — 한 줄 (자세한 건 아래 분류 섹션에 한 번만)
 
 ## 3. 분류별 정리
 ### 🧠 AI 모델
-| 이름 | 뭔지(숫자 포함) | 사내 활용 아이디어 | 직접 만들 수 있나 | 링크 |
+| 이름 | 뭔지(숫자 포함) | 활용 아이디어 | 직접 만들 수 있나 | 링크 |
 ### 🛠️ Skills·활용법
 (같은 표)
 ### 🤖 에이전트
 (같은 표)
 ### 🏗️ 인프라·배포
+(같은 표)
+### 🔬 반도체·EDA
+(같은 표)
+### 🔒 보안
 (같은 표)
 ### 📌 기타
 (같은 표)
