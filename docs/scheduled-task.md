@@ -31,7 +31,15 @@
      두 분류도 다른 분류와 같은 기준(radar-spec 5절)과 같은 항목 형식으로.
      각 항목: name, org(선택), date("MM/DD", 선택), what(숫자 포함), signals(스타·투자·사용자 수 같은 반응 수치, 선택),
      idea(활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 해당 없으면 null),
-     links(http 주소 배열).
+     links(http 주소 배열),
+     detail(항목을 눌렀을 때 보여 줄 정리 — 필수):
+       · 링크만 달지 말고 원문 기사·문서를 직접 열어 읽고 씀. 못 연 기사는 다른 출처를 찾고, 그래도 없으면 확인한 것만 쓰고 caveats에 "원문 확인 못 함"
+       · summary: 핵심 3~6줄 (숫자·버전·날짜는 기사 그대로)
+       · why: 왜 화제인지 1~2문장 (선택)
+       · numbers: [{ label, value }] 주요 숫자 (선택)
+       · howTo: 적용 방법 2~8단계. Skills·활용법(skills)은 필수 — 설치·실행 명령, 사내(폐쇄망)에 적용하는 방법까지. 다른 분류는 해볼 만하면 넣음
+       · caveats: 한계·주의 (선택)
+       · sources: [{ title, url, site, date }] 실제로 읽은 기사·문서
    - continuing: 최대 3개 { title, text, link(선택) }. 없으면 [].
    - tryThis: 사내에서 바로 해볼 작은 실험 1~2개.
    - publishedAt: 지금 시각 ISO.

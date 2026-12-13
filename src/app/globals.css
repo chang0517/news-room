@@ -317,3 +317,46 @@ a:hover { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* ---------- item links in tables ---------- */
+.item-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.item-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.more-link { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--accent); }
+
+/* ---------- item page ---------- */
+.item-page { padding-bottom: 72px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 28px; font-size: 13px; color: var(--muted); }
+.crumbs a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.item-head { display: grid; justify-items: start; gap: 10px; padding: 24px 0 32px; border-bottom: 2px solid var(--cat); max-width: 860px; }
+.item-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; }
+.item-head .item-sub { margin: 0; font-size: 14px; }
+.item-lead { font-size: 18px; line-height: 1.65; max-width: 62ch; }
+.item-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; padding-top: 32px; align-items: start; }
+.item-main { display: grid; gap: 36px; max-width: 70ch; }
+.item-sec h2 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+.item-sec p { font-size: 16px; line-height: 1.75; }
+.dots { display: grid; gap: 10px; }
+.dots li { position: relative; padding-left: 18px; font-size: 16px; line-height: 1.7; }
+.dots li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--cat); }
+.howto { background: var(--cat-t); border-radius: 12px; padding: 22px 24px; }
+.steps { display: grid; gap: 14px; counter-reset: none; }
+.steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps .mono { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cat); color: var(--surface); font-size: 13px; font-weight: 600; }
+.steps p { font-size: 15px; line-height: 1.7; padding-top: 1px; }
+.item-side { display: grid; gap: 14px; position: sticky; top: 24px; }
+.side-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; }
+.side-card h2 { font-size: 13px; font-weight: 700; color: var(--muted); }
+.side-card p { font-size: 14px; }
+.numbers { display: grid; gap: 8px; margin: 0; }
+.numbers div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.numbers div:last-child { border-bottom: 0; padding-bottom: 0; }
+.numbers dt { font-size: 13px; color: var(--muted); }
+.numbers dd { margin: 0; font-size: 13px; font-weight: 600; text-align: right; }
+.sources { display: grid; gap: 10px; }
+.sources li { display: grid; gap: 2px; }
+.sources a { font-size: 14px; color: var(--accent); line-height: 1.45; }
+.sources a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .item-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .item-side { position: static; }
+}

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORY_KEYS, CATEGORY_META, type CategoryKey } from "@/lib/schema";
-import { allItems } from "@/lib/briefings";
+import { allItems, itemHref } from "@/lib/briefings";
 import ItemTable from "@/components/ItemTable";
 
 export const dynamicParams = false;
@@ -51,7 +51,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
                   이 주 브리핑 전체 보기
                 </Link>
               </div>
-              <ItemTable items={list} />
+              <ItemTable items={list} hrefFor={(it) => itemHref(id, it.name)} />
             </section>
           );
         })

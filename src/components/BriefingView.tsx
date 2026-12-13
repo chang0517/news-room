@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORY_KEYS, CATEGORY_META, type Briefing } from "@/lib/schema";
-import { findTopItem, getBriefings, itemCount, periodLabel, weekNumber } from "@/lib/briefings";
+import { findTopItem, getBriefings, itemCount, itemHref, periodLabel, weekNumber } from "@/lib/briefings";
 import ItemTable from "./ItemTable";
 
 export default function BriefingView({ b, isLatest }: { b: Briefing; isLatest: boolean }) {
@@ -67,7 +67,7 @@ export default function BriefingView({ b, isLatest }: { b: Briefing; isLatest: b
                 const anchor = findTopItem(b, t.name);
                 return (
                   <li key={t.name} className="top3-card" data-cat={t.category}>
-                    <a href={anchor ? `#${anchor}` : `#sec-${t.category}`}>
+                    <a href={anchor ? `/briefings/${b.id}/${anchor}` : `#sec-${t.category}`}>
                       <span className="top3-rank mono">{i + 1}</span>
                       <span className="cat-tag" data-cat={t.category}>
                         {CATEGORY_META[t.category].emoji} {CATEGORY_META[t.category].name}
@@ -96,7 +96,7 @@ export default function BriefingView({ b, isLatest }: { b: Briefing; isLatest: b
                     이 분류 지난 항목까지 보기
                   </Link>
                 </div>
-                {b.sections[k].length ? <ItemTable items={b.sections[k]} /> : <p className="none">이번 주 없음</p>}
+                {b.sections[k].length ? <ItemTable items={b.sections[k]} hrefFor={(it) => itemHref(b.id, it.name)} /> : <p className="none">이번 주 없음</p>}
               </section>
             ))}
           </section>

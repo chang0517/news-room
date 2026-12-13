@@ -56,6 +56,16 @@ export function allItems(): IndexedItem[] {
   );
 }
 
+/** 항목 정리 페이지 주소 */
+export function itemHref(briefingId: string, name: string) {
+  return `/briefings/${briefingId}/${slugify(name)}`;
+}
+
+/** 한 브리핑 안의 항목들을 분류 순서대로 */
+export function briefingItems(b: Briefing) {
+  return CATEGORY_KEYS.flatMap((k) => b.sections[k].map((it) => ({ ...it, category: k })));
+}
+
 export function findTopItem(b: Briefing, name: string) {
   const items = b.sections;
   for (const k of CATEGORY_KEYS) {

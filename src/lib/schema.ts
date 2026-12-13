@@ -38,6 +38,23 @@ export type Item = {
     airgapNote?: string;
   } | null;
   links: string[];
+  /** 항목을 눌렀을 때 보여 줄 정리. 참고한 기사를 읽고 씀. DETAIL_REQUIRED_FROM 이후 브리핑은 필수 */
+  detail?: ItemDetail;
+};
+
+export type ItemDetail = {
+  /** 핵심 정리 3~6줄 */
+  summary: string[];
+  /** 왜 화제인지 1~2문장 (선택) */
+  why?: string;
+  /** 주요 숫자 (선택) */
+  numbers?: { label: string; value: string }[];
+  /** 적용 방법 단계. skills 분류는 필수 */
+  howTo?: string[];
+  /** 한계·주의 (선택) */
+  caveats?: string[];
+  /** 참고한 기사·문서 */
+  sources: { title: string; url: string; site?: string; date?: string }[];
 };
 
 export type Briefing = {
@@ -55,6 +72,9 @@ export type Briefing = {
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** 이 날짜(id) 이후 브리핑부터 모든 항목에 detail이 필수 */
+export const DETAIL_REQUIRED_FROM = "2026-12-14";
 
 export function validateBriefing(b: unknown, fileId?: string): string[] {
   const e: string[] = [];
@@ -110,6 +130,26 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
         }
         if (!Array.isArray(it?.links) || it.links.some((l: unknown) => typeof l !== "string" || !/^https?:\/\//.test(l)))
           e.push(`${p}.links: http(s) 주소 배열`);
+        const d = it?.detail;
+        if (d === undefined) {
+          if (String(o.id) >= DETAIL_REQUIRED_FROM) e.push(`${p}.detail: 항목 정리가 필요함 (summary, sources 등)`);
+        } else if (!d || typeof d !== "object") e.push(`${p}.detail: 객체여야 함`);
+        else {
+          const strArr = (v: unknown, path: string, min: number, max: number, optional = false) => {
+            if (v === undefined && optional) return;
+            if (!Array.isArray(v) || v.length < min || v.length > max || v.some((x) => typeof x !== "string" || !x.trim()))
+              e.push(`${path}: 문자열 ${min}~${max}개 배열`);
+          };
+          strArr(d.summary, `${p}.detail.summary`, 3, 6);
+          str(d.why, `${p}.detail.why`, true);
+          strArr(d.howTo, `${p}.detail.howTo`, 2, 8, k !== "skills");
+          if (k === "skills" && d.howTo === undefined) e.push(`${p}.detail.howTo: Skills·활용법 항목은 적용 방법이 필수`);
+          strArr(d.caveats, `${p}.detail.caveats`, 1, 5, true);
+          if (d.numbers !== undefined && (!Array.isArray(d.numbers) || d.numbers.some((n: any) => !n?.label || !n?.value)))
+            e.push(`${p}.detail.numbers: { label, value } 배열`);
+          if (!Array.isArray(d.sources) || !d.sources.length || d.sources.some((s: any) => !s?.title || !/^https?:\/\//.test(s?.url ?? "")))
+            e.push(`${p}.detail.sources: { title, url } 1개 이상`);
+        }
         const key = String(it?.name ?? "").toLowerCase();
         if (seen.has(key)) e.push(`${p}: "${it.name}"이(가) 다른 분류에도 있음 (항목은 분류 하나에만)`);
         seen.add(key);

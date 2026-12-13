@@ -73,7 +73,7 @@ export default function ArchiveSearch({ items }: { items: IndexedItem[] }) {
             <ul className="result-list">
               {results.map((it) => (
                 <li key={`${it.briefingId}-${it.name}`}>
-                  <Link href={`/briefings/${it.briefingId}#${it.anchor}`} className="result">
+                  <Link href={`/briefings/${it.briefingId}/${it.anchor}`} className="result">
                     <span className="cat-tag" data-cat={it.category}>
                       {CATEGORY_META[it.category].emoji} {CATEGORY_META[it.category].name}
                     </span>
