@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import BriefingView from "@/components/BriefingView";
-import { getBriefing, getBriefings, periodLabel } from "@/lib/briefings";
+import { dayLabel, getBriefing, getBriefings } from "@/lib/briefings";
 
 export const dynamicParams = false;
 
@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const b = getBriefing((await params).id);
-  return { title: b ? `${periodLabel(b)} 브리핑` : "브리핑" };
+  return { title: b ? `${dayLabel(b.id)} 업데이트` : "업데이트" };
 }
 
 export default async function BriefingPage({ params }: { params: Promise<{ id: string }> }) {

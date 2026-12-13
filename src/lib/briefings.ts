@@ -24,19 +24,18 @@ export function itemCount(b: Briefing) {
   return CATEGORY_KEYS.reduce((n, k) => n + b.sections[k].length, 0);
 }
 
-/** "12/06~12/13" */
+const md = (d: string) => `${d.slice(5, 7)}/${d.slice(8, 10)}`;
+
+/** "12/13", 여러 날을 다뤘으면 "12/06~12/13" */
 export function periodLabel(b: Briefing) {
-  const f = (d: string) => `${d.slice(5, 7)}/${d.slice(8, 10)}`;
-  return `${f(b.period.start)}~${f(b.period.end)}`;
+  return b.period.start === b.period.end ? md(b.period.end) : `${md(b.period.start)}~${md(b.period.end)}`;
 }
 
-/** ISO 주차 */
-export function weekNumber(dateStr: string) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  const day = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+/** "12월 13일 (일)" */
+export function dayLabel(id: string) {
+  const d = new Date(`${id}T00:00:00Z`);
+  const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getUTCDay()];
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${wd})`;
 }
 
 export function slugify(s: string) {
@@ -51,7 +50,7 @@ export type IndexedItem = Item & { category: CategoryKey; briefingId: string; pe
 export function allItems(): IndexedItem[] {
   return getBriefings().flatMap((b) =>
     CATEGORY_KEYS.flatMap((k) =>
-      b.sections[k].map((it) => ({ ...it, category: k, briefingId: b.id, period: periodLabel(b), anchor: slugify(it.name) })),
+      b.sections[k].map((it) => ({ ...it, category: k, briefingId: b.id, period: dayLabel(b.id), anchor: slugify(it.name) })),
     ),
   );
 }

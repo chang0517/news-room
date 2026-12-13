@@ -5,8 +5,8 @@ import { emailHtml, emailSubject, emailText } from "@/lib/email";
 export const dynamic = "force-dynamic";
 
 /**
- * Vercel Cron이 월요일 09:00 KST(vercel.json)에 부름.
- * 최신 브리핑이 최근 36시간 안에 올라왔을 때만 메일을 보냄 → 예약 작업이 실패한 주에 지난 브리핑을 또 보내지 않음.
+ * Vercel Cron이 매일 09:00 KST(vercel.json)에 부름.
+ * 최신 업데이트가 최근 20시간 안에 올라왔을 때만 메일을 보냄 → 소식이 없어 업데이트를 건너뛴 날엔 메일도 안 감.
  *
  * 필요한 환경 변수: CRON_SECRET, RESEND_API_KEY, MAIL_FROM, MAIL_TO(쉼표로 여러 명), SITE_URL
  * 미리보기: /api/cron/send-briefing?preview=1 (Authorization: Bearer CRON_SECRET)
@@ -29,8 +29,8 @@ export async function GET(req: Request) {
   }
 
   const ageHours = (Date.now() - Date.parse(b.publishedAt)) / 3_600_000;
-  if (!id && ageHours > 36) {
-    return NextResponse.json({ sent: false, reason: `최신 브리핑(${b.id})이 ${Math.round(ageHours)}시간 전 것이라 안 보냄` });
+  if (!id && ageHours > 20) {
+    return NextResponse.json({ sent: false, reason: `최신 업데이트(${b.id})이 ${Math.round(ageHours)}시간 전 것이라 안 보냄` });
   }
 
   const { RESEND_API_KEY, MAIL_FROM, MAIL_TO } = process.env;

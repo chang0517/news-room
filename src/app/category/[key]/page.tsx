@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
         </h1>
         <p className="page-desc">{meta.desc}</p>
         <p className="b-meta mono">
-          {weeks.length}주 · {items.length}개
+          업데이트 {weeks.length}번 · {items.length}개
         </p>
       </header>
 
@@ -44,11 +44,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
         weeks.map((id) => {
           const list = items.filter((it) => it.briefingId === id);
           return (
-            <section key={id} className="cat-sec" data-cat={key} aria-label={`${list[0].period} 주`}>
+            <section key={id} className="cat-sec" data-cat={key} aria-label={list[0].period}>
               <div className="cat-sec-head">
                 <h2 className="mono week-h">{list[0].period}</h2>
                 <Link href={`/briefings/${id}`} className="sub-link">
-                  이 주 브리핑 전체 보기
+                  그날 업데이트 전체 보기
                 </Link>
               </div>
               <ItemTable items={list} hrefFor={(it) => itemHref(id, it.name)} />

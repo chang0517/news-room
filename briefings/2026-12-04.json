@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-04",
+  "period": {
+    "start": "2026-12-03",
+    "end": "2026-12-04"
+  },
+  "publishedAt": "2026-12-13T10:00:00Z",
+  "quiet": false,
+  "summary": "중국발 공개 모델이 연달아 나옴. 특히 Qwen4-35B-A3B는 가벼운데 똑똑해서 사내 후보 1순위감.",
+  "top3": [
+    {
+      "category": "model",
+      "name": "Qwen4-35B-A3B",
+      "line": "GPU 한 장에도 올라가는 가벼운 공개 모델, 같은 급에서 확 앞섬"
+    }
+  ],
+  "sections": {
+    "model": [
+      {
+        "name": "Qwen4-35B-A3B",
+        "org": "Alibaba",
+        "date": "12/4",
+        "what": "Qwen4의 첫 공개 가중치 모델. 전체 35B 중 3B만 켜지는 MoE라 가벼움. 글·이미지·영상 입력, 문맥 100만 토큰, Apache 2.0",
+        "idea": "사내 GPU 한 장에 올려 기존 모델과 사내 업무 질문으로 비교",
+        "build": {
+          "how": "바로 가능",
+          "difficulty": "하",
+          "airgap": "가능"
+        },
+        "links": [
+          "https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/"
+        ],
+        "detail": {
+          "oneLine": "GPU 한 장짜리 서버에서도 돌아갈 만큼 가벼운데, 비슷한 크기 공개 모델보다 꽤 똑똑한 새 모델이야.",
+          "explain": [
+            "Alibaba의 Qwen 팀이 새 세대 Qwen4를 내면서, 그중 하나를 가중치까지 공개했어. 이름의 35B는 전체 파라미터가 350억 개라는 뜻이고, A3B는 \"Active 3B\", 즉 질문 하나를 처리할 때 실제로 쓰는 건 30억 개뿐이라는 뜻이야.",
+            "이게 왜 중요하냐면, 답을 만드는 속도와 비용은 '실제로 쓰는 파라미터 수'에 거의 비례하거든. 전체 지식은 35B급인데 계산은 3B급이라, 작은 GPU에서도 빠르게 돌아. 사내에서 여러 사람이 동시에 쓰는 챗봇이나, 대량 문서를 한꺼번에 요약하는 일처럼 '많이, 빨리' 돌려야 하는 곳에 잘 맞아.",
+            "글만 받는 게 아니라 이미지·영상도 입력으로 받고, 한 번에 100만 토큰까지 읽을 수 있어. 긴 설계 문서나 로그 파일을 통째로 넣고 질문하기 좋은 조건이야. 라이선스는 Apache 2.0이라 회사에서 쓰거나 고쳐 쓰는 데 제약이 거의 없어.",
+            "가중치는 BF16(원본), FP8(절반 크기), GGUF(로컬 실행용으로 압축한 형식) 세 가지로 나왔어. 서버에서 여러 명이 쓰려면 FP8을 vLLM에, 개인 PC나 작은 서버에서 시험해 보려면 GGUF를 llama.cpp 같은 도구에 올리면 돼. 다만 가장 센 Qwen4-Max는 공개하지 않고 API로만 쓸 수 있어."
+          ],
+          "summary": [
+            "12/4 Alibaba Qwen 팀 발표. Qwen4의 첫 공개 가중치 모델, Apache 2.0",
+            "전체 35B 중 3B만 쓰는 MoE라 작은 GPU에서도 빠름",
+            "글·이미지·영상 입력, 문맥 100만 토큰",
+            "BF16·FP8·GGUF로 배포. 대표 모델 Qwen4-Max는 비공개"
+          ],
+          "why": "독립 평가(Artificial Analysis)에서 지능 지수 25를 받았는데, 비슷한 크기 공개 모델의 중앙값이 9야. 가벼운 급에서 확 앞서 나간 거라 여러 매체가 같이 다뤘어.",
+          "forUs": "폐쇄망에서 가장 현실적인 후보야. GPU가 넉넉하지 않아도 되고, 라이선스도 깔끔해. 사내 챗봇·문서 요약처럼 동시 사용자가 많은 서비스의 기본 모델로 시험해 볼 만해.",
+          "glossary": [
+            {
+              "term": "A3B (Active 3B)",
+              "meaning": "질문 하나에 실제로 계산에 쓰는 파라미터가 3B라는 뜻. 속도·비용은 이 숫자를 따라감"
+            },
+            {
+              "term": "GGUF",
+              "meaning": "llama.cpp 같은 로컬 실행 도구용으로 모델을 압축·포장한 파일 형식"
+            },
+            {
+              "term": "Apache 2.0",
+              "meaning": "상업적 사용·수정·재배포를 거의 자유롭게 허용하는 라이선스"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "전체 / 활성 파라미터",
+              "value": "35B / 3B"
+            },
+            {
+              "label": "문맥 길이",
+              "value": "100만 토큰"
+            },
+            {
+              "label": "Artificial Analysis 지능 지수",
+              "value": "25 (비슷한 공개 모델 중앙값 9)"
+            },
+            {
+              "label": "라이선스",
+              "value": "Apache 2.0"
+            }
+          ],
+          "howTo": [
+            "외부망에서 Hugging Face 가중치(FP8 또는 GGUF)를 받아 반입",
+            "FP8은 vLLM 같은 서빙 엔진, GGUF는 llama.cpp·magnitude 같은 로컬 엔진에 올림",
+            "지금 쓰는 사내 모델과 같은 사내 업무 질문 셋으로 정답률·속도·답 길이를 비교"
+          ],
+          "caveats": [
+            "활성 파라미터를 3.8B로 적은 기사도 있음",
+            "독립 테스트에서 답이 같은 크기 모델 중앙값보다 약 2배 길었음 → 실제 처리량은 그만큼 줄 수 있음"
+          ],
+          "sources": [
+            {
+              "title": "Alibaba opens Qwen4-35B-A3B with multimodal input and million-token context",
+              "url": "https://technode.com/2026/12/04/alibaba-opens-qwen4-35b-a3b-with-multimodal-input-and-million-token-context/",
+              "site": "TechNode",
+              "date": "12/4"
+            },
+            {
+              "title": "Alibaba Qwen4-35B-A3B: open-weight MoE, 1M context",
+              "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+              "site": "MarkTechPost",
+              "date": "12/4"
+            },
+            {
+              "title": "Alibaba Qwen releases open-weight Qwen4-35B-A3B under Apache-2.0",
+              "url": "https://letsdatascience.com/news/alibaba-qwen-releases-open-weight-qwen4-35b-a3b-under-apache-dfa38350",
+              "site": "Let's Data Science"
+            }
+          ]
+        }
+      },
+      {
+        "name": "MiniMax M4",
+        "org": "MiniMax",
+        "date": "12/3",
+        "what": "출시. 가중치는 몇 주 안에 공개 예정",
+        "idea": "가중치가 공개되면 사내 후보에 추가",
+        "build": {
+          "how": "가중치 공개 후",
+          "difficulty": "하",
+          "airgap": "가능"
+        },
+        "links": [
+          "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+        ]
+      }
+    ],
+    "skills": [],
+    "agent": [],
+    "infra": [],
+    "semi": [],
+    "security": [],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": []
+}

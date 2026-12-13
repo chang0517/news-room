@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORY_META } from "@/lib/schema";
-import { briefingItems, getBriefing, getBriefings, itemHref, periodLabel, slugify } from "@/lib/briefings";
+import { briefingItems, dayLabel, getBriefing, getBriefings, itemHref, slugify } from "@/lib/briefings";
 import { BuildCell } from "@/components/ItemTable";
 
 export const dynamicParams = false;
@@ -56,7 +56,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   return (
     <article className="wrap item-page" data-cat={it.category}>
       <nav className="crumbs" aria-label="위치">
-        <Link href={isLatest ? "/" : `/briefings/${b.id}`}>{periodLabel(b)} 브리핑</Link>
+        <Link href={isLatest ? "/" : `/briefings/${b.id}`}>{dayLabel(b.id)} 업데이트</Link>
         <span aria-hidden="true">/</span>
         <Link href={`/category/${it.category}`}>
           {meta.emoji} {meta.name}
@@ -85,8 +85,38 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         <div className="item-main">
           {d ? (
             <>
+              {d.oneLine ? (
+                <section className="one-line" aria-label="한 줄로 말하면">
+                  <span className="one-line-label">한 줄로 말하면</span>
+                  <p>{d.oneLine}</p>
+                </section>
+              ) : null}
+
+              {d.explain?.length ? (
+                <section aria-labelledby="exp-h" className="item-sec explain">
+                  <h2 id="exp-h">쉽게 풀어보면</h2>
+                  {d.explain.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </section>
+              ) : null}
+
+              {d.glossary?.length ? (
+                <section aria-labelledby="glo-h" className="item-sec">
+                  <h2 id="glo-h">용어 풀이</h2>
+                  <dl className="glossary">
+                    {d.glossary.map((g) => (
+                      <div key={g.term}>
+                        <dt>{g.term}</dt>
+                        <dd>{g.meaning}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
               <section aria-labelledby="sum-h" className="item-sec">
-                <h2 id="sum-h">정리</h2>
+                <h2 id="sum-h">핵심만 추리면</h2>
                 <ul className="dots">
                   {d.summary.map((s) => (
                     <li key={s}>{s}</li>
@@ -98,6 +128,13 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
                 <section aria-labelledby="why-h" className="item-sec">
                   <h2 id="why-h">왜 화제인지</h2>
                   <p>{d.why}</p>
+                </section>
+              ) : null}
+
+              {d.forUs ? (
+                <section aria-labelledby="us-h" className="item-sec for-us">
+                  <h2 id="us-h">우리한테는</h2>
+                  <p>{d.forUs}</p>
                 </section>
               ) : null}
 
@@ -172,7 +209,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </aside>
       </div>
 
-      <nav className="pager" aria-label="같은 주 다른 항목">
+      <nav className="pager" aria-label="같은 날 다른 항목">
         {prev ? (
           <Link href={itemHref(b.id, prev.name)} className="pager-link">
             <span>← {prev.name}</span>

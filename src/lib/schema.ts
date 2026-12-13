@@ -1,4 +1,4 @@
-// 브리핑 데이터 형식. briefings/YYYY-MM-DD.json 한 파일 = 한 주 브리핑.
+// 브리핑 데이터 형식. briefings/YYYY-MM-DD.json 한 파일 = 하루 업데이트 (좋은 소식이 있는 날만).
 // 사이트와 scripts/validate.ts가 같이 씀 — import 없이 두기 (node가 바로 실행).
 
 export const CATEGORY_KEYS = ["model", "skills", "agent", "infra", "semi", "security", "etc"] as const;
@@ -43,10 +43,18 @@ export type Item = {
 };
 
 export type ItemDetail = {
-  /** 핵심 정리 3~6줄 */
+  /** 한 줄로 말하면 — 이 분야를 모르는 사람도 바로 알아듣는 말로 */
+  oneLine: string;
+  /** 쉽게 풀어보면 — 2~6문단. 뭔지, 어떻게 돌아가는지, 비유, 전과 뭐가 다른지 */
+  explain: string[];
+  /** 핵심만 3~6줄 */
   summary: string[];
-  /** 왜 화제인지 1~2문장 (선택) */
+  /** 왜 화제인지 (선택) */
   why?: string;
+  /** 우리한테는 — 폐쇄망·사내 시스템 개발 관점에서 무슨 의미인지 (선택) */
+  forUs?: string;
+  /** 용어 풀이 (선택) */
+  glossary?: { term: string; meaning: string }[];
   /** 주요 숫자 (선택) */
   numbers?: { label: string; value: string }[];
   /** 적용 방법 단계. skills 분류는 필수 */
@@ -58,13 +66,16 @@ export type ItemDetail = {
 };
 
 export type Briefing = {
-  /** 파일 이름과 같음: 기간 마지막 날 YYYY-MM-DD */
+  /** 파일 이름과 같음: 업데이트 날짜 YYYY-MM-DD (매일 1개, 좋은 소식이 있는 날만) */
   id: string;
+  /** 다룬 기간. 매일 업데이트면 보통 지난 업데이트 다음 날 ~ 오늘 */
   period: { start: string; end: string };
   publishedAt: string;
-  /** 조용한 주면 true, sections는 비워 둠 */
+  /** 매일 업데이트는 소식이 없으면 파일을 만들지 않으니 보통 false */
   quiet: boolean;
+  /** 그날 한 줄 요약 */
   summary: string;
+  /** 오늘의 핵심 1~3개 */
   top3: { category: CategoryKey; name: string; line: string }[];
   sections: Record<CategoryKey, Item[]>;
   continuing: { title: string; text: string; link?: string }[];
@@ -89,12 +100,13 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
   if (fileId && o.id !== fileId) e.push(`id(${o.id})가 파일 이름(${fileId})과 다름`);
   if (!o.period || !DATE.test(o.period.start ?? "") || !DATE.test(o.period.end ?? "")) e.push("period.start/end: YYYY-MM-DD");
   else if (o.period.end !== o.id) e.push("period.end는 id와 같아야 함");
+  else if (o.period.start > o.period.end) e.push("period.start가 end보다 늦음");
   if (Number.isNaN(Date.parse(o.publishedAt))) e.push("publishedAt: ISO 날짜여야 함");
   if (typeof o.quiet !== "boolean") e.push("quiet: true/false");
   str(o.summary, "summary");
 
   if (!Array.isArray(o.top3) || o.top3.length > 3) e.push("top3: 최대 3개 배열");
-  else if (!o.quiet && o.top3.length === 0) e.push("top3: 조용한 주가 아니면 1개 이상");
+  else if (!o.quiet && o.top3.length === 0) e.push("top3: 오늘의 핵심 1개 이상");
   else
     o.top3.forEach((t: any, i: number) => {
       if (!CATEGORY_KEYS.includes(t?.category)) e.push(`top3[${i}].category: ${CATEGORY_KEYS.join("|")}`);
@@ -140,8 +152,15 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
             if (!Array.isArray(v) || v.length < min || v.length > max || v.some((x) => typeof x !== "string" || !x.trim()))
               e.push(`${path}: 문자열 ${min}~${max}개 배열`);
           };
+          str(d.oneLine, `${p}.detail.oneLine`);
+          strArr(d.explain, `${p}.detail.explain`, 2, 6);
+          if (Array.isArray(d.explain) && d.explain.join("").length < 300)
+            e.push(`${p}.detail.explain: 너무 짧음 (모르는 사람도 이해하게 300자 이상으로 풀어서)`);
           strArr(d.summary, `${p}.detail.summary`, 3, 6);
           str(d.why, `${p}.detail.why`, true);
+          str(d.forUs, `${p}.detail.forUs`, true);
+          if (d.glossary !== undefined && (!Array.isArray(d.glossary) || d.glossary.some((g: any) => !g?.term || !g?.meaning)))
+            e.push(`${p}.detail.glossary: { term, meaning } 배열`);
           strArr(d.howTo, `${p}.detail.howTo`, 2, 8, k !== "skills");
           if (k === "skills" && d.howTo === undefined) e.push(`${p}.detail.howTo: Skills·활용법 항목은 적용 방법이 필수`);
           strArr(d.caveats, `${p}.detail.caveats`, 1, 5, true);

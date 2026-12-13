@@ -20,8 +20,8 @@ export function RadarMark({ size = 26 }: { size?: number }) {
 export default function Header() {
   const path = usePathname();
   const links = [
-    { href: "/", label: "이번 주", active: path === "/" },
-    { href: "/briefings", label: "지난 브리핑·검색", active: path.startsWith("/briefings") },
+    { href: "/", label: "오늘", active: path === "/" },
+    { href: "/briefings", label: "지난 업데이트·검색", active: path.startsWith("/briefings") },
   ];
   return (
     <header className="header">
@@ -30,7 +30,7 @@ export default function Header() {
           <RadarMark />
           <span className="logo-text">
             외부 신기술 레이더
-            <small>Weekly Tech Radar</small>
+            <small>Daily Tech Radar</small>
           </span>
         </Link>
         <nav className="header-nav" aria-label="주 메뉴">

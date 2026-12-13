@@ -1,0 +1,182 @@
+{
+  "id": "2026-12-09",
+  "period": {
+    "start": "2026-12-09",
+    "end": "2026-12-09"
+  },
+  "publishedAt": "2026-12-13T10:00:00Z",
+  "quiet": false,
+  "summary": "에이전트를 '운영'하는 기반이 나온 날. 에이전트마다 권한·승인을 붙이고, 기다리는 시간을 없애는 쪽.",
+  "top3": [
+    {
+      "category": "agent",
+      "name": "Gemini 업무 에이전트 + minis",
+      "line": "에이전트마다 신원·권한·승인 단계를 기본으로"
+    },
+    {
+      "category": "agent",
+      "name": "Claude async tools",
+      "line": "도구 결과 기다리는 동안 다른 일 계속"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [
+      {
+        "name": "Gemini 업무 에이전트 + minis",
+        "org": "Google",
+        "date": "12/9",
+        "what": "기업 대상 전 세계 순차 배포. Workspace·M365·Slack·Jira 등 연결. minis는 에이전트마다 신원·제한된 권한·민감 작업 전 사람 승인",
+        "idea": "부서별 반복 업무 에이전트, 에이전트 권한·승인 설계 참고",
+        "build": {
+          "how": "사내 플랫폼에 에이전트별 계정·권한·승인 단계",
+          "difficulty": "상",
+          "airgap": "가능"
+        },
+        "links": [
+          "https://siliconangle.com/2026/12/09/google-just-unleashed-gemini-agent-to-transform-the-way-people-get-work-done/"
+        ],
+        "detail": {
+          "oneLine": "Google이 회사용 AI 에이전트를 전 세계에 풀면서, 에이전트 하나하나에 '사원증·권한·담당자'를 붙이는 방식을 기본으로 넣었어.",
+          "explain": [
+            "Gemini 업무 에이전트는 메일·문서·일정 같은 회사 업무 도구에 연결해서 일을 대신 해 주는 AI야. Google Workspace뿐 아니라 Microsoft 365, Slack, Jira 같은 다른 회사 도구에도 붙어. 12/9부터 전 세계 기업 고객에게 순차적으로 열리기 시작했어.",
+            "같이 나온 minis가 더 흥미로워. personal minis는 \"내 분신\"이라 내 권한으로만 움직이고, team minis는 팀이 같이 쓰는 동료 에이전트야. 팀원이 일을 넘기면 받아서 처리하고, 정해진 업무 흐름을 돌고, 대화 스레드에서 같이 일해.",
+            "핵심은 통제 장치야. 에이전트마다 자기 신원이 있고, 담당자(사람)가 지정되고, 접근할 수 있는 범위가 제한되고, 민감한 작업 전에는 사람 승인을 받아야 해. 기본값으로 일반 직원은 team minis를 만들 수 없고, 관리자가 그룹별로 권한을 줘야 만들 수 있어. 신입 사원에게 계정·권한·사수를 붙여 주는 것과 같은 구조야.",
+            "관리자는 에이전트 뒤에서 돌 모델로 Gemini 말고도 Claude Opus 5.5·Sonnet 5.5를 고를 수 있고, OpenAI 모델도 곧 미리보기로 붙는다고 해. 모델은 갈아 끼우는 부품이 되고, 권한·승인 같은 운영 틀이 제품의 중심이 된 셈이야."
+          ],
+          "summary": [
+            "12/9 Google이 Gemini 업무 에이전트를 전 세계 기업으로 넓히고 minis를 공개",
+            "personal minis: 내 권한으로 움직이는 분신 / team minis: 팀이 같이 쓰는 동료 에이전트",
+            "에이전트마다 신원·담당자·접근 범위 제한·민감 작업 전 승인이 기본",
+            "일반 직원은 기본적으로 team minis를 못 만들고, 관리자가 그룹별로 허용",
+            "관리자가 Claude Opus 5.5·Sonnet 5.5도 고를 수 있음, OpenAI 모델은 미리보기 예정"
+          ],
+          "why": "에이전트를 '직원처럼 계정·권한·담당자가 있는 존재'로 다루는 설계를 대형 업무 도구가 기본으로 넣은 첫 사례급이야.",
+          "forUs": "사내 플랫폼에 에이전트를 여러 개 운영하게 되면 \"이 에이전트가 무슨 권한으로 뭘 했는지\"가 바로 문제가 돼. 에이전트별 서비스 계정, 담당자 필드, 허용 도구 목록, 민감 작업 승인 단계를 처음부터 설계에 넣어 두면 나중에 감사·보안 대응이 훨씬 쉬워져. minis의 구조를 그대로 체크리스트로 쓰면 돼.",
+          "glossary": [
+            {
+              "term": "에이전트",
+              "meaning": "질문에 답만 하는 게 아니라, 도구를 써서 여러 단계 작업을 스스로 이어서 하는 AI"
+            },
+            {
+              "term": "신원 (identity)",
+              "meaning": "시스템이 '누가 했는지' 구분할 수 있게 에이전트마다 주는 계정"
+            },
+            {
+              "term": "미리보기 (preview)",
+              "meaning": "정식 출시 전에 일부 고객에게 먼저 열어 주는 단계"
+            }
+          ],
+          "caveats": [
+            "배포 기간이 기사마다 다름 (10일 / 몇 주)",
+            "team minis에 회사 메일 주소가 생긴다는 얘기는 확인 안 됨"
+          ],
+          "sources": [
+            {
+              "title": "Google just unleashed Gemini agent to transform the way people get work done",
+              "url": "https://siliconangle.com/2026/12/09/google-just-unleashed-gemini-agent-to-transform-the-way-people-get-work-done/",
+              "site": "SiliconANGLE",
+              "date": "12/9"
+            },
+            {
+              "title": "Google Cloud's Gemini agent, minis starts rollout for businesses",
+              "url": "https://www.constellationr.com/insights/news/google-clouds-gemini-agent-minis-starts-rollout-businesses",
+              "site": "Constellation Research"
+            },
+            {
+              "title": "Google Gemini agent for every business, with minis",
+              "url": "https://betanews.com/article/google-gemini-agent-every-business-minis/",
+              "site": "BetaNews"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Claude async tools",
+        "org": "Anthropic",
+        "date": "12/9",
+        "what": "도구 결과를 기다리는 동안 다른 일을 계속하는 기능. Messages API 정식, Managed Agents 베타",
+        "idea": "오래 걸리는 도구(대량 문서 검색, 테스트 실행)를 비동기로 처리",
+        "build": {
+          "how": "앱 쪽 구조라 모델 상관없이 구현 가능",
+          "difficulty": "중",
+          "airgap": "가능"
+        },
+        "links": [
+          "https://claude.com/blog/async-tools"
+        ],
+        "detail": {
+          "oneLine": "AI가 오래 걸리는 작업을 맡겨 놓고 멍하니 기다리지 않고, 그동안 다른 일을 하다가 결과가 오면 이어서 처리하게 해 주는 기능이야.",
+          "explain": [
+            "에이전트는 일하면서 '도구'를 불러. 테스트 실행, 문서 검색, 데이터 분석 같은 것들이야. 지금까지는 도구를 부르면 결과가 올 때까지 AI가 그냥 멈춰 있었어. 20분짜리 테스트를 돌리면 20분 동안 아무것도 안 하는 거지.",
+            "async tools는 이걸 바꿔. 앱이 \"이 결과는 나중에 줄게\"라고 먼저 답하면, Claude는 그동안 할 수 있는 다른 일을 해. 예를 들어 테스트가 도는 동안 릴리스 노트를 쓰고 있다가, 테스트 결과가 도착하면 실패한 항목을 분석하는 식이야. 사람으로 치면 빌드 걸어 놓고 메일 정리하는 것과 같아.",
+            "기존 도구 정의를 고칠 필요는 없고, 호출할 때마다 \"이건 결과를 나중에 보낸다\"를 고를 수 있어. 일반 API(Messages API)에서는 정식 기능이고, Anthropic이 운영해 주는 에이전트 실행 환경(Managed Agents)에서는 베타야. Managed Agents에서는 하위 에이전트들이 일을 계속하면서 사용자 메시지에도 답할 수 있어.",
+            "중요한 건 이게 '모델 기능'이라기보다 '앱 구조'라는 점이야. 도구 호출을 대기열로 보내고, 끝나면 결과를 대화에 이어 붙이는 구조는 사내 모델을 쓰는 우리 플랫폼에서도 똑같이 만들 수 있어."
+          ],
+          "summary": [
+            "도구 결과를 기다리는 동안 Claude가 다른 일을 계속함",
+            "앱이 \"결과는 나중에\"라고 알리고, 끝나면 결과를 따로 보내면 Claude가 이어서 처리",
+            "기존 도구 정의 그대로, 호출마다 비동기 여부 선택",
+            "Messages API는 정식, Managed Agents는 공개 베타"
+          ],
+          "why": "에이전트가 오래 일할수록 '기다리는 시간'이 전체 시간의 큰 부분이 되는데, 이걸 줄이는 표준 방법이 처음 공식 기능으로 나왔어.",
+          "forUs": "사내 챗봇에서 \"검색이 오래 걸려서 답이 늦다\", \"테스트 돌리는 동안 화면이 멈춘다\" 같은 불만이 있으면 바로 쓸 수 있는 구조야. 모델이 Claude가 아니어도 앱 쪽에서 구현하면 돼.",
+          "glossary": [
+            {
+              "term": "도구 (tool)",
+              "meaning": "에이전트가 일하면서 부르는 외부 기능. 검색·코드 실행·DB 조회 등"
+            },
+            {
+              "term": "비동기 (async)",
+              "meaning": "결과를 기다리며 멈추지 않고, 결과가 오면 그때 이어서 처리하는 방식"
+            },
+            {
+              "term": "대기열 (queue)",
+              "meaning": "처리할 작업을 줄 세워 두는 곳. 작업자가 하나씩 꺼내 처리함"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "지원 모델",
+              "value": "Claude Opus 4.8 이상"
+            },
+            {
+              "label": "글의 예시",
+              "value": "20분짜리 테스트 실행"
+            }
+          ],
+          "howTo": [
+            "오래 걸리는 도구부터 고름: 테스트 실행, 대량 문서 검색, 데이터 분석",
+            "그 도구가 호출되면 바로 \"접수됨, 결과는 나중에\"라고 응답하고 실제 작업은 대기열로 보냄",
+            "작업이 끝나면 결과를 대화에 이어서 넣어 줌",
+            "사내 모델을 쓰더라도 이 구조는 앱 쪽에서 똑같이 만들 수 있음"
+          ],
+          "caveats": [
+            "도구가 도는 동안 할 다른 일이 있을 때만 이득",
+            "Amazon Bedrock·Google Cloud·Microsoft Foundry에서는 Messages API에서만 됨"
+          ],
+          "sources": [
+            {
+              "title": "Keep agents working while they wait for tools",
+              "url": "https://claude.com/blog/async-tools",
+              "site": "Claude 블로그",
+              "date": "12/9"
+            },
+            {
+              "title": "Async tools 문서",
+              "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+              "site": "Claude Platform Docs"
+            }
+          ]
+        }
+      }
+    ],
+    "infra": [],
+    "semi": [],
+    "security": [],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": []
+}

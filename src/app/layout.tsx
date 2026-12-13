@@ -7,7 +7,7 @@ import Header, { RadarMark } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: { default: "외부 신기술 레이더", template: "%s · 외부 신기술 레이더" },
-  description: "매주 월요일, 지난 7일 동안 외부에서 뜬 AI 모델·에이전트·인프라 신기술을 사내 관점으로 정리한 브리핑",
+  description: "매일 아침, 외부에서 뜬 AI·에이전트·인프라·반도체 신기술 중 굵직한 것만 골라 쉽게 풀어 쓴 업데이트",
 };
 
 export const viewport: Viewport = {
@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="logo-text">외부 신기술 레이더</span>
             </span>
             <p>
-              매주 월요일 07:49에 지난 7일을 훑어서 올려. 서로 다른 소스 2곳 이상에서 화제거나, 숫자가 빠르게 크거나, 대형 발표인 것만 남겨.
+              매일 오전 8시쯤 지난 업데이트 이후 소식을 훑어. 출처 2곳 이상에서 확인되고, 대형 공식 발표·새 제품 분야·빠르게 크는 숫자 중 하나에 해당하는 것만 남겨. 그런 게 없는 날은 건너뛰어.
             </p>
           </div>
         </footer>
