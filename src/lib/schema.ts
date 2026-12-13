@@ -26,7 +26,7 @@ export type Item = {
   what: string;
   /** 반응 수치: "+3,692 스타", "시드 1,800만 달러" 등 (선택) */
   signals?: string[];
-  /** 사내 활용 아이디어 */
+  /** 활용 아이디어 */
   idea: string;
   /** 직접 만들 수 있나. 해당 없음이면 null */
   build: {
@@ -50,6 +50,24 @@ export type Briefing = {
   sections: Record<CategoryKey, Item[]>;
   continuing: { title: string; text: string; link?: string }[];
   tryThis: string[];
+  /** 보안 배너. 조용한 주에도 채울 수 있음. 없으면 [] (예전 파일은 필드가 없어도 됨) */
+  security?: SecurityItem[];
+};
+
+export const SECURITY_LEVELS = ["긴급", "주의", "참고"] as const;
+export type SecurityLevel = (typeof SECURITY_LEVELS)[number];
+
+export type SecurityItem = {
+  /** 긴급: 사내에서 쓰는 것에 바로 영향, 이번 주 조치 / 주의: 점검 필요 / 참고: 알아만 두기 */
+  level: SecurityLevel;
+  title: string;
+  /** 무슨 일인지 — CVE 번호·영향 버전 등 숫자 포함 */
+  what: string;
+  /** 어디에 영향 (예: "사내 vLLM 서빙", "npm 의존성", "사내 인증") */
+  affects?: string;
+  /** 사내에서 할 일 */
+  action: string;
+  links: string[];
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -121,6 +139,23 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
   else o.continuing.forEach((c: any, i: number) => (str(c?.title, `continuing[${i}].title`), str(c?.text, `continuing[${i}].text`)));
 
   if (!Array.isArray(o.tryThis) || o.tryThis.length > 2) e.push("tryThis: 최대 2개 배열");
+
+  if (o.security !== undefined) {
+    if (!Array.isArray(o.security)) e.push("security: 배열 (없으면 [])");
+    else {
+      if (o.security.length > 5) e.push("security: 최대 5개");
+      o.security.forEach((s: any, i: number) => {
+        const p = `security[${i}]`;
+        if (!SECURITY_LEVELS.includes(s?.level)) e.push(`${p}.level: ${SECURITY_LEVELS.join("|")}`);
+        str(s?.title, `${p}.title`);
+        str(s?.what, `${p}.what`);
+        str(s?.affects, `${p}.affects`, true);
+        str(s?.action, `${p}.action`);
+        if (!Array.isArray(s?.links) || !s.links.length || s.links.some((l: unknown) => typeof l !== "string" || !/^https?:\/\//.test(l)))
+          e.push(`${p}.links: http(s) 주소 1개 이상`);
+      });
+    }
+  }
 
   return e;
 }

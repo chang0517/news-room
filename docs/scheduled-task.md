@@ -27,10 +27,15 @@
    - top3: 최대 3개, { category, name, line }. name은 아래 sections의 항목 이름과 똑같이.
    - sections: model / skills / agent / infra / etc. 비면 [].
      각 항목: name, org(선택), date("MM/DD", 선택), what(숫자 포함), signals(스타·투자·사용자 수 같은 반응 수치, 선택),
-     idea(사내 활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 해당 없으면 null),
+     idea(활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 해당 없으면 null),
      links(http 주소 배열).
    - continuing: 최대 3개 { title, text, link(선택) }. 없으면 [].
    - tryThis: 사내에서 바로 해볼 작은 실험 1~2개.
+   - security: 보안 배너, 최대 5개, 없으면 []. 조용한 주에도 따로 채움.
+     넣을 것: 사내에서 쓸 만한 오픈소스·AI 도구(vLLM, Ollama, LangChain, MCP 서버, GitLab, Jenkins, Kubernetes 등)의 CVE·공급망 공격(npm·PyPI·Hugging Face 악성 패키지·모델),
+     AI 도구를 통한 데이터 유출·프롬프트 인젝션 사례, 암호·인증 관련 권고.
+     각 항목: { level: "긴급"(사내에서 쓰는 것에 바로 영향, 이번 주 조치) | "주의"(점검 필요) | "참고", title, what(CVE 번호·영향 버전 포함), affects(어디에 영향, 선택), action(사내에서 할 일), links }.
+     보안 항목은 sections에 다시 넣지 말 것.
    - publishedAt: 지금 시각 ISO.
    - 조용한 주면 quiet: true, summary: "이번 주는 조용함", top3·sections는 비우고 끝.
    - 말투: 반말, 낮고 편한 말투, 쉬운 우리말, 짧게.

@@ -27,6 +27,16 @@ export function emailHtml(b: Briefing, siteUrl: string) {
         .map((t) => `<li>${CATEGORY_META[t.category].emoji} <b>${esc(t.name)}</b> — ${esc(t.line)}</li>`)
         .join("")}</ol>`;
 
+  const lvColor = { 긴급: "#b42318", 주의: "#9a5b00", 참고: "#1d5fc4" } as const;
+  const security = b.security?.length
+    ? `<div style="margin:24px 0 0;background:#121d30;color:#e9eef6;border-radius:10px;padding:16px 18px"><p style="margin:0 0 8px;font-weight:800;font-size:15px">🛡️ 보안 레이더 · ${b.security.length}건</p>${b.security
+        .map(
+          (s) =>
+            `<p style="margin:8px 0 0;font-size:14px;line-height:1.6"><span style="background:${lvColor[s.level]};color:#fff;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:700">${s.level}</span> <b>${esc(s.title)}</b><br><span style="color:#a3b0c4">할 일: ${esc(s.action)}</span></p>`,
+        )
+        .join("")}</div>`
+    : "";
+
   const tryThis = b.tryThis.length
     ? `<h2 style="margin:24px 0 8px;font-size:16px">이번 주 해볼 만한 것</h2><ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">${b.tryThis.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
     : "";
@@ -35,11 +45,12 @@ export function emailHtml(b: Briefing, siteUrl: string) {
 <div style="max-width:640px;margin:0 auto;padding:32px 20px">
 <p style="margin:0 0 8px;font-size:12px;color:#5b6677;letter-spacing:.04em">주간 외부 신기술 레이더 · ${periodLabel(b)} · 신호 ${itemCount(b)}건</p>
 <h1 style="margin:0 0 8px;font-size:22px;line-height:1.45">${esc(b.summary)}</h1>
+${security}
 ${top}
 <h2 style="margin:28px 0 0;font-size:16px">분류별 정리</h2>
 ${sections}
 ${tryThis}
-<p style="margin:32px 0 0"><a href="${esc(url)}" style="display:inline-block;background:#0b6e99;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:700;font-size:14px">전체 브리핑 보기 (표·링크·사내 활용)</a></p>
+<p style="margin:32px 0 0"><a href="${esc(url)}" style="display:inline-block;background:#0b6e99;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:700;font-size:14px">전체 브리핑 보기 (표·링크·활용 아이디어)</a></p>
 </div></body></html>`;
 }
 

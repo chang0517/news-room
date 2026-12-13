@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORY_KEYS, CATEGORY_META, type Briefing } from "@/lib/schema";
 import { findTopItem, getBriefings, itemCount, periodLabel, weekNumber } from "@/lib/briefings";
 import ItemTable from "./ItemTable";
+import SecurityBanner from "./SecurityBanner";
 
 export default function BriefingView({ b, isLatest }: { b: Briefing; isLatest: boolean }) {
   const all = getBriefings();
@@ -50,6 +51,8 @@ export default function BriefingView({ b, isLatest }: { b: Briefing; isLatest: b
           </ul>
         </aside>
       </header>
+
+      {b.security ? <SecurityBanner items={b.security} /> : null}
 
       {b.quiet ? (
         <section className="quiet">

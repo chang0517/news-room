@@ -154,6 +154,45 @@ a:hover { color: var(--accent); }
 .dist-bar span { display: block; height: 100%; background: var(--cat); border-radius: 3px; min-width: 0; }
 .dist-n { text-align: right; font-weight: 600; }
 
+/* ---------- security banner (어느 테마에서도 짙은 남색 띠) ---------- */
+.sec-banner {
+  --sb-bg: #121d30;
+  --sb-ink: #e9eef6;
+  --sb-muted: #a3b0c4;
+  --sb-line: #2a3a55;
+  --sb-card: #18263d;
+  --lv-urgent: #ff7d70;
+  --lv-warn: #f4b94e;
+  --lv-info: #82b8ff;
+  background: var(--sb-bg);
+  color: var(--sb-ink);
+  border-radius: 14px;
+  padding: 22px clamp(18px, 2.4vw, 28px) 24px;
+  margin-bottom: 48px;
+}
+:root[data-theme="dark"] .sec-banner { --sb-bg: #17223a; --sb-card: #1e2c47; --sb-line: #33456a; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sec-banner { --sb-bg: #17223a; --sb-card: #1e2c47; --sb-line: #33456a; }
+}
+.sec-banner[data-urgent] { box-shadow: inset 0 3px 0 var(--lv-urgent); }
+.sec-banner-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; }
+.sec-banner-head h2 { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
+.sec-banner-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--sb-muted); }
+.sec-urgent { font-weight: 700; color: var(--lv-urgent); }
+.sec-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 16px; }
+.sec-card { display: grid; align-content: start; gap: 8px; background: var(--sb-card); border: 1px solid var(--sb-line); border-radius: 10px; padding: 16px 18px; }
+.sec-card[data-level="긴급"] { --lv: var(--lv-urgent); }
+.sec-card[data-level="주의"] { --lv: var(--lv-warn); }
+.sec-card[data-level="참고"] { --lv: var(--lv-info); }
+.sec-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sec-level { font-size: 12px; font-weight: 800; color: var(--sb-bg); background: var(--lv); padding: 1px 9px; border-radius: 6px; }
+.sec-affects { font-size: 12px; color: var(--sb-muted); border: 1px solid var(--sb-line); padding: 0 8px; border-radius: 6px; }
+.sec-title { font-size: 16px; line-height: 1.45; }
+.sec-what { font-size: 13px; color: var(--sb-muted); }
+.sec-action { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; font-size: 14px; font-weight: 600; padding-top: 8px; border-top: 1px dashed var(--sb-line); }
+.sec-action span { font-size: 12px; font-weight: 800; color: var(--lv); padding-top: 1px; }
+.sec-card .links a { color: var(--lv-info); }
+
 /* ---------- section heads ---------- */
 .sec-h { display: flex; align-items: baseline; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 18px; }
 .sec-num { font-size: 13px; font-weight: 600; color: var(--accent); }

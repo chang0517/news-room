@@ -68,7 +68,7 @@ export default function ItemTable({ items, extra }: { items: Item[]; extra?: (it
           <tr>
             <th scope="col" className="c-name">이름</th>
             <th scope="col" className="c-what">뭔지</th>
-            <th scope="col" className="c-idea">사내 활용 아이디어</th>
+            <th scope="col" className="c-idea">활용 아이디어</th>
             <th scope="col" className="c-build">직접 만들 수 있나</th>
             <th scope="col" className="c-link">링크</th>
           </tr>
@@ -94,7 +94,7 @@ export default function ItemTable({ items, extra }: { items: Item[]; extra?: (it
                   </div>
                 ) : null}
               </td>
-              <td className="c-idea" data-label="사내 활용">
+              <td className="c-idea" data-label="활용 아이디어">
                 {it.idea}
               </td>
               <td className="c-build" data-label="직접 만들기">
