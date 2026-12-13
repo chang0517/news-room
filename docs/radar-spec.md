@@ -40,7 +40,7 @@
 | 🛠️ Skills·활용법 | Claude·GPT 같은 도구를 더 잘 쓰는 법: 스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소 | Anthropic 에이전트 구성 가이드, last30days-skill, DESIGN.md |
 | 🤖 에이전트 | 에이전트 제품·기능·프레임워크·운영 기반 | async tools, Gemini minis, Meta Muse, AI 브라우저(Aside) |
 | 🏗️ 인프라·배포 | 온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련 | AWS AI Factories, magnitude |
-| 🔬 반도체·EDA | 칩 설계·검증용 AI, 회로 코드(RTL·Verilog) 생성 모델, EDA 도구의 AI 기능, 수율·계측 데이터 분석 | (예시는 쌓이면 추가) |
+| 🔬 반도체·EDA | 칩 설계·검증용 AI, 회로 코드(RTL·Verilog) 생성 모델, EDA 도구의 AI 기능, 수율·계측 데이터 분석 | Synopsys Sentaurus II, TU/e AI 에이전트 칩 설계 |
 | 🔒 보안 | AI·개발 도구 취약점, 공급망 공격(악성 패키지·모델), 데이터 유출 사례, 암호·인증 관련 변화 | 양자내성 암호 전환 권고 |
 | 📌 기타 | 정책·투자 흐름 중 사내에 영향 있는 것 | |
 
