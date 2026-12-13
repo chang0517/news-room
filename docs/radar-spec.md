@@ -40,7 +40,7 @@
 | 🛠️ Skills·활용법 | Claude·GPT 같은 도구를 더 잘 쓰는 법: 스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소 | Anthropic 에이전트 구성 가이드, last30days-skill, DESIGN.md |
 | 🤖 에이전트 | 에이전트 제품·기능·프레임워크·운영 기반 | async tools, Gemini minis, Meta Muse, AI 브라우저(Aside) |
 | 🏗️ 인프라·배포 | 온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련 | AWS AI Factories, magnitude |
-| 🔬 반도체·EDA | 칩 설계·검증용 AI, 회로 코드(RTL·Verilog) 생성 모델, EDA 도구의 AI 기능, 수율·계측 데이터 분석 | Synopsys Sentaurus II, TU/e AI 에이전트 칩 설계 |
+| 🔬 반도체 설계 | 반도체 설계 관점의 새 기술 전반: 칩 구조(칩렛·3D 적층·뉴로모픽 등), 새 메모리 구조(HBM·3D DRAM·NAND), 설계에 영향 주는 공정·패키징 변화(후면 전력, High-NA 등), 설계·검증용 AI와 EDA 도구, 수율·계측 데이터 분석 | Synopsys Sentaurus II, TU/e AI 에이전트 칩 설계 |
 | 🔒 보안 | AI·개발 도구 취약점, 공급망 공격(악성 패키지·모델), 데이터 유출 사례, 암호·인증 관련 변화 | 양자내성 암호 전환 권고 |
 | 📌 기타 | 정책·투자 흐름 중 사내에 영향 있는 것 | |
 
@@ -60,7 +60,7 @@
 | 정리된 소식 | TLDR AI, Ben's Bites, Latent Space, Simon Willison, The Rundown AI | 하루~일주일 늦지만 걸러져 있음 |
 | 한국어 | GeekNews(news.hada.io) | HN 위주 요약 |
 | 돈 흐름 | TechCrunch 등 투자·매출 뉴스 | 진짜 크는 곳인지 확인용 |
-| 반도체·EDA | Synopsys·Cadence·Siemens EDA 블로그, SemiAnalysis, arXiv(cs.AR) 하드웨어용 LLM 논문 | 🔬 분류용 |
+| 반도체 설계 | Synopsys·Cadence·Siemens EDA 블로그, 주요 반도체 회사·파운드리·메모리 회사 발표, 학회(IEDM 12월·ISSCC 2월·VLSI 6월·DAC 6~7월·Hot Chips 8월), SemiAnalysis, Tom's Hardware 반도체, arXiv(cs.AR) | 🔬 분류용 |
 | 보안 | GitHub Security Advisories, 주요 보안 뉴스 | 🔒 분류용 |
 
 참고: GitHub 주간 추이는 trendshift.io, ossinsight.io/trending/ai 같은 곳이 정리를 잘 해둠
@@ -80,7 +80,7 @@
 | 대형 회사 정식 발표 | OpenAI·Anthropic·Google·Meta·Microsoft·AWS·NVIDIA·Alibaba 등의 출시·정식 전환·가격 대폭 변경. 예고·티저·유출은 제외 |
 | 새 제품 종류 | 전에 없던 종류의 제품·기능 (예: 능동형 에이전트, 하루 단위 장시간 작업) |
 | 빠르게 크는 숫자 | GitHub 하루 +1,000 스타 이상 또는 주간 Trending 상위 / HN 첫 페이지 300점 이상 / 투자 1,000만 달러 이상을 2곳 이상이 보도 |
-| 🔬 반도체·EDA | Synopsys·Cadence·Siemens·NVIDIA 등의 칩 설계 AI 발표, 주목받는 논문·오픈소스 (이 분야는 소식이 드물어서 조금 느슨하게) |
+| 🔬 반도체 설계 | 주요 회사의 새 칩·메모리 구조나 공정·패키징 기술 발표, 주요 학회의 눈에 띄는 논문, 칩 설계 AI·EDA 발표, 주목받는 오픈소스 (이 분야는 AI 뉴스에 묻히기 쉬워서 조금 느슨하게) |
 | 🔒 보안 | 널리 쓰는 AI·개발 도구의 심각한 취약점(CVSS 9 이상), 공급망 공격, 정부·대형 기관 권고 |
 
 **③ 빼는 것**
@@ -112,7 +112,7 @@
 (같은 표)
 ### 🏗️ 인프라·배포
 (같은 표)
-### 🔬 반도체·EDA
+### 🔬 반도체 설계
 (같은 표)
 ### 🔒 보안
 (같은 표)
