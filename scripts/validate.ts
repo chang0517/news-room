@@ -33,3 +33,19 @@ if (bad) {
   console.error(`\n${bad}개 파일에 문제가 있음. 고친 뒤 다시 실행해.`);
   process.exit(1);
 }
+
+// skills/catalog.json (Skills 모음)
+import { validateCatalog } from "../src/lib/skillSchema.ts";
+const catPath = join(import.meta.dirname, "..", "skills", "catalog.json");
+try {
+  const errs = validateCatalog(JSON.parse(readFileSync(catPath, "utf8")));
+  if (errs.length) {
+    console.error("✗ skills/catalog.json");
+    for (const e of errs) console.error(`   - ${e}`);
+    process.exit(1);
+  }
+  console.log("✓ skills/catalog.json");
+} catch (err) {
+  console.error(`✗ skills/catalog.json: ${(err as Error).message}`);
+  process.exit(1);
+}

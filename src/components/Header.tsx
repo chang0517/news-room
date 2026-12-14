@@ -21,6 +21,7 @@ export default function Header() {
   const path = usePathname();
   const links = [
     { href: "/", label: "오늘", active: path === "/" },
+    { href: "/skills", label: "Skills 모음", active: path.startsWith("/skills") },
     { href: "/briefings", label: "지난 업데이트·검색", active: path.startsWith("/briefings") },
   ];
   return (

@@ -41,7 +41,7 @@
    - period: { start: 기간 시작, end: 오늘 }, publishedAt: 지금 시각 ISO, quiet: false.
    - summary: 오늘 소식을 한 줄로.
    - top3: 1~3개 { category, name, line }. name은 sections의 항목 이름과 똑같이.
-   - sections: model / skills / agent / browser / infra / semi / security / etc. 비면 [].
+   - sections: model / skills / agent / browser / dev / knowledge / work / data / infra / semi / security / etc. 비면 [].
      각 항목: name, org(선택), date("MM/DD", 선택), what(숫자 포함), signals(반응 수치, 선택),
      idea(활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 null),
      links(http 주소 배열), detail(필수, 아래).
@@ -67,8 +67,13 @@
    - sources: [{ title, url, site, date }] 실제로 읽은 기사·문서.
    - 말투: 반말, 편하고 쉬운 우리말. 딱딱한 보고서체 금지.
 
-5. 검사·올리기
+5. Skills 모음 갱신
+   - 오늘 🛠️ Skills·활용법에 넣은 skill 중 계속 쓸 만한 것(단발성 아님, 설치해서 쓰는 skill)은 skills/catalog.json에도 추가해.
+     형식은 src/lib/skillSchema.ts의 SkillEntry. README를 읽고 쓰고, 설치 명령은 README에 있는 그대로.
+   - 이미 있는 skill은 stars·starsAt만 갱신 (GitHub 검색 API로 확인).
+
+6. 검사·올리기
    - npm ci (처음 한 번) 후 npm run validate. 에러가 나면 고치고 다시.
-   - git add briefings/ → 커밋 메시지 "update: MM/DD (N건)" → main에 push.
+   - git add briefings/ skills/ → 커밋 메시지 "update: MM/DD (N건)" → main에 push.
    - 마지막에 summary, top3, 걸러 낸 후보와 이유를 짧게 보고해.
 ```

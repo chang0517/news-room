@@ -1,7 +1,7 @@
 // 브리핑 데이터 형식. briefings/YYYY-MM-DD.json 한 파일 = 하루 업데이트 (좋은 소식이 있는 날만).
 // 사이트와 scripts/validate.ts가 같이 씀 — import 없이 두기 (node가 바로 실행).
 
-export const CATEGORY_KEYS = ["model", "skills", "agent", "browser", "infra", "semi", "security", "etc"] as const;
+export const CATEGORY_KEYS = ["model", "skills", "agent", "browser", "dev", "knowledge", "work", "data", "infra", "semi", "security", "etc"] as const;
 export type CategoryKey = (typeof CATEGORY_KEYS)[number];
 
 export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; desc: string }> = {
@@ -9,6 +9,10 @@ export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; d
   skills: { emoji: "🛠️", name: "Skills·활용법", desc: "스킬, 프롬프트·작업 방식, 공식 사용 가이드, 인기 skill 저장소" },
   agent: { emoji: "🤖", name: "에이전트", desc: "에이전트 제품·기능·프레임워크·운영 기반" },
   browser: { emoji: "🌐", name: "AI 브라우저", desc: "AI가 들어간 브라우저, 에이전트가 사람 대신 웹을 쓰게 하는 브라우저 기술, 기업용 브라우저 통제" },
+  dev: { emoji: "💻", name: "개발 방식", desc: "AI 코딩 도구(IDE·CLI·코드 리뷰 봇)와, 앞선 팀들이 에이전트로 개발하는 방식·숫자" },
+  knowledge: { emoji: "📚", name: "사내 지식·검색", desc: "사내 문서 검색(RAG), 문서 AI, 지식 관리 — 사내 시스템에 바로 응용할 것" },
+  work: { emoji: "🧑‍💼", name: "일하는 방식", desc: "회사들이 AI로 조직·업무를 어떻게 바꿨는지, 내부 메모·생산성 숫자·사례" },
+  data: { emoji: "📊", name: "데이터·분석", desc: "자연어로 데이터 묻기(text-to-SQL), 분석·BI용 AI, 대량 데이터 처리" },
   infra: { emoji: "🏗️", name: "인프라·배포", desc: "온프레미스·로컬 추론, 서빙, 폐쇄망 도입 관련" },
   semi: { emoji: "🔬", name: "반도체 설계", desc: "반도체 설계 관점의 새 기술: 칩 구조(칩렛·3D 적층), 새 메모리 구조(HBM·DRAM·NAND), 설계에 영향 주는 공정·패키징 변화, 설계·검증용 AI와 EDA 도구, 주요 학회(IEDM·ISSCC·VLSI·DAC) 발표" },
   security: { emoji: "🔒", name: "보안", desc: "Windows·Linux 서버·PC 보안 패치와 실제 공격에 쓰이는 취약점, 사내 인프라(웹서버·메일·인증·가상화·네트워크 장비) 취약점, AI·개발 도구 취약점, 공급망 공격, 데이터 유출, 암호·인증 변화" },

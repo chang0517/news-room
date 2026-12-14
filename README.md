@@ -22,7 +22,9 @@
 | `/briefings` | 날짜별 업데이트 목록 + 전체 항목 검색 (분류 필터) |
 | `/briefings/[id]` | 특정 날 업데이트 |
 | `/briefings/[id]/[item]` | 항목 정리: 한 줄로 말하면, 쉽게 풀어보면, 용어 풀이, 핵심, 우리한테는, 적용 방법, 출처 |
-| `/category/[key]` | 분류(model·skills·agent·browser·infra·semi·security·etc)별로 모든 날의 항목 모아보기 |
+| `/skills` | Skills 모음: 지금 쓸 만한 skill 전체를 용도별로. 설치·쓰는 법·폐쇄망 반입법 |
+| `/skills/[slug]` | skill 하나 자세히 |
+| `/category/[key]` | 분류(model·skills·agent·browser·dev·knowledge·work·data·infra·semi·security·etc)별로 모든 날의 항목 모아보기 |
 
 ## 데이터 형식
 

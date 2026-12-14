@@ -249,6 +249,10 @@
       }
     ],
     "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
     "infra": [
       {
         "name": "magnitude",
