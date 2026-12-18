@@ -1,0 +1,373 @@
+{
+  "id": "2026-12-18",
+  "period": {
+    "start": "2026-12-14",
+    "end": "2026-12-18"
+  },
+  "publishedAt": "2026-12-18T06:41:20.539Z",
+  "quiet": false,
+  "summary": "AI가 내 컴퓨터를 실시간으로 대신 쓰기 시작했고, 메모리는 위로 쌓는 3D DRAM 경쟁에 들어감. vCenter는 실제 공격 중이라 패치가 급함.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "VMware vCenter 인증 우회 (CVE-2026-123903) 실제 악용",
+      "line": "로그인 없이 가상화 관리 서버 장악, 실제 공격 중 — 8.0 U3m 이상으로"
+    },
+    {
+      "category": "agent",
+      "name": "OpenAI Skydive",
+      "line": "말하면 Mac 화면 보고 바로 클릭·입력하는 실시간 에이전트"
+    },
+    {
+      "category": "semi",
+      "name": "IEDM 2026 차세대 DRAM 발표 (3D DRAM·HBM)",
+      "line": "삼성 16층 3D DRAM, SK하이닉스 LLM 기준 HBM 셀 평가"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [
+      {
+        "name": "OpenAI Skydive",
+        "org": "OpenAI",
+        "date": "12/14",
+        "what": "ChatGPT Mac 앱 안의 실시간 음성 에이전트. 화면을 보면서 말 끝나기 전부터 클릭·입력·앱 전환. 화면 반응 속도 17~26배, 분당 약 300번 클릭. 미국 Pro·Business 사용자부터, Windows는 준비 중",
+        "signals": [
+          "TechRadar·Cult of Mac·Gadget Review 등 다수 보도",
+          "2025년 인수한 Mac 자동화 팀(Sky) 결과물"
+        ],
+        "idea": "반복 화면 작업(사내 시스템 입력·조회)을 말로 시키는 데스크톱 에이전트 시제품",
+        "build": {
+          "how": "공개 화면 이해 모델 + OS 접근성 API(클릭·입력) + 음성 인식으로 축소판 구현. 승인 단계·작업 기록 필수",
+          "difficulty": "상",
+          "airgap": "부분",
+          "airgapNote": "Skydive 자체는 외부 서비스라 불가, 같은 구조를 사내 모델로 만드는 건 가능"
+        },
+        "links": [
+          "https://techradar.com/ai-platforms-assistants/openais-skydive-is-so-much-more-than-voice-control-for-your-mac-and-its-demo-nearly-brought-me-to-tears",
+          "https://www.igeeksblog.com/openai-skydive-chatgpt-mac/"
+        ],
+        "detail": {
+          "oneLine": "ChatGPT한테 말로 시키면, 내 Mac 화면을 보면서 직접 클릭하고 타이핑해서 일을 대신 해 주는 기능이야. 전보다 훨씬 빨라서 사람이 쓰는 것처럼 바로바로 움직여.",
+          "explain": [
+            "AI가 사람 대신 컴퓨터를 쓰는 기능(컴퓨터 사용 에이전트)은 전에도 있었어. 그런데 대부분 '화면 캡처 → 한참 생각 → 클릭 한 번'을 반복해서 느렸고, 일 시켜 놓고 기다리는 방식이었어. 그래서 실제로는 옆에서 지켜보기 답답하고, 중간에 말로 방향을 바꾸기도 어려웠어.",
+            "Skydive는 12/14 ChatGPT Mac 앱에 들어간 기능이야. 화면을 계속 보면서 음성이나 글로 명령을 받고, 말이 끝나기 전부터 움직이기 시작해. 일하는 도중에 '아니 그거 말고'라고 끼어들면 바로 방향을 바꿔. 비유하면, 전에는 메일로 일을 맡기는 원격 대리인이었다면 이번엔 옆자리에 앉아 내 말 듣고 바로 마우스를 잡는 동료 같은 거야.",
+            "OpenAI가 내세운 숫자는 17배·26배 빠르다는 건데, 이건 작업 전체가 아니라 '화면에 뭔가 바뀌었을 때 반응하는 속도'야. 분당 약 300번 클릭할 수 있다는 보도도 있어. 보도에 따르면 내부 모델은 GPT-6.1 Terra이고, 미국의 Pro·Business 사용자부터 열렸고 Windows는 준비 중이래.",
+            "의미는 '컴퓨터 사용 에이전트'가 기다리는 도구에서 실시간으로 같이 일하는 도구로 넘어갔다는 거야. 동시에 화면 전체를 AI가 보는 거라, 기업 입장에선 어떤 화면·데이터를 보게 둘지, 어떤 동작은 사람 승인을 받게 할지가 새 숙제가 됐어."
+          ],
+          "summary": [
+            "12/14 출시, ChatGPT Mac 데스크톱 앱 기능",
+            "음성·글 명령, 말하는 중에도 동작 시작, 중간에 끼어들어 방향 수정 가능",
+            "화면 반응 속도 17~26배(전체 작업 시간 아님), 분당 약 300번 클릭(보도)",
+            "미국 Pro·Business 사용자부터, Windows·다른 지역은 일정 미정",
+            "2025년 10월 인수한 Mac 자동화 스타트업 팀이 만듦"
+          ],
+          "why": "'AI가 내 컴퓨터를 실시간으로 대신 쓴다'는 걸 대형 회사가 정식 제품으로 낸 첫 사례급이라 TechRadar·Cult of Mac·Gadget Review 등 많은 매체가 데모와 함께 다뤘어.",
+          "forUs": "Skydive를 사내에 그대로 들이긴 어려워(외부 서비스, 화면 전체가 밖으로 나감). 대신 '사내 레거시 시스템 화면 작업을 말로 시키는 에이전트'는 직접 만들 만한 방향이야. API가 없는 오래된 사내 시스템일수록 효과가 커. 만든다면 화면 범위 제한, 저장·전송 같은 동작 전 승인, 모든 동작 기록을 처음부터 넣어야 해.",
+          "glossary": [
+            {
+              "term": "컴퓨터 사용 에이전트",
+              "meaning": "화면을 보고 마우스·키보드를 직접 조작해서 일하는 AI"
+            },
+            {
+              "term": "실시간 음성 에이전트",
+              "meaning": "말을 다 듣고 답하는 게 아니라 들으면서 바로 반응하고 끼어들기도 받는 AI"
+            },
+            {
+              "term": "접근성 API",
+              "meaning": "운영체제가 화면 요소를 읽고 조작할 수 있게 열어 둔 기능. 원래 장애인 보조 도구용"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "화면 반응 속도",
+              "value": "17~26배 빨라짐 (OpenAI 주장)"
+            },
+            {
+              "label": "클릭 속도",
+              "value": "분당 약 300번 (보도)"
+            },
+            {
+              "label": "출시",
+              "value": "2026-12-14, 미국 Pro·Business"
+            }
+          ],
+          "howTo": [
+            "사내에서 API 없이 화면으로만 쓰는 반복 업무 3~5개를 고르기 (조회·입력·결재 상신 등)",
+            "공개 화면 이해 모델 + OS 자동화(Windows UI Automation 등)로 '화면 읽기 → 클릭·입력' 최소 시제품 만들기",
+            "저장·전송·삭제 같은 되돌리기 어려운 동작은 무조건 사람 확인 버튼을 거치게 설계",
+            "모든 동작을 화면 요약과 함께 로그로 남겨 감사 가능하게"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 기사 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "OpenAI 공식 발표문을 직접 읽지 못함. 요금제·데이터 보관(화면·음성 미보관, 안전 점검 걸리면 텍스트 기록 보관 등)은 매체마다 다르게 보도됨",
+            "모델 이름(GPT-6.1 Terra)과 클릭 속도는 일부 매체 보도"
+          ],
+          "sources": [
+            {
+              "title": "OpenAI’s Skydive is so much more than voice control for your Mac",
+              "url": "https://techradar.com/ai-platforms-assistants/openais-skydive-is-so-much-more-than-voice-control-for-your-mac-and-its-demo-nearly-brought-me-to-tears",
+              "site": "TechRadar"
+            },
+            {
+              "title": "OpenAI launches Skydive, a much faster way for ChatGPT to use your Mac",
+              "url": "https://www.igeeksblog.com/openai-skydive-chatgpt-mac/",
+              "site": "iGeeksBlog"
+            },
+            {
+              "title": "OpenAI introduces Skydive, a real-time voice agent for Mac desktops",
+              "url": "https://techstrong.ai/articles/openai-introduces-skydive-a-real-time-voice-agent-for-mac-desktops/",
+              "site": "Techstrong.ai"
+            },
+            {
+              "title": "OpenAI's Skydive Puts a Voice-Controlled Agent on Your Mac",
+              "url": "https://www.gadgetreview.com/openais-skydive-puts-a-voice-controlled-agent-on-your-mac",
+              "site": "Gadget Review"
+            }
+          ]
+        }
+      }
+    ],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [
+      {
+        "name": "IEDM 2026 차세대 DRAM 발표 (3D DRAM·HBM)",
+        "org": "삼성전자·SK하이닉스",
+        "date": "12/12~16",
+        "what": "IEDM 2026에서 삼성은 다이 안에 셀을 16층 쌓은 3D DRAM, SK하이닉스는 커패시터 없는 4F² 셀과 'LLM 서빙 기준으로 HBM용 메모리 셀을 고르는' STCO 플랫폼 발표. STCO 논문(14-1)은 16단 HBM 가정에서 처리량 최대 2.3배, 에너지 최대 22% 절감",
+        "signals": [
+          "TrendForce·전자신문·아주경제 등 보도",
+          "SK하이닉스 기조연설 포함 논문 12편"
+        ],
+        "idea": "사내 AI 서버·메모리 로드맵 검토 때 '3D DRAM·맞춤 HBM' 시점을 일정에 반영",
+        "build": null,
+        "links": [
+          "https://www.trendforce.com/news/2026/12/16/news-iedm-2026-highlights-samsungs-16-layer-3d-dram-sk-hynixs-capacitorless-4f%C2%B2-dram-and-tsmcs-a14/",
+          "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+          "https://en.etnews.com/20261215200007"
+        ],
+        "detail": {
+          "oneLine": "메모리 칩을 평면이 아니라 아파트처럼 위로 쌓는 차세대 DRAM과, 'AI 서비스에 제일 잘 맞는 메모리'를 설계 단계에서 미리 골라내는 방법이 반도체 학회에서 나왔어.",
+          "explain": [
+            "DRAM은 컴퓨터가 일하는 동안 데이터를 잠깐 올려 두는 메모리야. 지금까지는 칩 표면에 셀(데이터 한 칸)을 평면으로 촘촘히 깔아서 용량을 늘려 왔는데, 셀을 더 작게 만드는 게 물리적으로 한계에 가까워졌어. 그래서 NAND처럼 셀을 위로 쌓는 3D DRAM이 다음 단계로 꼽혀 왔어. AI 서버에 쓰는 HBM은 완성된 DRAM 칩 여러 장을 포장 단계에서 쌓은 거라, 칩 '안에서' 셀을 쌓는 3D DRAM과는 다른 얘기야.",
+            "12/12~16 샌프란시스코 IEDM(반도체 소자 분야 최대 학회)에서 삼성은 한 칩 안에 셀을 16층으로 쌓은 수직 적층 DRAM 설계 전략을 발표했어. SK하이닉스는 셀에서 커패시터(전하를 담는 작은 통)를 아예 빼고 트랜지스터 몸체에 전하를 담는 4F² 셀을 내놨어. 비유하면 집마다 있던 물탱크를 없애고 배관 자체에 물을 담아서, 같은 땅에 집을 더 빽빽하게 짓는 셈이야.",
+            "SK하이닉스는 또 STCO(시스템과 기술을 같이 최적화하는 방법) 플랫폼 논문(14-1)을 냈어. 후보 메모리 셀들을 16단 HBM으로 만든다고 가정하고, 실제 LLM 서빙(대형 언어 모델 서비스) 성능으로 점수를 매긴 거야. 학회 프로그램에 따르면 큰 묶음 요청에선 산화물 3D FeRAM이 처리량 최대 2.3배, 작은 묶음에선 산화물 3D DRAM이 에너지 최대 22% 절감이 나왔어. 여기에 HBM 코어 다이에 넣는 커패시터(기존 대비 200배 넘는 용량)와 냉각 소자(모의실험상 접합 온도 20~30% 감소) 논문도 있었어.",
+            "의미는 메모리 설계 기준이 '칩 하나의 속도·용량'에서 'AI 서비스 전체 성능'으로 옮겨 가고 있다는 거야. 셀 구조를 고를 때부터 LLM이 어떻게 메모리를 쓰는지를 계산에 넣는 거고, 이건 맞춤형 HBM 경쟁이 셀 단계까지 내려왔다는 신호야."
+          ],
+          "summary": [
+            "IEDM 2026: 12/12~16, 샌프란시스코",
+            "삼성: 다이 안 16층 수직 적층 DRAM 설계 전략 발표",
+            "SK하이닉스: 커패시터 없는 4F² DRAM 셀, 논문 12편(기조연설 포함)",
+            "SK하이닉스 STCO 논문(14-1): 16단 HBM 가정, LLM 서빙 기준 처리량 최대 2.3배(3D FeRAM)·에너지 최대 22% 절감(3D DRAM)",
+            "HBM 코어 다이 내장 커패시터(200배+)·냉각 소자(접합 온도 20~30%↓, 모의실험) 발표"
+          ],
+          "why": "메모리 양대 회사가 같은 학회에서 차세대 DRAM 표준 경쟁을 벌여서 TrendForce·전자신문·아주경제 등이 '차세대 DRAM 주도권 싸움'으로 다뤘어.",
+          "forUs": "반도체 설계 쪽이라면 '워크로드(LLM 서빙) 기준으로 소자·셀을 평가하는' STCO 방식이 참고할 만해. 사내 설계·검증 데이터와 AI 서빙 시뮬레이터를 연결하면 비슷한 평가 틀을 만들 수 있어. AI 인프라 쪽은 3D DRAM이 양산되는 2030년 전후까지는 HBM 세대 교체가 핵심이라는 점만 알아 두면 돼.",
+          "glossary": [
+            {
+              "term": "IEDM",
+              "meaning": "매년 12월 열리는 반도체 소자 분야 최대 국제 학회"
+            },
+            {
+              "term": "3D DRAM",
+              "meaning": "칩 안에서 메모리 셀을 위로 여러 층 쌓은 DRAM"
+            },
+            {
+              "term": "4F²",
+              "meaning": "셀 하나가 차지하는 면적 단위. 지금 주력(6F²)보다 작아 같은 면적에 더 많이 넣음"
+            },
+            {
+              "term": "STCO",
+              "meaning": "시스템-기술 동시 최적화. 소자를 고를 때 최종 시스템 성능까지 같이 계산하는 설계 방식"
+            },
+            {
+              "term": "HBM",
+              "meaning": "DRAM 칩 여러 장을 수직으로 쌓아 AI 가속기 옆에 붙이는 고대역폭 메모리"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "삼성 적층 수",
+              "value": "16층 (다이 내부)"
+            },
+            {
+              "label": "STCO 처리량",
+              "value": "최대 2.3배 (3D FeRAM, 큰 배치)"
+            },
+            {
+              "label": "STCO 에너지",
+              "value": "최대 22% 절감 (3D DRAM, 작은 배치)"
+            },
+            {
+              "label": "HBM 냉각 소자",
+              "value": "접합 온도 20~30% 감소 (모의실험)"
+            }
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 기사 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "논문 원문(IEEE)은 읽지 못함. 숫자는 학회 프로그램을 인용한 보도 기준",
+            "STCO 결과는 실제 칩 측정이 아니라 평가 플랫폼(모의) 결과. 공동 연구 기관 정보는 매체마다 다름",
+            "3D DRAM 양산 시점은 2030년 전후로 보도됨"
+          ],
+          "sources": [
+            {
+              "title": "IEDM 2026 Highlights: Samsung's 16-Layer 3D DRAM, SK hynix's Capacitorless 4F² DRAM and TSMC's A14",
+              "url": "https://www.trendforce.com/news/2026/12/16/news-iedm-2026-highlights-samsungs-16-layer-3d-dram-sk-hynixs-capacitorless-4f%C2%B2-dram-and-tsmcs-a14/",
+              "site": "TrendForce",
+              "date": "12/16"
+            },
+            {
+              "title": "Keynote speech in IEDM 2026",
+              "url": "https://news.skhynix.com/en/keynote-speech-in-iedm-2026/",
+              "site": "SK hynix Newsroom"
+            },
+            {
+              "title": "Samsung, SK hynix vie to set next-generation DRAM standards at IEDM 2026",
+              "url": "https://en.etnews.com/20261215200007",
+              "site": "전자신문",
+              "date": "12/15"
+            },
+            {
+              "title": "SK海力士在IEDM上展示定制HBM设计",
+              "url": "https://www.ajudaily.com/view/20261217142870379",
+              "site": "아주경제",
+              "date": "12/17"
+            },
+            {
+              "title": "IEDM 2026 Technical Program",
+              "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf",
+              "site": "IEEE IEDM"
+            }
+          ]
+        }
+      }
+    ],
+    "security": [
+      {
+        "name": "VMware vCenter 인증 우회 (CVE-2026-123903) 실제 악용",
+        "org": "Broadcom VMware",
+        "date": "12/15",
+        "what": "vCenter 로그인 시스템(vmdir)을 LDAP로 우회하는 취약점(CVSS 9.8). 11/24 VMSA-2026-0011로 패치됐는데, 12/15 CISA가 실제 악용 확인으로 KEV 등재(연방기관 마감 12/18). 고친 버전 8.0 U3m / 9.0.2.0300 / 9.1.2, 임시 조치 없음",
+        "signals": [
+          "CISA KEV 12/15 등재",
+          "공개 PoC 존재",
+          "침입 후 약 69초 만에 가짜 SSO 관리자 생성 보고"
+        ],
+        "idea": "사내 vCenter 빌드 전수 확인 → 패치, SSO 관리자 계정·그룹 변경 이력 점검",
+        "build": null,
+        "links": [
+          "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "https://securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack",
+          "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter"
+        ],
+        "detail": {
+          "oneLine": "가상 서버들을 한꺼번에 관리하는 vCenter에 로그인 없이 들어가는 구멍이 실제 공격에 쓰이고 있어. 패치 말고는 막을 방법이 없으니 버전부터 확인해.",
+          "explain": [
+            "vCenter는 VMware 가상화 서버(ESXi)들을 한 화면에서 관리하는 중앙 관리 서버야. 사내 업무 서버 상당수가 VMware 위에 가상 머신으로 올라가 있다면, vCenter는 그 전부를 켜고 끄고 복제할 수 있는 '마스터 키' 같은 자리야. 그래서 vCenter가 털리면 서버 한 대가 아니라 가상화 위에 있는 시스템 전체가 위험해져.",
+            "이번 취약점(CVE-2026-123903, CVSS 9.8)은 vCenter 안의 디렉터리 서비스 vmdir에 있어. vmdir는 vCenter 로그인(SSO)의 사용자·권한 정보를 담는 주소록 같은 거고, 다른 프로그램이 LDAP(디렉터리 조회용 표준 통신 방식)로 여기에 물어봐. 이 LDAP 경로에서 인증 확인을 건너뛸 수 있어서, 네트워크로 vCenter에 닿기만 하면 로그인 없이 들어갈 수 있어. 비유하면 건물 정문은 잠갔는데, 출입증 명부가 있는 관리실 뒷문이 열려 있던 셈이야.",
+            "Broadcom은 11/24에 VMSA-2026-0011로 이미 고쳤어(8.0 U3m, 9.0.2.0300, 9.1.2). 패치 당일에 공격 코드(PoC)가 공개됐고 Rapid7도 재현했는데, 처음엔 실제 공격 보고가 없었어. 그런데 12/15 CISA가 실제 악용을 확인해서 KEV(실제로 공격에 쓰이는 취약점 목록)에 올렸고, 연방기관엔 12/18까지 고치라고 했어. 보도에 따르면 공격자는 들어온 뒤 약 69초 만에 가짜 SSO 관리자를 만들고 디렉터리 내용을 통째로 빼 갔대.",
+            "전과 달라진 점은 '패치는 있는데 아직 안 깐 곳'이 실제 표적이 됐다는 거야. 비슷한 vmdir 취약점(CVE-2026-123890, RPC 경로)도 이미 악용됐었으니, 8.0 U3m 이전 버전이면 두 개를 동시에 안고 있는 거야. 임시 조치가 없어서 업데이트가 유일한 해결책이야."
+          ],
+          "summary": [
+            "CVE-2026-123903: vCenter vmdir(VMware Directory Service) 인증 우회, LDAP 경로, CVSS 9.8",
+            "패치: VMSA-2026-0011 (11/24) — 8.0 U3m / 9.0.2.0300 / 9.1.2",
+            "12/15 CISA KEV 등재, 연방기관 조치 마감 12/18",
+            "Broadcom 공지상 임시 조치(workaround) 없음 → 업데이트만이 해결책",
+            "8.0 U3m을 이미 깔았다면(CVE-2026-123890 때) 추가 vCenter 업데이트 불필요"
+          ],
+          "why": "패치 당일 PoC 공개 → 3주 뒤 실제 악용 확인으로 KEV 등재까지 이어져서 SecurityWeek·Rapid7·SOCRadar 등 보안 매체가 연달아 다뤘어.",
+          "forUs": "사내 가상화가 VMware라면 이번 주 제일 급한 일이야. 폐쇄망이라도 내부 PC 한 대만 감염되면 vCenter까지 닿을 수 있어. vCenter 관리 화면·LDAP 접근을 관리망으로만 제한돼 있는지도 같이 봐.",
+          "glossary": [
+            {
+              "term": "vCenter",
+              "meaning": "VMware 가상화 서버들을 한곳에서 관리하는 중앙 관리 서버"
+            },
+            {
+              "term": "vmdir",
+              "meaning": "vCenter 로그인(SSO)의 사용자·권한 정보를 담는 디렉터리 서비스"
+            },
+            {
+              "term": "LDAP",
+              "meaning": "사용자·조직 정보 같은 디렉터리를 조회·수정하는 표준 통신 방식"
+            },
+            {
+              "term": "CISA KEV",
+              "meaning": "미국 사이버보안청이 '실제 공격에 쓰이는 게 확인된' 취약점만 모아 둔 목록"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "CVSS",
+              "value": "9.8"
+            },
+            {
+              "label": "패치 공개",
+              "value": "2026-11-24 (VMSA-2026-0011)"
+            },
+            {
+              "label": "KEV 등재 / 연방 마감",
+              "value": "12/15 / 12/18"
+            },
+            {
+              "label": "침입 후 관리자 생성까지",
+              "value": "약 69초 (보도)"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: vCenter 관리 화면(VAMI, https://<vcenter>:5480) 요약 화면이나 vSphere Client 'vCenter 정보'에서 버전·빌드 확인. SSH 셸에서는 vpxd -v",
+            "고친 버전: 8.0 → 8.0 Update 3m 이상, 9.0 → 9.0.2.0300 이상, 9.1 → 9.1.2 이상. 폐쇄망이면 Broadcom 지원 포털에서 패치 ISO를 받아 반입 후 VAMI 업데이트 또는 software-packages install --iso",
+            "업데이트 전 vCenter 스냅샷·파일 백업, 업데이트 후 서비스 재시작 확인(service-control --status --all)",
+            "임시 조치는 없음. 패치 전까지는 방화벽으로 vCenter(특히 LDAP·관리 포트) 접근을 관리자망 IP로만 제한",
+            "침해 흔적 점검: vSphere Client 관리 → Single Sign-On → 사용자 및 그룹에서 모르는 관리자 계정, Administrators 그룹 변경 확인. 11월 말 이후 SSO 감사 로그(/var/log/vmware/sso/, vmdir 로그)에서 이상한 LDAP 바인드·계정 생성 확인",
+            "의심 흔적이 있으면 SSO 관리자 비밀번호·서비스 계정 비밀번호 교체, 보안팀에 포렌식 요청"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 기사 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "최초 악용 시점(11/29설)과 공격 방식 세부는 매체마다 다르고 일부는 한 곳에서만 나옴",
+            "LDAP 포트 번호, 로그 경로는 일반 vCenter 구성 기준이라 버전별로 다를 수 있음. Broadcom 공지 확인 필요"
+          ],
+          "sources": [
+            {
+              "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "site": "CISA",
+              "date": "12/15"
+            },
+            {
+              "title": "Critical VMware vCenter flaw exploited in AI-assisted attack",
+              "url": "https://securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack",
+              "site": "SecurityWeek"
+            },
+            {
+              "title": "CVE-2026-123903: Critical VMware Directory Service Authentication Bypass affects vCenter",
+              "url": "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter",
+              "site": "Rapid7"
+            },
+            {
+              "title": "CVE-2026-123903 vCenter auth bypass",
+              "url": "https://socradar.io/blog/cve-2026-123903-vcenter-auth-bypass/",
+              "site": "SOCRadar"
+            },
+            {
+              "title": "VMware patches 23 flaws including another critical vCenter authentication bypass",
+              "url": "https://fieldeffect.com/blog/vmware-patches-23-flaws-including-another-critical-vcenter-authentication-bypass",
+              "site": "Field Effect"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": [
+    "사내 vCenter 빌드 번호를 전부 모아서 8.0 U3m / 9.0.2.0300 / 9.1.2 미만인 곳 목록 만들기",
+    "API 없는 사내 시스템 화면 작업 하나를 골라 '말로 시키는 화면 에이전트' 최소 시제품 만들어 보기"
+  ]
+}
