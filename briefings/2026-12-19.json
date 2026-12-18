@@ -1,0 +1,161 @@
+{
+  "id": "2026-12-19",
+  "period": {
+    "start": "2026-12-19",
+    "end": "2026-12-19"
+  },
+  "publishedAt": "2026-12-18T22:54:15.421Z",
+  "quiet": false,
+  "summary": "조용한 날. 회사 전화·화상회의 서버(Mitel)를 노린 공격이 확인돼서 패치가 급하고, 어제까지 마감인 CISA 22건도 다시 챙길 때.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "Mitel MiCollab·MiVB SVI 8건 + Acronis 백업 플러그인 2건 실제 악용 (CISA KEV)",
+      "line": "사내 전화·회의 서버 구멍 8개 실제 공격 중, 12/17 패치 나옴"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "Mitel MiCollab·MiVB SVI 8건 + Acronis 백업 플러그인 2건 실제 악용 (CISA KEV)",
+        "org": "Mitel · Acronis",
+        "date": "12/17~18",
+        "what": "Mitel이 MISA-2026-0015(15건, CVSS 10.0 두 건 포함) 중 8건이 실제 공격에 쓰인다고 확인했고, 12/17 전부 고친 버전을 냄(MiCollab 10.3 HF1 = 10.3.0.105, MiVB SVI R2.1.0.9-6). 12/18 CISA가 이 Mitel 8건과 Acronis Backup cPanel·WHM 플러그인 2건(CVE-2026-152070·152079, 권한 상승)을 KEV에 등재",
+        "signals": [
+          "CISA KEV 12/18 10건 등재",
+          "Mitel 공지 12/2 최초 → 12/17 rev 3.0(패치 공개)",
+          "11월 MiCollab 공격 사례: 침입 32분 만에 도메인 컨트롤러 도달"
+        ],
+        "idea": "사내 Mitel 통합 커뮤니케이션 서버·Acronis 백업 플러그인 사용 여부 확인 → 패치, 외부 노출 차단",
+        "build": null,
+        "links": [
+          "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+          "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/"
+        ],
+        "detail": {
+          "oneLine": "회사 전화·화상회의를 돌리는 Mitel 서버에 구멍 8개가 실제로 뚫리고 있었는데, 이제 패치가 나왔어. 백업 프로그램 Acronis 플러그인 2건도 같이 '실제 공격 중' 목록에 올라갔어.",
+          "explain": [
+            "Mitel MiCollab은 회사 전화(PBX), 메신저, 화상회의를 한데 묶는 통합 커뮤니케이션 서버고, MiVB SVI(MiVoice Business Solution Virtual Instance)는 그 전화 교환 기능을 가상 머신으로 돌리는 제품이야. 이런 서버는 직원 디렉터리(AD) 계정 정보를 들고 있고 외부에서 접속할 수 있게 열어 두는 경우가 많아서, 공격자 입장에선 사내망으로 들어가는 좋은 발판이야. 실제로 11월에 MiCollab이 뚫린 사례에선 공격자가 서버에 저장된 디렉터리 계정으로 32분 만에 도메인 컨트롤러까지 갔어.",
+            "Mitel은 12/2 MISA-2026-0015 공지를 처음 냈을 때 '공격받고 있는데 패치는 아직 없음, 설정 강화(KB000129466)로 버텨라'라고 했어. 이후 개정을 거쳐 12/17 rev 3.0에서 공지한 15건 중 8건이 실제 악용 중이라고 확인했고, 15건 전부 고친 버전을 내놨어. 그중 CVSS 10.0(만점)이 두 건이야. 비유하면 '문이 뚫렸으니 일단 가구로 막아 둬라'에서 '새 자물쇠 나왔다, 바꿔 달아라'로 바뀐 거야.",
+            "12/18 CISA는 이 Mitel 8건에 Acronis Backup의 cPanel·WHM 플러그인 취약점 2건을 더해 10건을 KEV(실제 공격에 쓰이는 취약점 목록)에 올렸어. Acronis 쪽은 로그 수집 권한 문제(CVE-2026-152070)와 명령어 주입(CVE-2026-152079, CVSS 8.8)으로, 서버 안에서 관리자 권한을 얻는 데 쓰여. 이 플러그인은 12/3에도 다른 취약점(CVE-2026-87887)이 KEV에 올랐었어.",
+            "의미는 사내 전화·회의 시스템처럼 보안팀이 덜 들여다보는 장비가 계속 표적이 되고 있다는 거야. 11월 MiCollab 5건, 12월 8건으로 한 달 새 두 번째라, 이 제품을 쓰면 패치뿐 아니라 외부 노출 자체를 줄이는 게 맞아."
+          ],
+          "summary": [
+            "Mitel MISA-2026-0015: MiCollab·MiVB SVI 취약점 15건, 그중 8건 실제 악용 확인, CVSS 10.0 두 건",
+            "고친 버전(12/17): MiCollab 10.3 HF1(10.3.0.105) 이상, MiVB SVI R2.1.0.9-6 이상",
+            "12/18 CISA KEV 10건 등재: Mitel 8건 + Acronis Backup cPanel·WHM 플러그인 2건",
+            "Acronis: CVE-2026-152070(권한 문제)·CVE-2026-152079(명령어 주입, 8.8), 둘 다 권한 상승",
+            "11월에도 MiCollab 5건이 KEV에 올라감 → 한 달 새 두 번째"
+          ],
+          "why": "제조사가 실제 악용을 직접 확인하고 CISA KEV까지 올라가서 SecurityOnline·ZeroHour·ThreadLinqs 등 보안 매체들이 '패치 없이 2주 넘게 공격당한 제로데이'로 다뤘어.",
+          "forUs": "사내 전화·화상회의가 Mitel이면 이번 주 안에 패치해야 해. 폐쇄망이어도 이런 서버는 외부 통화·원격 접속 때문에 바깥과 연결돼 있는 경우가 많아서 진입점이 돼. Acronis cPanel·WHM 플러그인은 웹호스팅용이라 사내엔 드물지만, 대외 홈페이지를 cPanel로 운영하는 곳이 있으면 확인해.",
+          "glossary": [
+            {
+              "term": "MiCollab",
+              "meaning": "Mitel의 통합 커뮤니케이션 서버. 전화·메신저·화상회의를 한데 묶음"
+            },
+            {
+              "term": "MiVB SVI",
+              "meaning": "Mitel 전화 교환(PBX) 기능을 가상 머신으로 돌리는 제품"
+            },
+            {
+              "term": "CISA KEV",
+              "meaning": "미국 사이버보안청이 '실제 공격에 쓰이는 게 확인된' 취약점만 모아 둔 목록"
+            },
+            {
+              "term": "권한 상승",
+              "meaning": "일반 사용자로 들어온 공격자가 관리자(root) 권한까지 얻는 것"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "Mitel 공지 취약점 / 실제 악용",
+              "value": "15건 / 8건"
+            },
+            {
+              "label": "최고 CVSS",
+              "value": "10.0 (2건)"
+            },
+            {
+              "label": "CISA KEV 등재",
+              "value": "12/18, 10건"
+            },
+            {
+              "label": "11월 사례: 침입 → 도메인 컨트롤러",
+              "value": "32분"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: MiCollab 관리 화면(Server Manager) 또는 SSH에서 버전 확인. 10.3.0.105 미만이면 해당. MiVB SVI는 관리 콘솔에서 R2.1.0.9-6 미만이면 해당",
+            "고친 버전 적용: MiCollab 10.3 HF1(10.3.0.105) 이상, MiVB SVI R2.1.0.9-6 이상. 폐쇄망이면 Mitel 지원 포털(MiAccess)에서 받아 반입 후 설치, 설치 전 백업·스냅샷",
+            "패치 전 임시 조치: Mitel KB000129466 설정 강화 적용, 인터넷에서 관리·웹 포털 접근 차단(방화벽·VPN 뒤로), 필요한 서비스만 열기",
+            "침해 흔적 점검: 12월 초 이후 MiCollab 서버의 낯선 계정·웹셸·예약 작업 확인, 서버에 저장된 AD 연동 계정의 로그인 기록을 도메인 컨트롤러에서 확인. 의심되면 연동 계정 비밀번호 교체",
+            "Acronis Backup cPanel·WHM 플러그인을 쓰면 Acronis 최신 빌드로 업데이트하고, 백업 계획에 모르는 사전·사후 명령(pre/post command)이 들어갔는지 확인"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 CISA·Mitel 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "영향 받는 MiVB SVI 버전 경계(R2.1.0.9-2 이하 vs -5 이하)가 매체마다 다름. Mitel 공지 확인 필요",
+            "CISA 12/18 목록의 Mitel 건수(7건 vs 8건)가 매체마다 다름",
+            "Acronis 플러그인 고친 빌드 번호는 확인 못 함"
+          ],
+          "sources": [
+            {
+              "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+              "site": "CISA",
+              "date": "12/18"
+            },
+            {
+              "title": "Mitel Product Security Advisory MISA-2026-0015",
+              "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+              "site": "Mitel",
+              "date": "12/17 (rev 3.0)"
+            },
+            {
+              "title": "Mitel MiCollab and MiVB SVI Zero-Day Exploited in the Wild",
+              "url": "https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "Mitel says MiCollab and MiVB SVI flaws are being exploited",
+              "url": "https://zerohour.day/story/182c13588595839b16081c1c7ea377a360c2a5b5",
+              "site": "ZeroHour"
+            },
+            {
+              "title": "CISA Adds 10 Known Exploited Vulnerabilities to KEV Catalog (Mitel MiCollab/MiVoice, Acronis Backup)",
+              "url": "https://intel.threadlinqs.com/threat/TL-2026-8815",
+              "site": "ThreadLinqs"
+            },
+            {
+              "title": "Acronis Backup Plugin for cPanel & WHM: Two More Flaws Exploited",
+              "url": "https://intel.threadlinqs.com/threat/TL-2026-8739",
+              "site": "ThreadLinqs"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [
+    {
+      "title": "CISA 12/16 KEV 22건 (어제 빠뜨림)",
+      "text": "12/16에 F5 BIG-IP, Veeam Service Provider Console, Fortinet FortiWeb, Cisco ASA, SAP, Windows 등 22건이 한꺼번에 KEV에 올라갔어. 연방기관 1차 마감이 12/19라 사내에 이 제품들이 있으면 이번 주 패치 목록에 넣어. 어제는 CISA 원문 확인을 못 해서 뺐던 건이야.",
+      "link": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "tryThis": [
+    "사내 장비 목록에서 Mitel·Veeam·F5·FortiWeb·Cisco ASA를 찾아 이번 주 KEV 패치 대상표 만들기"
+  ]
+}
