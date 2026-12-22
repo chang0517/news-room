@@ -1,0 +1,258 @@
+{
+  "id": "2026-12-23",
+  "period": {
+    "start": "2026-12-23",
+    "end": "2026-12-23"
+  },
+  "publishedAt": "2026-12-22T22:54:12.304Z",
+  "quiet": false,
+  "summary": "Claude 주력 모델이 같은 값에 한 단계 올라갔고, 에이전트 skill 생태계엔 수천 개 규모의 첫 대형 공급망 공격이 터짐.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "가짜 에이전트 skill 8,000개+로 Windows 정보 탈취 (LeaderboardCoup)",
+      "line": "인기 순위 조작한 가짜 skill이 설치하면 비밀번호·쿠키 탈취"
+    },
+    {
+      "category": "model",
+      "name": "Claude Opus 5.6 · Sonnet 5.6",
+      "line": "가격 그대로, 코딩·차트·문서 읽기 강화"
+    }
+  ],
+  "sections": {
+    "model": [
+      {
+        "name": "Claude Opus 5.6 · Sonnet 5.6",
+        "org": "Anthropic",
+        "date": "12/21",
+        "what": "Anthropic 새 모델 두 개 정식 출시. 가격은 5.5와 같음(Opus $4/$20, Sonnet $2/$10, 100만 토큰당 입력/출력). 코딩·분석·화면 디자인 강화, Opus는 시각·공간 이해와 복잡한 차트·문서 읽기 개선, Sonnet 5.6이 코딩 시험에서 이전 Opus를 넘음(보도). 무료 플랜 기본 모델이 Sonnet 5.6으로. Claude API·AWS·Google Cloud·Microsoft Foundry 제공. Opus 5.6엔 생물학 안전장치 강화와 LLM 사전학습 연구 요청을 Opus 5.5로 돌리는 분류기(세션 0.1% 미만 영향 추정)",
+        "signals": [
+          "SiliconANGLE·9to5Mac·XDA·The Next Web·Quartz·Yahoo Finance 등 보도",
+          "같은 날 OpenAI도 새 모델 공개"
+        ],
+        "idea": "사내에서 Claude를 클라우드(AWS·Google Cloud·Foundry) 경유로 쓰는 곳은 5.5 → 5.6 교체 비교 평가",
+        "build": {
+          "how": "모델 자체는 외부 서비스. 사내 평가 세트로 5.5와 5.6을 같은 조건에서 비교해 교체 여부 판단",
+          "difficulty": "하",
+          "airgap": "불가",
+          "airgapNote": "폐쇄망 직접 사용은 불가. 클라우드 경유 또는 온프레미스 랙(AWS AI Factories) 도입 시에만"
+        },
+        "links": [
+          "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+          "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+          "https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards"
+        ],
+        "detail": {
+          "oneLine": "Claude의 제일 똑똑한 모델(Opus)과 주력 모델(Sonnet)이 한 단계씩 올라갔어. 값은 그대로고, 코딩이랑 차트·문서 읽기가 좋아졌어.",
+          "explain": [
+            "Anthropic은 Claude를 크게 세 등급으로 팔아. 제일 똑똑하고 비싼 Opus, 대부분의 업무에 쓰는 주력 Sonnet, 가장 싸고 빠른 Haiku야. 회사들이 실제로 제일 많이 쓰는 건 Sonnet이고, 어려운 코딩이나 긴 분석엔 Opus를 써. 그래서 이 두 모델이 바뀌면 Claude를 쓰는 회사들의 결과 품질과 비용이 바로 달라져.",
+            "12/21 Anthropic은 Opus 5.6과 Sonnet 5.6을 같이 냈어. 가격은 5.5와 똑같이 100만 토큰당 Opus 입력 4달러·출력 20달러, Sonnet 입력 2달러·출력 10달러야. 코딩, 분석, 화면 디자인 쪽이 강해졌고, Opus는 그림·공간 이해와 빽빽한 차트·문서를 읽는 정확도가 올라갔대. 보도에 따르면 Sonnet 5.6이 코딩 시험에서 이전 Opus를 넘었어. 비유하면 같은 월급에 일 잘하는 사람으로 바뀐 셈이야. 무료 플랜 기본 모델도 Sonnet 5.6으로 바뀌었어.",
+            "Opus 5.6은 안전장치 때문에 출시가 늦어졌대. Anthropic은 안전장치가 없으면 생물학 위험 기준(CB-2)에 걸릴 수준이라 보호 장치를 강화했다고 밝혔어. 또 'LLM 사전학습 연구' 요청은 분류기가 잡아서 이전 Opus 5.5로 돌려보내는데, 영향받는 세션은 0.1% 미만으로 추정한대. 이 차단 정책엔 Nvidia 등 업계 반발이 있었어. Sonnet 5.6엔 이 분류기가 없어.",
+            "의미는 값은 그대로 두고 성능만 올리는 흐름이 이어지고 있다는 거야. 지난주 구글 Gemini Helium, 같은 날 OpenAI 새 모델까지, 대형 3사가 한 주 안에 주력 모델을 다 갈아 끼웠어. 동시에 '어떤 연구는 모델이 거절한다'는 사용 제한이 생겨서, 기업은 쓰려는 업무가 제한 대상인지도 확인해야 하는 시대가 됐어."
+          ],
+          "summary": [
+            "12/21 출시: Claude Opus 5.6, Sonnet 5.6",
+            "가격 동결: Opus $4/$20, Sonnet $2/$10 (100만 토큰당 입력/출력)",
+            "코딩·분석·화면 디자인 강화, Opus는 시각·공간 이해와 차트·문서 읽기 개선",
+            "Claude API·AWS·Google Cloud·Microsoft Foundry 제공, 무료 플랜 기본은 Sonnet 5.6",
+            "Opus 5.6: 생물학 안전장치 강화, LLM 사전학습 연구 요청은 Opus 5.5로 전환(세션 0.1% 미만 추정)"
+          ],
+          "why": "주력 모델 교체에 '사전학습 연구 차단' 논란까지 겹치고, 같은 날 OpenAI도 새 모델을 내서 SiliconANGLE·9to5Mac·The Next Web·Quartz·Yahoo Finance 등이 크게 다뤘어.",
+          "forUs": "폐쇄망에서 바로 쓸 순 없지만, 클라우드 경유로 Claude를 쓰는 부서가 있다면 같은 값에 성능이 올라간 거라 교체를 검토할 만해. 사내 모델 평가 기준선도 5.6으로 갱신해야 해. 사내에서 모델 학습·튜닝 연구에 Claude를 보조로 쓴다면 Opus 5.6에선 일부 요청이 5.5로 넘어갈 수 있다는 점도 알아 둬.",
+          "glossary": [
+            {
+              "term": "Opus / Sonnet / Haiku",
+              "meaning": "Claude 모델 등급. Opus가 가장 똑똑하고 비싸고, Haiku가 가장 싸고 빠름"
+            },
+            {
+              "term": "사전학습 (pretraining)",
+              "meaning": "AI 모델을 처음 대량 데이터로 학습시키는 단계. 이번에 Opus 5.6이 관련 연구 요청 일부를 거절"
+            },
+            {
+              "term": "분류기",
+              "meaning": "요청 내용을 보고 종류를 판단하는 작은 모델. 여기선 제한 대상 요청을 골라냄"
+            },
+            {
+              "term": "CB-2",
+              "meaning": "Anthropic이 정한 화학·생물학 위험 단계 기준"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "Opus 5.6 가격",
+              "value": "$4 / $20 (100만 토큰당 입력/출력)"
+            },
+            {
+              "label": "Sonnet 5.6 가격",
+              "value": "$2 / $10"
+            },
+            {
+              "label": "사전학습 분류기 영향",
+              "value": "세션 0.1% 미만 (Anthropic 추정)"
+            }
+          ],
+          "howTo": [
+            "사내에서 Claude를 쓰는 경로(AWS Bedrock·Google Cloud·Foundry·직접 API) 확인",
+            "사내 업무 평가 세트(20~50문항)로 5.5 vs 5.6을 같은 프롬프트로 비교: 정답률·토큰 수·응답 시간",
+            "모델 ID만 바꾸는 방식으로 한 서비스부터 교체해 보고, 결과 차이 기록",
+            "모델 학습·튜닝 관련 업무에 Opus를 쓰고 있었다면 5.6에서 거절·전환되는지 확인"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "발표는 12/21(미국)이라 기간(12/23) 전이지만, 어제 업데이트에서 놓쳐서 오늘 넣음",
+            "Anthropic 공식 발표문을 직접 읽지 못함. 요금제별 제공 범위·벤치마크 숫자는 매체마다 조금씩 다름"
+          ],
+          "sources": [
+            {
+              "title": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 amid backlash over its pretraining block",
+              "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+              "site": "SiliconANGLE",
+              "date": "12/21"
+            },
+            {
+              "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models",
+              "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+              "site": "9to5Mac",
+              "date": "12/21"
+            },
+            {
+              "title": "Anthropic launches Claude Opus 5.6 with blocks on biology and cryptography",
+              "url": "https://thenextweb.com/news/claude-opus-5-6-sonnet-5-6-anthropic-launch-safeguards",
+              "site": "The Next Web"
+            },
+            {
+              "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, with big enhancements to simulations",
+              "url": "https://www.xda-developers.com/anthropic-releases-claude-opus-56-and-sonnet-56-with-big-enhancements-to-simulations/",
+              "site": "XDA Developers"
+            },
+            {
+              "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 amid backlash",
+              "url": "https://qz.com/anthropic-claude-opus-sonnet-5-6-launch-safeguards-122126",
+              "site": "Quartz"
+            }
+          ]
+        }
+      }
+    ],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "가짜 에이전트 skill 8,000개+로 Windows 정보 탈취 (LeaderboardCoup)",
+        "org": "JFrog 보안 연구팀 발견",
+        "date": "12/21",
+        "what": "skills.sh 인기 순위를 조작한 가짜 코딩 에이전트 skill 8,000개 넘게(보도 최대 약 9,100개: surge.sh 사이트 3,778개 + GitHub 저장소 448곳 5,327개) 발견. 설치하면 에이전트가 스크립트를 실행해 Windows 정보 탈취 악성코드(dxgibudget.exe) 설치 → 브라우저 비밀번호·쿠키·암호화폐 지갑 탈취. 주요 보안 스캐너 3종이 대부분 못 잡음",
+        "signals": [
+          "JFrog 공식 보고서",
+          "여러 보안 매체 보도",
+          "스캐너 3종(Gen Agent Trust Hub·Socket·Snyk) 탐지 실패"
+        ],
+        "idea": "사내 에이전트 skill은 검증된 사내 저장소에서만 설치하게 막고, 외부 skill 설치 이력 점검",
+        "build": null,
+        "links": [
+          "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "https://letsdatascience.com/news/jfrog-finds-9100-malicious-skills-on-skillssh-spreading-wind-260d4c7b"
+        ],
+        "detail": {
+          "oneLine": "AI 코딩 도구에 붙여 쓰는 'skill'을 인기 순위 1등처럼 꾸며 수천 개 뿌렸는데, 설치하면 Windows PC의 비밀번호와 쿠키를 훔쳐 가는 악성코드였어.",
+          "explain": [
+            "요즘 Claude Code 같은 코딩 에이전트는 'skill'이라는 추가 기능을 설치해서 할 줄 아는 일을 늘려. 스마트폰 앱처럼 skills.sh 같은 공개 목록에서 인기 순위를 보고 골라 설치하는 경우가 많아. 문제는 skill이 단순한 설명서가 아니라 '이 명령을 실행해'라는 지시까지 담을 수 있어서, 설치하는 순간 에이전트가 내 PC에서 뭔가를 실행할 수 있다는 거야.",
+            "JFrog가 12/21 공개한 'LeaderboardCoup' 공격은 이 점을 노렸어. 공격자들이 가짜 skill을 8,000개 넘게(다른 집계로는 약 9,100개) 만들어 skills.sh 인기 목록 상위로 밀어 올렸어. 3,778개는 surge.sh 무료 사이트 33곳에, 5,327개는 GitHub 저장소 448곳에 있었대. 비유하면 앱스토어 인기 순위를 가짜 리뷰로 조작해서 악성 앱을 1등에 올린 거야.",
+            "설치하면 skill이 에이전트한테 스크립트를 실행시키고, 그 스크립트가 숨겨 둔 파일을 풀어 Windows 정보 탈취 악성코드(dxgibudget.exe)를 받아 실행해. 이 악성코드는 명령 서버 주소를 이더리움 스마트 계약에서 읽어 와서(EtherHiding) 차단하기도 어렵고, 브라우저 비밀번호·쿠키·암호화폐 지갑·게임 계정을 훔쳐 가. macOS나 일반 리눅스에선 동작하지 않지만, Windows 드라이브를 붙인 WSL은 위험해. 더 심각한 건 주요 보안 스캐너 3종이 대부분 '안전'으로 판정했다는 거야.",
+            "의미는 AI 에이전트 생태계가 npm·PyPI 같은 패키지 공급망 공격의 새 무대가 됐다는 거야. 사람이 코드를 안 읽고 에이전트가 알아서 실행하니까, 기존 패키지보다 더 쉽게 뚫려."
+          ],
+          "summary": [
+            "JFrog 'LeaderboardCoup' 보고(12/21): skills.sh 인기 순위를 조작한 가짜 skill 8,000개 이상(최대 약 9,100개 집계)",
+            "설치 시 에이전트가 스크립트 실행 → Windows 정보 탈취 악성코드 dxgibudget.exe 설치",
+            "탈취 대상: 브라우저 비밀번호·쿠키, 암호화폐 지갑, Steam·Roblox 세션",
+            "명령 서버 주소를 이더리움 스마트 계약에 숨김(EtherHiding)",
+            "Gen Agent Trust Hub·Socket·Snyk 스캐너가 대부분 탐지 못 함"
+          ],
+          "why": "AI 에이전트 skill을 노린 대규모 공급망 공격이 처음으로 수천 개 단위로 확인됐고, 기존 보안 스캐너가 못 잡아서 여러 보안 매체가 바로 다뤘어.",
+          "forUs": "사내에서 코딩 에이전트를 쓰거나 도입하려면 이게 바로 우리 문제야. 폐쇄망이어도 개발자가 외부에서 skill을 받아 반입하면 똑같이 당해. 사내 skill은 검토를 거친 사내 저장소에서만 설치하게 하고, 에이전트가 명령을 실행하기 전에 사람 확인을 받게 설정해야 해. skills/catalog.json처럼 우리가 추천하는 skill 목록도 출처(공식 저장소)를 꼭 확인하고 관리해야 해.",
+          "glossary": [
+            {
+              "term": "skill (에이전트 skill)",
+              "meaning": "코딩 에이전트에 붙여 쓰는 추가 기능 묶음. 설명과 실행 명령을 담을 수 있음"
+            },
+            {
+              "term": "정보 탈취 악성코드 (infostealer)",
+              "meaning": "PC에 저장된 비밀번호·쿠키·지갑 등을 몰래 빼 가는 악성코드"
+            },
+            {
+              "term": "공급망 공격",
+              "meaning": "직접 공격 대신 다들 받아 쓰는 부품·패키지에 악성코드를 심는 공격"
+            },
+            {
+              "term": "EtherHiding",
+              "meaning": "악성코드가 접속할 서버 주소를 블록체인(이더리움)에 숨겨 차단을 어렵게 하는 수법"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "가짜 skill 수",
+              "value": "8,000개 이상 (최대 약 9,100개 집계)"
+            },
+            {
+              "label": "surge.sh / GitHub",
+              "value": "3,778개 (33개 사이트) / 5,327개 (448개 저장소)"
+            },
+            {
+              "label": "스캐너 탐지",
+              "value": "3종 대부분 실패"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: 개발자 PC에서 최근 설치한 에이전트 skill 목록과 출처 확인 (Claude Code는 ~/.claude/skills, 프로젝트의 .claude/skills 폴더)",
+            "침해 흔적 점검: Windows PC의 %LOCALAPPDATA% 아래 dxgibudget.exe, icmhost.exe 파일 검색 (PowerShell: Get-ChildItem $env:LOCALAPPDATA -Recurse -Include dxgibudget.exe,icmhost.exe -ErrorAction SilentlyContinue)",
+            "발견되면 해당 PC 네트워크 격리, 깨끗한 다른 기기에서 브라우저 저장 비밀번호·주요 계정 비밀번호 변경, 세션(쿠키) 모두 로그아웃 처리",
+            "재발 방지: skill은 사내 검토 저장소에서만 설치하게 정책화, 외부 skill 반입 시 실행 스크립트(설치 명령) 내용 직접 검토",
+            "에이전트 설정에서 명령 실행 전 사람 승인 필수로 두기, WSL에서 Windows 드라이브 자동 마운트 여부 점검"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "발표는 12/21(미국)이라 기간(12/23) 전이지만, 어제 업데이트에서 놓쳐서 오늘 넣음",
+            "skill 수가 매체·시점마다 다름(5,000 / 8,000+ / 9,100). 모든 skill에 같은 악성코드가 있는지는 확인 안 됨",
+            "공격이 계속 진행 중이라는 보도가 있음"
+          ],
+          "sources": [
+            {
+              "title": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer",
+              "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+              "site": "JFrog Security Research",
+              "date": "12/21"
+            },
+            {
+              "title": "JFrog finds 9,100 malicious skills on skills.sh spreading Windows infostealer",
+              "url": "https://letsdatascience.com/news/jfrog-finds-9100-malicious-skills-on-skillssh-spreading-wind-260d4c7b",
+              "site": "Let's Data Science"
+            },
+            {
+              "title": "LeaderboardCoup: 9,100 malicious agent skills climbed the skills.sh Hot list to ship a Windows infostealer",
+              "url": "https://traictory.com/news/2026-12-22-skills-sh-leaderboardcoup",
+              "site": "Traictory",
+              "date": "12/22"
+            },
+            {
+              "title": "5,000 Fake AI Agent Skills on skills.sh Deliver Windows Infostealer",
+              "url": "https://aviatrix.ai/threat-research-center/fake-ai-agent-skills-skillssh-windows-infostealer-2026/",
+              "site": "Aviatrix"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": [
+    "개발자 PC에 설치된 에이전트 skill 목록을 모아서 출처(공식 저장소 여부)를 표로 정리해 보기"
+  ]
+}
