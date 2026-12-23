@@ -1,0 +1,151 @@
+{
+  "id": "2026-12-24",
+  "period": {
+    "start": "2026-12-24",
+    "end": "2026-12-24"
+  },
+  "publishedAt": "2026-12-23T22:53:27.706Z",
+  "quiet": false,
+  "summary": "연휴 앞 조용한 날. 표적 공격에 쓰였을 수 있는 iPhone 백업 취약점이 고쳐져서 업무폰 업데이트가 급하고, ServiceNow는 CISA 마감(12/25)까지 걸림.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "iPhone 백업 취약점 (CVE-2026-145459) 표적 공격 악용 — iOS 27.3.1",
+      "line": "스파이웨어 의심 표적 공격, 업무폰 27.3.1로 업데이트"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "iPhone 백업 취약점 (CVE-2026-145459) 표적 공격 악용 — iOS 27.3.1",
+        "org": "Apple",
+        "date": "12/21~23",
+        "what": "iPhone·iPad 백업 기능(MobileBackup)이 조작된 SQLite DB를 처리하다 코드가 실행되는 취약점. Apple이 '특정 개인을 노린 매우 정교한 공격에 쓰였을 수 있음'이라고 밝혔고, 12/21 iOS·iPadOS 27.3.1로 수정. CISA가 12/22~23 KEV 등재(연방기관 마감 12/25). 발견자는 OpenAI의 Maddie Stone과 Citizen Lab(상업 스파이웨어 추적 기관)",
+        "signals": [
+          "CISA KEV 등재",
+          "CyberScoop·SOCRadar·SecurityOnline 등 보도",
+          "Citizen Lab 공동 발견 → 스파이웨어 연관 추정"
+        ],
+        "idea": "회사 지급 iPhone·iPad를 MDM으로 27.3.1 이상 강제 업데이트, 임원·해외 출장자 우선",
+        "build": null,
+        "links": [
+          "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/",
+          "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
+          "https://securityonline.info/apple-ios-zero-day-cve-2026-145459-exploited/"
+        ],
+        "detail": {
+          "oneLine": "iPhone 백업 기능에 몰래 코드를 실행시키는 구멍이 있었고, 특정 인물을 노린 스파이웨어 공격에 쓰였을 수 있어. iOS 27.3.1로 업데이트하면 막혀.",
+          "explain": [
+            "iPhone과 iPad는 백업할 때 연락처·메시지·앱 데이터 같은 정보를 작은 데이터베이스(SQLite) 파일들로 정리해서 처리해. 이 처리를 맡는 게 MobileBackup이라는 내부 부품이야. 그런데 공격자가 일부러 이상하게 만든 데이터베이스 파일을 이 과정에 끼워 넣으면, 폰이 그걸 읽다가 공격자의 코드를 실행해 버리는 구멍이 있었어.",
+            "이번 취약점(CVE-2026-145459)은 Apple이 '특정 개인을 노린 매우 정교한 공격에 쓰였을 수 있다'고 밝힌 건이야. Apple은 이런 표현을 보통 국가 수준 해커나 상업 스파이웨어 공격 때 써. 발견자에 상업 스파이웨어를 추적하는 Citizen Lab이 들어가 있어서, 보안 업계는 스파이웨어 연관 가능성을 높게 봐. 비유하면 아무나 노리는 소매치기가 아니라 특정 VIP만 노린 맞춤형 침입이야.",
+            "Apple은 12/21 iOS·iPadOS 27.3.1에서 이런 데이터베이스를 처리할 수 있는 폴더를 제한하는 방식으로 고쳤어. 27.3이 나온 지 일주일 만의 긴급 업데이트야. 같은 업데이트에 TLS 관련 취약점 등 2건도 같이 고쳐졌어. CISA는 이걸 KEV(실제 공격에 쓰이는 취약점 목록)에 올리고 연방기관에 12/25까지 고치라고 했어.",
+            "주의할 점은 수정이 iOS 27 계열(27.3.1)에만 나왔다는 거야. iOS 27을 못 깔리는 오래된 기기는 아직 고칠 방법이 공지되지 않았어. 회사에서 쓰는 업무폰 중 오래된 기종이 있으면 교체 우선순위가 올라가는 거지."
+          ],
+          "summary": [
+            "CVE-2026-145459: iOS·iPadOS MobileBackup이 조작된 SQLite DB 처리 중 코드 실행",
+            "Apple: '특정 개인 대상 매우 정교한 공격에 쓰였을 수 있음'(27.3 이전 버전)",
+            "12/21 iOS·iPadOS 27.3.1로 수정, 같은 업데이트에 2건 추가 수정",
+            "CISA KEV 등재(12/22~23), 연방기관 마감 12/25",
+            "iOS 27을 못 쓰는 구형 기기는 아직 수정 공지 없음"
+          ],
+          "why": "Apple이 표적 공격 악용을 언급하고 Citizen Lab이 발견에 참여해서 스파이웨어 연관 가능성 때문에 CyberScoop·SOCRadar·SecurityOnline 등이 다뤘고, CISA KEV까지 올라갔어.",
+          "forUs": "회사 지급 iPhone·iPad, 특히 임원·해외 출장자·대외 협상 담당자 폰이 표적이 되기 쉬워. MDM으로 27.3.1 이상을 강제하고, iOS 27을 못 쓰는 구형 업무폰은 교체 대상으로 분류하면 돼. 폐쇄망과 직접 관계는 없지만, 업무폰이 털리면 메일·메신저·사내 인증 앱이 같이 위험해져.",
+          "glossary": [
+            {
+              "term": "MobileBackup",
+              "meaning": "iPhone·iPad의 백업·복원을 처리하는 내부 구성 요소"
+            },
+            {
+              "term": "SQLite",
+              "meaning": "앱들이 데이터를 저장할 때 많이 쓰는 작은 파일형 데이터베이스"
+            },
+            {
+              "term": "Citizen Lab",
+              "meaning": "상업 스파이웨어(Pegasus 등)를 추적·분석하는 캐나다 토론토대 연구소"
+            },
+            {
+              "term": "MDM",
+              "meaning": "회사가 업무용 모바일 기기를 한꺼번에 관리·설정·업데이트하는 시스템"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "고친 버전",
+              "value": "iOS·iPadOS 27.3.1 (12/21)"
+            },
+            {
+              "label": "CISA 연방기관 마감",
+              "value": "12/25"
+            },
+            {
+              "label": "같이 고친 취약점",
+              "value": "2건 추가"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: 기기에서 설정 → 일반 → 정보 → iOS 버전. MDM 콘솔에서 OS 버전별 기기 수를 뽑아 27.3.1 미만 기기 목록 만들기",
+            "고친 버전 적용: iOS·iPadOS 27.3.1. MDM에서 소프트웨어 업데이트 강제(마감일 지정) 정책 배포, 임원·출장자 기기부터",
+            "iOS 27을 설치할 수 없는 구형 업무폰은 수정 공지가 없으니 교체 대상으로 분류, 교체 전까지 민감 업무 사용 제한",
+            "임시·추가 조치: 고위험 사용자는 Apple 잠금 모드(Lockdown Mode) 켜기 검토, 출처 모를 백업 파일·기기 연결 피하기",
+            "침해 흔적 점검: 표적 가능성이 높은 사용자는 보안팀이 기기 진단(예: Amnesty의 MVT 같은 공개 점검 도구) 실시"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 Apple·CISA 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "Apple 표현은 '악용됐을 수 있음'으로 조심스러움. 일부 매체는 '확인된 악용'으로 보도",
+            "CISA KEV 등재일이 매체마다 12/22·12/23으로 다름. 업데이트 출시(12/21)는 기간 전이지만 KEV 등재가 기간 안이라 넣음"
+          ],
+          "sources": [
+            {
+              "title": "Apple patches iPhone flaws, including one suspected in targeted attacks",
+              "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/",
+              "site": "CyberScoop"
+            },
+            {
+              "title": "CVE-2026-145459: Apple MobileBackup Zero-Day Exploited",
+              "url": "https://socradar.io/blog/cve-2026-145459-apple-mobilebackup-zero-day/",
+              "site": "SOCRadar"
+            },
+            {
+              "title": "CISA KEV: Apple iOS Zero-Day CVE-2026-145459 (iOS 27.3.1)",
+              "url": "https://securityonline.info/apple-ios-zero-day-cve-2026-145459-exploited/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+              "site": "CISA",
+              "date": "12/22"
+            },
+            {
+              "title": "U.S. CISA issues Christmas Day remediation mandate for federal agencies to secure Apple devices",
+              "url": "https://macdailynews.com/2026/12/23/u-s-cisa-issues-christmas-day-remediation-mandate-for-federal-agencies-to-secure-apple-devices",
+              "site": "MacDailyNews",
+              "date": "12/23"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [
+    {
+      "title": "ServiceNow 샌드박스 탈출 → CISA KEV 등재",
+      "text": "12/22에 다룬 ServiceNow CVE-2026-138442가 12/22 CISA KEV에 올라갔고 연방기관엔 12/25까지 패치와 침해 흔적 점검을 하라고 했어. 자체 설치형이면 연휴 전에 빌드 확인을 끝내는 게 좋아.",
+      "link": "https://securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day"
+    }
+  ],
+  "tryThis": [
+    "MDM 콘솔에서 iOS 버전별 업무폰 수를 뽑고, 27.3.1 미만·iOS 27 미지원 기기 목록 만들기"
+  ]
+}
