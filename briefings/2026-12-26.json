@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-26",
+  "period": {
+    "start": "2026-12-25",
+    "end": "2026-12-26"
+  },
+  "publishedAt": "2026-12-25T22:53:43.322Z",
+  "quiet": false,
+  "summary": "연휴라 조용하지만 하나는 급해. 사내 프린터 관리 서버 PaperCut이 패치도 없이 공격받는 중이라 12/29 패치 전까지 외부 접근을 막아야 해.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "PaperCut NG·MF 제로데이 실제 공격 중 — 패치는 12/28",
+      "line": "패치 없는 제로데이 실제 공격 중, 외부 접근 차단 → 12/29 08시 패치"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "PaperCut NG·MF 제로데이 실제 공격 중 — 패치는 12/28",
+        "org": "PaperCut",
+        "date": "12/24",
+        "what": "사내 프린터 관리 서버 PaperCut NG·MF의 여러 취약점이 인터넷에 노출된 서버를 대상으로 실제 공격에 쓰이는 중(AI로 만든 다단계 공격 체인). 12/24 사전 공지, 패치(26.0.8·25.0.15)는 12/28 23:00 UTC(한국 12/29 08:00) 예정. CVE 번호 아직 없음. 기능을 꺼도 노출은 그대로라 패치 전까진 외부 접근 차단이 유일한 대책",
+        "signals": [
+          "벤더 공식 사전 공지(Anthropic 보안 연구팀 등 제보)",
+          "Field Effect·Rescana·BreachNews 등 보도",
+          "연말 인력 공백을 노린 시점이라는 벤더 분석"
+        ],
+        "idea": "사내 PaperCut 서버 외부 노출 여부 즉시 확인 → 차단, 12/29 아침 패치 일정 잡기",
+        "build": null,
+        "links": [
+          "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
+          "https://www.rescana.com/post/papercut-ng-mf-ai-assisted-zero-day-exploit-chains-block-internet-access-now",
+          "https://breachnews.com/cyber-attacks/papercut-ng-mf-ai-assisted-zero-day-attacks/"
+        ],
+        "detail": {
+          "oneLine": "회사 프린터를 관리하는 PaperCut 서버에 아직 패치 없는 구멍이 실제로 공격받고 있어. 패치는 12/29 아침(한국 시간)에 나오니까 그 전까진 바깥에서 못 들어오게 막아.",
+          "explain": [
+            "PaperCut NG·MF는 회사·학교에서 프린터 사용을 관리하는 서버야. 누가 얼마나 인쇄했는지 기록하고, 사원증을 대야 출력되게 하고, 부서별로 비용을 나눠. 대기업에선 수천 대 복합기가 이 서버 하나에 붙어 있는 경우가 많아. 2023년에도 PaperCut 취약점이 랜섬웨어 조직에 대량으로 악용된 적이 있어서, 공격자들이 좋아하는 표적이야.",
+            "12/24 PaperCut은 '인터넷에 노출된 NG·MF 서버를 노린 실제 공격이 진행 중'이라는 사전 공지를 냈어. 공격은 여러 취약점을 단계별로 엮은 체인 형태고, 보도에 따르면 AI로 만든 공격 코드가 쓰였대. 이 사실은 보안 정보 기관들과 Anthropic 보안 연구팀의 비공개 제보로 알게 됐다고 해. 아직 CVE 번호도 안 붙었어.",
+            "패치는 26.0.8과 25.0.15 버전으로 12/28 23:00 UTC(한국 12/29 월요일 오전 8시)에 나올 예정이야. 문제는 그때까지 막을 설정이 없다는 거야. PaperCut은 '기능을 꺼 두거나 안 써도 노출은 그대로'라고 밝혔어. 비유하면 현관 자물쇠 교체는 월요일에나 되니까, 그때까지는 아예 현관문을 바깥에서 못 열게 바리케이드를 치라는 거야. PaperCut은 연말 인력이 비는 시기를 일부러 노린 것 같다고 봤어.",
+            "의미는 'AI로 빠르게 만든 공격'이 패치가 나오기도 전에 실제 기업 서버를 때리기 시작했다는 거야. 프린터 서버처럼 '당연히 안전하겠지' 하는 사내 시스템이 진입점이 되는 사례가 계속 나오고 있어."
+          ],
+          "summary": [
+            "12/24 PaperCut 사전 공지: NG·MF 다수 취약점이 인터넷 노출 서버 대상 실제 공격 중",
+            "AI로 만든 다단계 공격 체인(보도), CVE 번호 미부여",
+            "패치: 26.0.8 / 25.0.15, 12/28 23:00 UTC = 한국 12/29 08:00 예정",
+            "기능 비활성화로는 노출 안 줄어듦 → 외부 인바운드 접근 차단, 원격 관리는 VPN으로만",
+            "PaperCut Hive·Pocket·Mobility Print·Print Deploy는 영향 없음"
+          ],
+          "why": "패치도 없는 상태에서 벤더가 직접 실제 공격을 알렸고, AI로 만든 공격 체인이라는 점과 연말 시점 때문에 Field Effect·Rescana·BreachNews 등이 긴급으로 다뤘어.",
+          "forUs": "사내 출력 관리를 PaperCut으로 한다면 오늘 바로 확인해. 폐쇄망 안에만 있으면 직접 위험은 낮지만, 협력사·외부 결제 연동·원격 관리 때문에 바깥에 열려 있는 경우가 있어. 연휴 중 인력이 비는 걸 노린 공격이니, 12/29 아침 패치 담당자를 미리 정해 두는 게 좋아.",
+          "glossary": [
+            {
+              "term": "PaperCut NG·MF",
+              "meaning": "프린터·복합기 사용을 기록·통제·과금하는 출력 관리 서버 (MF는 복합기 연동 버전)"
+            },
+            {
+              "term": "제로데이",
+              "meaning": "패치가 나오기 전에 이미 공격에 쓰이는 취약점"
+            },
+            {
+              "term": "공격 체인",
+              "meaning": "취약점 여러 개를 순서대로 엮어 최종적으로 서버를 장악하는 공격 방식"
+            },
+            {
+              "term": "인바운드 차단",
+              "meaning": "바깥(인터넷)에서 안쪽 서버로 들어오는 접속을 막는 것"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "고친 버전",
+              "value": "26.0.8 / 25.0.15"
+            },
+            {
+              "label": "패치 예정",
+              "value": "12/28 23:00 UTC = 한국 12/29(월) 08:00"
+            },
+            {
+              "label": "CVE",
+              "value": "아직 없음"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: PaperCut NG·MF 관리 화면(보통 https://<서버>:9192/admin) 왼쪽 아래 또는 '정보(About)'에서 버전 확인. 26.0.8·25.0.15 미만이면 해당",
+            "외부 노출 확인: 방화벽 정책과 외부 스캔으로 PaperCut 포트(기본 9191·9192 등)가 인터넷에서 열려 있는지 점검",
+            "임시 조치(패치 전 필수): 인터넷에서 PaperCut 서버로 들어오는 접속 전부 차단(결제 게이트웨이용 포함), 원격 관리는 VPN으로만",
+            "패치: 한국 12/29 08:00 이후 26.0.8(26.x 계열) 또는 25.0.15(25.x 계열)로 업그레이드. 폐쇄망이면 설치 파일 반입 일정 미리 확보",
+            "침해 흔적 점검: 12월 중순 이후 PaperCut 관리자 계정 생성·변경, 서버의 낯선 프로세스·스크립트·예약 작업, 관리 화면 로그인 기록 확인. PaperCut이 공개하는 지표(IOC) 나오면 대조"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 PaperCut 공지 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "AI로 만든 공격이라는 설명은 보도 기준. 취약점 상세·CVE는 패치 때 공개 예정",
+            "패치 일정은 시간대에 따라 12/28(미국)·12/29(한국·호주)로 표기가 다름"
+          ],
+          "sources": [
+            {
+              "title": "Active exploitation of zero-day vulnerabilities in NG/MF servers",
+              "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
+              "site": "Field Effect"
+            },
+            {
+              "title": "PaperCut NG and MF AI-Assisted Zero-Day Exploit Chains Under Targeted Attack: Block Internet Access Now",
+              "url": "https://www.rescana.com/post/papercut-ng-mf-ai-assisted-zero-day-exploit-chains-block-internet-access-now",
+              "site": "Rescana"
+            },
+            {
+              "title": "PaperCut Warns of AI-Assisted Zero-Day Attacks on Internet-Facing NG and MF Servers",
+              "url": "https://breachnews.com/cyber-attacks/papercut-ng-mf-ai-assisted-zero-day-attacks/",
+              "site": "BreachNews"
+            },
+            {
+              "title": "PaperCut warns of targeted attacks on internet-reachable NG/MF servers and schedules fixes for December 28",
+              "url": "https://forethreat.com/news/papercut-ng-mf-ai-exploit-chains-dec-2026/",
+              "site": "Forethreat"
+            },
+            {
+              "title": "PaperCut Zero-day: no fix until 12/29, what to do",
+              "url": "https://www.secnews.gr/en/761923/papercut-zero-day-server-offline/",
+              "site": "SecNews"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": [
+    "PaperCut 서버 포트(9191·9192)가 외부에서 열려 있는지 오늘 한 번 스캔해 보기"
+  ]
+}
