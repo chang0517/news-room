@@ -34,7 +34,7 @@ export type Scene = {
 };
 
 /** 이 날짜(id) 이후 브리핑부터 모든 항목에 scene이 필수 */
-const SCENE_REQUIRED_FROM = "2026-12-28";
+const SCENE_REQUIRED_FROM = "2026-12-27";
 
 export function validateScene(s: any, p: string): string[] {
   const e: string[] = [];

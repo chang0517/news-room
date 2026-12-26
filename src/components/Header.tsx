@@ -22,7 +22,6 @@ export default function Header({ topics }: { topics: TopicKey[] }) {
   const links: { href: string; label: string; topic?: TopicKey; active: boolean }[] = [
     { href: "/news", label: "오늘", active: path === "/news" },
     ...topics.map((t) => ({ href: `/news/topic/${t}`, label: TOPICS[t].short, topic: t, active: path === `/news/topic/${t}` })),
-    { href: "/news/briefings", label: "전체", active: path.startsWith("/news/briefings") || path.startsWith("/news/category") },
     { href: "/news/skills", label: "Skills", active: path.startsWith("/news/skills") },
   ];
   return (
