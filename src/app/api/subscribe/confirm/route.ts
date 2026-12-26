@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { addSubscriber, mailReady, readToken } from "@/lib/mail";
+import { mailReady, readToken } from "@/lib/mail";
+import { addSubscriber } from "@/lib/subscribers";
 
 export async function POST(req: Request) {
   const email = mailReady() ? readToken("confirm", new URL(req.url).searchParams.get("t")) : null;

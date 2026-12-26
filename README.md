@@ -43,15 +43,17 @@ npm run dev
 ## Vercel 설정
 
 1. Vercel 프로젝트 → Settings → Git에서 이 레포 연결 (프레임워크: Next.js 자동 인식).
-2. 메일 신청·발송을 켜려면 Settings → Environment Variables(Production)에 추가하고 다시 배포. 둘 다 있어야 사이트에 신청 칸이 보임:
+2. 메일 신청·발송을 켜려면 Settings → Environment Variables(Production)에 추가하고 다시 배포. 전부 있어야 사이트에 신청 칸이 보임:
 
 | 이름 | 값 |
 | --- | --- |
-| `RESEND_API_KEY` | [Resend](https://resend.com) API 키. 신청자 목록(Contacts)도 다루니 **Full access**. 보내는 도메인 `mini-project.co.kr` 인증 필요 |
+| `GMAIL_USER` | 보내는 전용 Gmail 주소 (받는 사람에게 보임) |
+| `GMAIL_APP_PASSWORD` | 그 계정의 [앱 비밀번호](https://myaccount.google.com/apppasswords) 16자리. 2단계 인증을 켜야 만들 수 있음 |
+| `BLOB_READ_WRITE_TOKEN` 또는 `BLOB_STORE_ID` | 직접 안 넣음. Vercel → Storage에서 **Private** Blob 저장소를 만들어 이 프로젝트에 연결하면 자동으로 생김 |
 | `CRON_SECRET` | 아무 긴 랜덤 문자열. GitHub 레포의 Actions secret에도 같은 이름·같은 값으로. 바꾸면 이미 보낸 메일의 "구독 취소" 링크가 안 먹힘 |
-| `MAIL_FROM`, `SITE_URL` | 선택. 기본값은 `radar@mini-project.co.kr`, `https://mini-project.co.kr` |
+| `SITE_URL` | 선택. 기본값 `https://mini-project.co.kr` |
 
-신청 → 확인 메일의 버튼 → Resend Contacts에 추가. "구독 취소"를 누르면 삭제. 이 Resend 계정의 Contacts 전체가 신청자라서 다른 용도와 섞어 쓰지 않기.
-무료 요금제는 하루 100통까지(확인 메일 포함)라 신청자가 그보다 많아지면 유료로.
+신청 → 확인 메일의 버튼 → 저장소의 `subscribers/`에 추가. 구독을 취소하면 삭제. `sent/`는 하루치 발송 기록(주소 대신 되돌릴 수 없는 이름표)이고 며칠 뒤 저절로 지워짐.
+Gmail은 하루 500통쯤이 한도(확인 메일 포함)라, 신청자가 400명쯤 되면 발송 전문 서비스로 바꾸기.
 
 메일 미리보기: `curl -H "Authorization: Bearer $CRON_SECRET" "https://<사이트>/api/cron/send-briefing?preview=1"`

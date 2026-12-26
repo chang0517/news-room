@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { mailReady, readToken, removeSubscriber } from "@/lib/mail";
+import { mailReady, readToken } from "@/lib/mail";
+import { removeSubscriber } from "@/lib/subscribers";
 
 /** 화면의 버튼과, 메일 앱의 "수신 거부" 버튼(List-Unsubscribe-Post)이 같이 씀 */
 export async function POST(req: Request) {

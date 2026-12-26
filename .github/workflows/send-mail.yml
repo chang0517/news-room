@@ -6,13 +6,19 @@ jobs:
   send:
     if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET이 없어서 건너뜀"; exit 0; fi
-          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $CRON_SECRET" https://mini-project.co.kr/api/cron/send-briefing)
-          cat out.json
-          # 503 = 메일 설정 전
-          [ "$code" = 200 ] || [ "$code" = 503 ]
+          # 한 번에 다 못 보내면(left > 0) 이어서 부름
+          for i in $(seq 1 12); do
+            code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $CRON_SECRET" https://mini-project.co.kr/api/cron/send-briefing)
+            cat out.json; echo
+            # 503 = 메일 설정 전
+            if [ "$code" = 503 ]; then exit 0; fi
+            [ "$code" = 200 ] || exit 1
+            [ "$(jq -r '.left // 0' out.json)" -gt 0 ] || exit 0
+          done
+          exit 1

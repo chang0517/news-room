@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { confirmHtml, confirmSubject, confirmText, stopHtml, stopSubject, stopText } from "@/lib/email";
-import { SITE, mailReady, makeToken, normalizeEmail, sendOne, shortHash } from "@/lib/mail";
+import { SITE, mailReady, makeToken, normalizeEmail, openMailer } from "@/lib/mail";
+import { claimLink, releaseLink } from "@/lib/subscribers";
 
 const SLOT = 600_000; // 10분
 // 한 곳에서 마구 누르는 것 막기 (서버 하나 안에서만 셈)
@@ -28,16 +29,27 @@ export async function POST(req: Request) {
   if (!email) return NextResponse.json({ error: "메일 주소를 다시 확인해 줘." }, { status: 400 });
   if (tooMany(req.headers.get("x-forwarded-for")?.split(",")[0] ?? "")) return NextResponse.json({ error: "너무 자주 눌렀어. 10분 뒤에 다시 해 줘." }, { status: 429 });
 
-  // 같은 주소에는 10분에 한 통만: 만료 시각(이틀)을 10분 단위로 맞춰서 내용도 key도 같게 만듦
-  const slot = Math.floor(Date.now() / SLOT);
   const use = body.stop ? "stop" : "confirm";
-  const url = `${SITE}/news/subscribe/${use}?t=${makeToken(use, email, (slot + 289) * SLOT)}`;
+  const slot = Math.floor(Date.now() / SLOT);
+  const url = `${SITE}/news/subscribe/${use}?t=${makeToken(use, email, Date.now() + 2 * 86_400_000)}`;
   const mail = body.stop ? { subject: stopSubject, html: stopHtml(url), text: stopText(url) } : { subject: confirmSubject, html: confirmHtml(url), text: confirmText(url) };
+  const mailer = openMailer();
   try {
-    await sendOne({ to: email, ...mail }, `${use}-${slot}-${shortHash(email)}`);
+    const claim = await claimLink(use, email, slot);
+    if (claim === "full") return NextResponse.json({ error: "오늘은 신청이 너무 많이 들어왔어. 내일 다시 해 줘." }, { status: 429 });
+    if (claim === "ok") {
+      try {
+        await mailer.send({ to: email, ...mail });
+      } catch (e) {
+        await releaseLink(use, email, slot).catch(() => {});
+        throw e;
+      }
+    }
   } catch (e) {
-    console.error("link mail", e instanceof Error ? e.message : e);
+    console.error("link mail", (e as { code?: string })?.code ?? (e as Error)?.name);
     return NextResponse.json({ error: "메일을 못 보냈어. 잠시 뒤에 다시 해 줘." }, { status: 502 });
+  } finally {
+    mailer.close();
   }
   return NextResponse.json({ ok: true });
 }
