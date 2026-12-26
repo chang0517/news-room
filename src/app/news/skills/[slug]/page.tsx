@@ -28,9 +28,9 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
   return (
     <article className="wrap item-page skill-page" data-cat="skills">
       <nav className="crumbs" aria-label="위치">
-        <Link href="/skills">Skills 모음</Link>
+        <Link href="/news/skills">Skills 모음</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/skills#g-${s.group}`}>
+        <Link href={`/news/skills#g-${s.group}`}>
           {g.emoji} {g.name}
         </Link>
       </nav>
@@ -121,7 +121,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
           <section className="side-card">
             <h2>반입 전에</h2>
             <p className="small">
-              외부 skill은 설치 전에 <Link href="/skills/skillspector">SkillSpector</Link>로 검사하고 SKILL.md를 한 번 읽어 봐.
+              외부 skill은 설치 전에 <Link href="/news/skills/skillspector">SkillSpector</Link>로 검사하고 SKILL.md를 한 번 읽어 봐.
             </p>
           </section>
           <section className="side-card">
@@ -140,7 +140,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
 
       <nav className="pager" aria-label="다른 skill">
         {prev ? (
-          <Link href={`/skills/${prev.slug}`} className="pager-link">
+          <Link href={`/news/skills/${prev.slug}`} className="pager-link">
             <span>← {prev.name}</span>
             <span>{SKILL_GROUP_META[prev.group].name}</span>
           </Link>
@@ -148,7 +148,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
           <span />
         )}
         {next ? (
-          <Link href={`/skills/${next.slug}`} className="pager-link pager-next">
+          <Link href={`/news/skills/${next.slug}`} className="pager-link pager-next">
             <span>{next.name} →</span>
             <span>{SKILL_GROUP_META[next.group].name}</span>
           </Link>

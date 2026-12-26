@@ -49,6 +49,6 @@ npm run dev
 | `RESEND_API_KEY` | [Resend](https://resend.com) API 키 |
 | `MAIL_FROM` | 보내는 주소. 예: `레이더 <radar@내도메인>` (Resend에서 도메인 인증 필요) |
 | `MAIL_TO` | 받는 주소들, 쉼표로 구분 |
-| `SITE_URL` | 사이트 주소. 예: `https://raven-fc.vercel.app` |
+| `SITE_URL` | 사이트 주소. 예: `https://mini-project.co.kr` (뒤에 `/news`는 붙이지 않음) |
 
 메일 미리보기: `curl -H "Authorization: Bearer $CRON_SECRET" "https://<사이트>/api/cron/send-briefing?preview=1"`

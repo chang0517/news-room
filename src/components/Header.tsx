@@ -20,14 +20,14 @@ export function RadarMark({ size = 26 }: { size?: number }) {
 export default function Header() {
   const path = usePathname();
   const links = [
-    { href: "/", label: "오늘", active: path === "/" },
-    { href: "/skills", label: "Skills 모음", active: path.startsWith("/skills") },
-    { href: "/briefings", label: "지난 업데이트·검색", active: path.startsWith("/briefings") },
+    { href: "/news", label: "오늘", active: path === "/news" },
+    { href: "/news/skills", label: "Skills 모음", active: path.startsWith("/news/skills") },
+    { href: "/news/briefings", label: "지난 업데이트·검색", active: path.startsWith("/news/briefings") },
   ];
   return (
     <header className="header">
       <div className="wrap header-top">
-        <Link href="/" className="logo" aria-label="외부 신기술 레이더 홈">
+        <Link href="/news" className="logo" aria-label="외부 신기술 레이더 홈">
           <RadarMark />
           <span className="logo-text">
             외부 신기술 레이더
@@ -47,7 +47,7 @@ export default function Header() {
         <div className="wrap catbar-inner">
           <span className="catbar-label">분류별</span>
           {CATEGORY_KEYS.map((k) => {
-            const href = `/category/${k}`;
+            const href = `/news/category/${k}`;
             return (
               <Link key={k} href={href} className="cat-pill" data-cat={k} aria-current={path === href ? "page" : undefined}>
                 <span aria-hidden="true">{CATEGORY_META[k].emoji}</span>

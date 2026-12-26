@@ -56,9 +56,9 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   return (
     <article className="wrap item-page" data-cat={it.category}>
       <nav className="crumbs" aria-label="위치">
-        <Link href={isLatest ? "/" : `/briefings/${b.id}`}>{dayLabel(b.id)} 업데이트</Link>
+        <Link href={isLatest ? "/news" : `/news/briefings/${b.id}`}>{dayLabel(b.id)} 업데이트</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/category/${it.category}`}>
+        <Link href={`/news/category/${it.category}`}>
           {meta.emoji} {meta.name}
         </Link>
       </nav>

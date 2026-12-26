@@ -44,7 +44,7 @@ export default function SkillsPage() {
         <div className="guide-card">
           <h3>폐쇄망에 들일 때</h3>
           <ol className="dots">
-            <li>외부망 PC에서 저장소를 받고 <Link href="/skills/skillspector">SkillSpector</Link>로 보안 검사</li>
+            <li>외부망 PC에서 저장소를 받고 <Link href="/news/skills/skillspector">SkillSpector</Link>로 보안 검사</li>
             <li>통과한 것만 반입해서 사내 Git에 skill 저장소를 만들어 모아 둠</li>
             <li>각자 skill 폴더로 복사. 외부 검색·외부 API가 필요한 skill은 안에서 일부 기능이 안 됨 (카드에 표시)</li>
           </ol>
@@ -97,7 +97,7 @@ function SkillCard({ s }: { s: ReturnType<typeof getSkills>[number] }) {
   const stars = fmtStars(s.stars);
   return (
     <li className="skill-card">
-      <Link href={`/skills/${s.slug}`}>
+      <Link href={`/news/skills/${s.slug}`}>
         <span className="skill-top">
           <strong>{s.name}</strong>
           {stars ? <span className="skill-stars mono">★ {stars}</span> : null}

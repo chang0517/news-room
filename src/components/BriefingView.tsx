@@ -37,7 +37,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
               const n = b.sections[k].length;
               return (
                 <li key={k} data-cat={k} data-empty={n ? undefined : ""}>
-                  <a href={n ? `#sec-${k}` : `/category/${k}`}>
+                  <a href={n ? `#sec-${k}` : `/news/category/${k}`}>
                     <span className="dist-name">
                       <span aria-hidden="true">{CATEGORY_META[k].emoji}</span> {CATEGORY_META[k].name}
                     </span>
@@ -69,7 +69,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
                 const anchor = findTopItem(b, t.name);
                 return (
                   <li key={t.name} className="top3-card" data-cat={t.category}>
-                    <a href={anchor ? `/briefings/${b.id}/${anchor}` : `#sec-${t.category}`}>
+                    <a href={anchor ? `/news/briefings/${b.id}/${anchor}` : `#sec-${t.category}`}>
                       <span className="top3-rank mono">{i + 1}</span>
                       <span className="cat-tag" data-cat={t.category}>
                         {CATEGORY_META[t.category].emoji} {CATEGORY_META[t.category].name}
@@ -96,7 +96,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
                     <span aria-hidden="true">{CATEGORY_META[k].emoji}</span> {CATEGORY_META[k].name}
                     <span className="count mono">{b.sections[k].length}</span>
                   </h3>
-                  <Link href={`/category/${k}`} className="sub-link">
+                  <Link href={`/news/category/${k}`} className="sub-link">
                     이 분류 지난 항목까지 보기
                   </Link>
                 </div>
@@ -156,7 +156,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
 
       <nav className="pager" aria-label="다른 날 업데이트">
         {older ? (
-          <Link href={`/briefings/${older.id}`} className="pager-link">
+          <Link href={`/news/briefings/${older.id}`} className="pager-link">
             <span>← {dayLabel(older.id)}</span>
             <span>이전 업데이트</span>
           </Link>
@@ -164,7 +164,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
           <span />
         )}
         {newer ? (
-          <Link href={newer.id === all[0].id ? "/" : `/briefings/${newer.id}`} className="pager-link pager-next">
+          <Link href={newer.id === all[0].id ? "/news" : `/news/briefings/${newer.id}`} className="pager-link pager-next">
             <span>{dayLabel(newer.id)} →</span>
             <span>다음 업데이트</span>
           </Link>

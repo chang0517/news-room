@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
             <section key={id} className="cat-sec" data-cat={key} aria-label={list[0].period}>
               <div className="cat-sec-head">
                 <h2 className="mono week-h">{list[0].period}</h2>
-                <Link href={`/briefings/${id}`} className="sub-link">
+                <Link href={`/news/briefings/${id}`} className="sub-link">
                   그날 업데이트 전체 보기
                 </Link>
               </div>

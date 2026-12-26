@@ -447,3 +447,14 @@ a:hover { color: var(--accent); }
 @media (max-width: 900px) { .skill-guide, .skill-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 901px) and (max-width: 1100px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 901px) { .catbar-inner { flex-wrap: wrap; overflow: visible; } }
+
+/* 대문(/) */
+.hub { padding-block: 64px; max-width: 880px; }
+.hub-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.hub-head h1 { margin: 0; font-size: 28px; }
+.hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.hub-card { display: flex; flex-direction: column; gap: 8px; height: 100%; box-sizing: border-box; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit; text-decoration: none; }
+.hub-card:hover { border-color: var(--accent); }
+.hub-card strong { font-size: 18px; }
+.hub-card small { color: var(--accent); }
+.hub-icon { font-size: 26px; line-height: 30px; height: 30px; }

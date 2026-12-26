@@ -57,7 +57,7 @@ export function allItems(): IndexedItem[] {
 
 /** 항목 정리 페이지 주소 */
 export function itemHref(briefingId: string, name: string) {
-  return `/briefings/${briefingId}/${slugify(name)}`;
+  return `/news/briefings/${briefingId}/${slugify(name)}`;
 }
 
 /** 한 브리핑 안의 항목들을 분류 순서대로 */

@@ -14,12 +14,12 @@ export default function Timeline({ briefings, title }: { briefings: Briefing[]; 
         {briefings.map((b) => (
           <li key={b.id} className="tl-day">
             <div className="tl-date">
-              <Link href={`/briefings/${b.id}`} className="mono">
+              <Link href={`/news/briefings/${b.id}`} className="mono">
                 {dayLabel(b.id)}
               </Link>
             </div>
             <div className="tl-body">
-              <Link href={`/briefings/${b.id}`} className="tl-summary">
+              <Link href={`/news/briefings/${b.id}`} className="tl-summary">
                 {b.summary}
               </Link>
               <ul className="tl-items">

@@ -10,7 +10,7 @@ export function emailSubject(b: Briefing) {
 /** 메일은 요약·핵심·분류별 이름만. 쉽게 풀어 쓴 정리는 사이트 링크로. */
 export function emailHtml(b: Briefing, siteUrl: string) {
   const base = siteUrl.replace(/\/$/, "");
-  const url = `${base}/briefings/${b.id}`;
+  const url = `${base}/news/briefings/${b.id}`;
   const font = "font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;";
   const sections = CATEGORY_KEYS.filter((k) => b.sections[k].length)
     .map((k) => {
@@ -54,6 +54,6 @@ export function emailText(b: Briefing, siteUrl: string) {
     lines.push("핵심");
     b.top3.forEach((t, i) => lines.push(`${i + 1}. ${t.name} — ${t.line}`));
   }
-  lines.push("", `전체 보기: ${base}/briefings/${b.id}`);
+  lines.push("", `전체 보기: ${base}/news/briefings/${b.id}`);
   return lines.join("\n");
 }

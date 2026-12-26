@@ -29,7 +29,7 @@ export default function Archive() {
         <ol className="week-list">
           {briefings.map((b, i) => (
             <li key={b.id}>
-              <Link href={i === 0 ? "/" : `/briefings/${b.id}`} className="week-row">
+              <Link href={i === 0 ? "/news" : `/news/briefings/${b.id}`} className="week-row">
                 <span className="week-id mono">
                   {b.id.slice(5).replace("-", "/")}
                   <small>{dayLabel(b.id).replace(/^.*\(/, "(")}</small>
