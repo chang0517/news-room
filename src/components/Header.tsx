@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
-import { CATEGORY_KEYS, CATEGORY_META } from "@/lib/schema";
 
 export function RadarMark({ size = 26 }: { size?: number }) {
   return (
@@ -21,42 +20,25 @@ export default function Header() {
   const path = usePathname();
   const links = [
     { href: "/news", label: "오늘", active: path === "/news" },
-    { href: "/news/skills", label: "Skills 모음", active: path.startsWith("/news/skills") },
-    { href: "/news/briefings", label: "지난 업데이트·검색", active: path.startsWith("/news/briefings") },
+    { href: "/news/briefings", label: "지난 소식", active: path.startsWith("/news/briefings") || path.startsWith("/news/category") },
+    { href: "/news/skills", label: "Skills", active: path.startsWith("/news/skills") },
   ];
   return (
     <header className="header">
-      <div className="wrap header-top">
-        <Link href="/news" className="logo" aria-label="외부 신기술 레이더 홈">
+      <div className="wrap header-in">
+        <Link href="/news" className="logo">
           <RadarMark />
-          <span className="logo-text">
-            외부 신기술 레이더
-            <small>Daily Tech Radar</small>
-          </span>
+          <span>외부 신기술 레이더</span>
         </Link>
-        <nav className="header-nav" aria-label="주 메뉴">
+        <nav aria-label="주 메뉴">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="header-link" aria-current={l.active ? "page" : undefined}>
+            <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}>
               {l.label}
             </Link>
           ))}
-          <ThemeToggle />
         </nav>
+        <ThemeToggle />
       </div>
-      <nav className="catbar" aria-label="분류별 모아보기">
-        <div className="wrap catbar-inner">
-          <span className="catbar-label">분류별</span>
-          {CATEGORY_KEYS.map((k) => {
-            const href = `/news/category/${k}`;
-            return (
-              <Link key={k} href={href} className="cat-pill" data-cat={k} aria-current={path === href ? "page" : undefined}>
-                <span aria-hidden="true">{CATEGORY_META[k].emoji}</span>
-                {CATEGORY_META[k].name}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Header, { RadarMark } from "@/components/Header";
+import Header from "@/components/Header";
 
 export const metadata: Metadata = {
   title: { default: "외부 신기술 레이더", template: "%s · 외부 신기술 레이더" },
@@ -15,15 +15,7 @@ export default function NewsLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main">{children}</main>
       <footer className="footer">
-        <div className="wrap footer-inner">
-          <span className="logo logo-sm">
-            <RadarMark size={20} />
-            <span className="logo-text">외부 신기술 레이더</span>
-          </span>
-          <p>
-            매일 오전 8시쯤 지난 업데이트 이후 소식을 훑어. 출처 2곳 이상에서 확인되고, 대형 공식 발표·새 제품 분야·빠르게 크는 숫자 중 하나에 해당하는 것만 남겨. 그런 게 없는 날은 건너뛰어.
-          </p>
-        </div>
+        <p className="wrap">매일 아침 8시쯤 새 소식을 훑고, 출처 2곳 이상이나 공식 발표로 확인된 굵직한 것만 올려. 없는 날은 건너뛰어.</p>
       </footer>
     </>
   );

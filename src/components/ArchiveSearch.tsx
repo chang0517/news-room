@@ -1,94 +1,61 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CATEGORY_KEYS, CATEGORY_META, type CategoryKey } from "@/lib/schema";
-import type { IndexedItem } from "@/lib/briefings";
+import DayList, { type Day } from "./DayList";
 
-export default function ArchiveSearch({ items }: { items: IndexedItem[] }) {
+/** hay[i][j] = days[i].rows[j]의 검색용 글자 */
+export default function ArchiveSearch({ days, hay }: { days: Day[]; hay: string[][] }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<CategoryKey | "all">("all");
 
-  const results = useMemo(() => {
-    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length && cat === "all") return [];
-    return items.filter((it) => {
-      if (cat !== "all" && it.category !== cat) return false;
-      const b = it.build;
-      const hay = [
-        it.name,
-        it.org,
-        it.what,
-        it.idea,
-        b?.how,
-        b?.difficulty ? `난이도 ${b.difficulty}` : "",
-        b?.airgap ? `폐쇄망 ${b.airgap}` : "",
-        b?.airgapNote,
-        ...(it.signals ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return terms.every((t) => hay.includes(t));
-    });
-  }, [q, cat, items]);
+  const counts = useMemo(() => {
+    const c: Partial<Record<CategoryKey, number>> = {};
+    for (const d of days) for (const r of d.rows) c[r.category] = (c[r.category] ?? 0) + 1;
+    return c;
+  }, [days]);
 
-  const active = q.trim() || cat !== "all";
+  const shown = useMemo(() => {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return days
+      .map((d, i) => ({
+        ...d,
+        rows: d.rows.filter((r, j) => (cat === "all" || r.category === cat) && terms.every((t) => hay[i][j].includes(t))),
+      }))
+      .filter((d) => d.rows.length);
+  }, [q, cat, days, hay]);
+
+  const total = shown.reduce((n, d) => n + d.rows.length, 0);
 
   return (
-    <section className="search-box" aria-label="항목 검색">
-      <div className="search-row">
+    <>
+      <section className="finder" aria-label="소식 찾기">
         <label htmlFor="archive-q" className="sr-only">
           검색어
         </label>
-        <div className="search-input">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            id="archive-q"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="예: 폐쇄망, 온프레미스, Qwen, 에이전트 권한"
-            autoComplete="off"
-          />
-        </div>
-        <div className="filter" role="group" aria-label="분류 필터">
+        <input
+          id="archive-q"
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="이름이나 단어로 찾기 (예: 폐쇄망, Qwen, 패치)"
+          autoComplete="off"
+        />
+        <div className="chips" role="group" aria-label="분류">
           <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")}>
             전체
           </button>
-          {CATEGORY_KEYS.map((k) => (
-            <button key={k} type="button" data-cat={k} aria-pressed={cat === k} onClick={() => setCat(k)}>
-              {CATEGORY_META[k].emoji} {CATEGORY_META[k].name}
+          {CATEGORY_KEYS.filter((k) => counts[k]).map((k) => (
+            <button key={k} type="button" aria-pressed={cat === k} onClick={() => setCat(k)}>
+              {CATEGORY_META[k].name} <small>{counts[k]}</small>
             </button>
           ))}
         </div>
-      </div>
-
-      {active ? (
-        <div className="results" aria-live="polite">
-          <p className="results-n mono">{results.length}개 찾음</p>
-          {results.length ? (
-            <ul className="result-list">
-              {results.map((it) => (
-                <li key={`${it.briefingId}-${it.name}`}>
-                  <Link href={`/news/briefings/${it.briefingId}/${it.anchor}`} className="result">
-                    <span className="cat-tag" data-cat={it.category}>
-                      {CATEGORY_META[it.category].emoji} {CATEGORY_META[it.category].name}
-                    </span>
-                    <strong>{it.name}</strong>
-                    <span className="result-what">{it.what}</span>
-                    <span className="result-week mono">{it.period}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="none">맞는 항목이 없어. 더 짧은 단어로 찾아봐.</p>
-          )}
-        </div>
-      ) : null}
-    </section>
+      </section>
+      <p className="found" aria-live="polite">
+        {total ? `${total}건` : "맞는 소식이 없어. 더 짧은 단어로 찾아봐."}
+      </p>
+      <DayList days={shown} />
+    </>
   );
 }

@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORY_META } from "@/lib/schema";
 import { briefingItems, dayLabel, getBriefing, getBriefings, itemHref, slugify } from "@/lib/briefings";
-import { BuildCell } from "@/components/ItemTable";
+import BuildTags from "@/components/Build";
+import Facts from "@/components/Facts";
 
 export const dynamicParams = false;
 
@@ -53,155 +54,161 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   const next = idx < list.length - 1 ? list[idx + 1] : null;
   const isLatest = getBriefings()[0].id === b.id;
 
-  return (
-    <article className="wrap item-page" data-cat={it.category}>
-      <nav className="crumbs" aria-label="위치">
-        <Link href={isLatest ? "/news" : `/news/briefings/${b.id}`}>{dayLabel(b.id)} 업데이트</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/news/category/${it.category}`}>
-          {meta.emoji} {meta.name}
-        </Link>
-      </nav>
+  const security = it.category === "security";
 
-      <header className="item-head">
-        <span className="cat-tag" data-cat={it.category}>
-          {meta.emoji} {meta.name}
-        </span>
-        <h1 className="item-title">{it.name}</h1>
-        {it.org || it.date ? <p className="item-sub">{[it.org, it.date].filter(Boolean).join(" · ")}</p> : null}
-        <p className="item-lead">{it.what}</p>
-        {it.signals?.length ? (
-          <div className="signals">
-            {it.signals.map((s) => (
-              <span key={s} className="signal">
-                {s}
-              </span>
+  const summary = d ? (
+    <ul className="dots">
+      {d.summary.map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ul>
+  ) : (
+    <p>{it.what}</p>
+  );
+  const howTo = d?.howTo?.length
+    ? {
+        id: "how",
+        title: security ? "조치 방법" : "적용 방법",
+        body: (
+          <ol className="steps">
+            {d.howTo.map((s) => (
+              <li key={s}>{s}</li>
             ))}
+          </ol>
+        ),
+      }
+    : null;
+  const forUs = {
+    id: "us",
+    title: "우리한테는",
+    body: (
+      <>
+        {d?.forUs ? <p>{d.forUs}</p> : null}
+        <dl className="points">
+          <div>
+            <dt>{security ? "할 일" : "활용 아이디어"}</dt>
+            <dd>{it.idea}</dd>
           </div>
-        ) : null}
-      </header>
-
-      <div className="item-layout">
-        <div className="item-main">
-          {d ? (
-            <>
-              {d.oneLine ? (
-                <section className="one-line" aria-label="한 줄로 말하면">
-                  <span className="one-line-label">한 줄로 말하면</span>
-                  <p>{d.oneLine}</p>
-                </section>
-              ) : null}
-
-              {d.explain?.length ? (
-                <section aria-labelledby="exp-h" className="item-sec explain">
-                  <h2 id="exp-h">쉽게 풀어보면</h2>
-                  {d.explain.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </section>
-              ) : null}
-
-              {d.glossary?.length ? (
-                <section aria-labelledby="glo-h" className="item-sec">
-                  <h2 id="glo-h">용어 풀이</h2>
-                  <dl className="glossary">
-                    {d.glossary.map((g) => (
-                      <div key={g.term}>
-                        <dt>{g.term}</dt>
-                        <dd>{g.meaning}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              ) : null}
-
-              <section aria-labelledby="sum-h" className="item-sec">
-                <h2 id="sum-h">핵심만 추리면</h2>
-                <ul className="dots">
-                  {d.summary.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </section>
-
-              {d.why ? (
-                <section aria-labelledby="why-h" className="item-sec">
-                  <h2 id="why-h">왜 화제인지</h2>
-                  <p>{d.why}</p>
-                </section>
-              ) : null}
-
-              {d.forUs ? (
-                <section aria-labelledby="us-h" className="item-sec for-us">
-                  <h2 id="us-h">우리한테는</h2>
-                  <p>{d.forUs}</p>
-                </section>
-              ) : null}
-
-              {d.howTo?.length ? (
-                <section aria-labelledby="how-h" className="item-sec howto">
-                  <h2 id="how-h">{it.category === "security" ? "어떻게 조치하나" : "어떻게 적용하나"}</h2>
-                  <ol className="steps">
-                    {d.howTo.map((s, i) => (
-                      <li key={s}>
-                        <span className="mono">{i + 1}</span>
-                        <p>{s}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              ) : null}
-
-              {d.caveats?.length ? (
-                <section aria-labelledby="cav-h" className="item-sec">
-                  <h2 id="cav-h">한계·주의</h2>
-                  <ul className="dots">
-                    {d.caveats.map((s) => (
-                      <li key={s}>{s}</li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-            </>
-          ) : (
-            <section className="item-sec">
-              <h2>정리</h2>
-              <p className="muted">이 항목은 아직 정리가 없어. 원문 링크를 봐 줘.</p>
-            </section>
-          )}
-        </div>
-
-        <aside className="item-side">
-          <section className="side-card">
-            <h2>활용 아이디어</h2>
-            <p>{it.idea}</p>
-          </section>
-          <section className="side-card">
-            <h2>직접 만들 수 있나</h2>
-            <BuildCell build={it.build} />
-          </section>
-          {d?.numbers?.length ? (
-            <section className="side-card">
-              <h2>주요 숫자</h2>
-              <dl className="numbers">
-                {d.numbers.map((n) => (
-                  <div key={n.label}>
-                    <dt>{n.label}</dt>
-                    <dd className="mono">{n.value}</dd>
+          {it.build ? (
+            <div>
+              <dt>직접 만들기</dt>
+              <dd>
+                <BuildTags build={it.build} />
+                <p>{it.build.how}</p>
+                {it.build.airgapNote ? <p className="muted">{it.build.airgapNote}</p> : null}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      </>
+    ),
+  };
+  const explain = d?.explain?.length
+    ? {
+        id: "explain",
+        title: "쉽게 풀어보면",
+        body: (
+          <>
+            {d.explain.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {d.glossary?.length ? (
+              <dl className="glossary" aria-label="용어 풀이">
+                {d.glossary.map((g) => (
+                  <div key={g.term}>
+                    <dt>{g.term}</dt>
+                    <dd>{g.meaning}</dd>
                   </div>
                 ))}
               </dl>
+            ) : null}
+          </>
+        ),
+      }
+    : null;
+  const why =
+    d?.why || it.signals?.length
+      ? {
+          id: "why",
+          title: "왜 화제인지",
+          body: (
+            <>
+              {d?.why ? <p>{d.why}</p> : null}
+              {it.signals?.length ? <p className="muted">{it.signals.join(" · ")}</p> : null}
+            </>
+          ),
+        }
+      : null;
+  const caveats = d?.caveats?.length
+    ? {
+        id: "caveats",
+        title: "한계·주의",
+        body: (
+          <ul className="dots">
+            {d.caveats.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        ),
+      }
+    : null;
+
+  // 보안은 조치부터, 나머지는 이해부터
+  const sections = (
+    security ? [howTo, explain, forUs, why, caveats] : [explain, forUs, howTo, why, caveats]
+  ).filter((s) => s !== null);
+  const sources = d?.sources ?? it.links.map((url) => ({ title: host(url), url, site: undefined, date: undefined }));
+
+  return (
+    <article className="wrap item" data-cat={it.category}>
+      <header className="item-head">
+        <p className="kicker">
+          <Link href={`/news/category/${it.category}`} className="cat">
+            {meta.name}
+          </Link>
+          {it.org ? <span>{it.org}</span> : null}
+          {it.date ? <span>{it.date}</span> : null}
+          <Link href={isLatest ? "/news" : `/news/briefings/${b.id}`}>{dayLabel(b.id)} 소식</Link>
+        </p>
+        <h1>{it.name}</h1>
+        {d?.oneLine ? <p className="lead">{d.oneLine}</p> : null}
+      </header>
+
+      {d?.numbers?.length ? <Facts numbers={d.numbers} wide /> : null}
+
+      <div className="item-body">
+        <div className="item-main">
+          <section id="summary">
+            <h2>핵심만</h2>
+            {summary}
+          </section>
+          {sections.map((s) => (
+            <section key={s.id} id={s.id}>
+              <h2>{s.title}</h2>
+              {s.body}
             </section>
-          ) : null}
-          <section className="side-card">
+          ))}
+        </div>
+
+        <aside className="item-side">
+          <nav className="toc" aria-label="이 페이지 차례">
+            <h2>차례</h2>
+            <a href="#summary">핵심만</a>
+            {sections.map((s) => (
+              <a key={s.id} href={`#${s.id}`}>
+                {s.title}
+              </a>
+            ))}
+          </nav>
+          <section>
             <h2>출처</h2>
             <ul className="sources">
-              {(d?.sources ?? it.links.map((url) => ({ title: host(url), url, site: undefined, date: undefined }))).map((s) => (
+              {sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
                     {s.title}
                   </a>
-                  <span className="muted small">{[s.site ?? host(s.url), s.date].filter(Boolean).join(" · ")}</span>
+                  <small>{[s.site ?? host(s.url), s.date].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>
@@ -209,26 +216,24 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </aside>
       </div>
 
-      <nav className="pager" aria-label="같은 날 다른 항목">
-        {prev ? (
-          <Link href={itemHref(b.id, prev.name)} className="pager-link">
-            <span>← {prev.name}</span>
-            <span>
-              {CATEGORY_META[prev.category].emoji} {CATEGORY_META[prev.category].name}
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link href={itemHref(b.id, next.name)} className="pager-link pager-next">
-            <span>{next.name} →</span>
-            <span>
-              {CATEGORY_META[next.category].emoji} {CATEGORY_META[next.category].name}
-            </span>
-          </Link>
-        ) : null}
-      </nav>
+      {prev || next ? (
+        <nav className="pager" aria-label="같은 날 다른 소식">
+          {prev ? (
+            <Link href={itemHref(b.id, prev.name)}>
+              <small>같은 날 이전 소식</small>
+              {prev.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link href={itemHref(b.id, next.name)}>
+              <small>같은 날 다음 소식</small>
+              {next.name}
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
     </article>
   );
 }

@@ -45,16 +45,6 @@ export function slugify(s: string) {
     .replace(/^-|-$/g, "");
 }
 
-export type IndexedItem = Item & { category: CategoryKey; briefingId: string; period: string; anchor: string };
-
-export function allItems(): IndexedItem[] {
-  return getBriefings().flatMap((b) =>
-    CATEGORY_KEYS.flatMap((k) =>
-      b.sections[k].map((it) => ({ ...it, category: k, briefingId: b.id, period: dayLabel(b.id), anchor: slugify(it.name) })),
-    ),
-  );
-}
-
 /** 항목 정리 페이지 주소 */
 export function itemHref(briefingId: string, name: string) {
   return `/news/briefings/${briefingId}/${slugify(name)}`;
@@ -63,6 +53,21 @@ export function itemHref(briefingId: string, name: string) {
 /** 한 브리핑 안의 항목들을 분류 순서대로 */
 export function briefingItems(b: Briefing) {
   return CATEGORY_KEYS.flatMap((k) => b.sections[k].map((it) => ({ ...it, category: k })));
+}
+
+/** 목록에 쓰는 하루치 */
+export function toDay(b: Briefing) {
+  return {
+    id: b.id,
+    label: dayLabel(b.id),
+    href: b.id === getBriefings()[0].id ? "/news" : `/news/briefings/${b.id}`,
+    rows: briefingItems(b).map((it) => ({
+      href: itemHref(b.id, it.name),
+      category: it.category,
+      name: it.name,
+      line: it.detail?.oneLine ?? it.what,
+    })),
+  };
 }
 
 export function findTopItem(b: Briefing, name: string) {

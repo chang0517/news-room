@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CATEGORY_KEYS, CATEGORY_META, type CategoryKey } from "@/lib/schema";
-import { allItems, itemHref } from "@/lib/briefings";
-import ItemTable from "@/components/ItemTable";
+import { getBriefings, toDay } from "@/lib/briefings";
+import DayList from "@/components/DayList";
 
 export const dynamicParams = false;
 
@@ -24,40 +23,18 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
   const { key } = await params;
   if (!isKey(key)) notFound();
   const meta = CATEGORY_META[key];
-  const items = allItems().filter((it) => it.category === key);
-  const weeks = [...new Set(items.map((it) => it.briefingId))];
+  const days = getBriefings()
+    .map(toDay)
+    .map((d) => ({ ...d, rows: d.rows.filter((r) => r.category === key) }))
+    .filter((d) => d.rows.length);
 
   return (
     <div className="wrap page">
-      <header className="page-head" data-cat={key}>
-        <p className="eyebrow mono">Category</p>
-        <h1 className="page-title">
-          <span aria-hidden="true">{meta.emoji}</span> {meta.name}
-        </h1>
-        <p className="page-desc">{meta.desc}</p>
-        <p className="b-meta mono">
-          업데이트 {weeks.length}번 · {items.length}개
-        </p>
+      <header className="page-head">
+        <h1>{meta.name}</h1>
+        <p>{meta.desc}</p>
       </header>
-
-      {weeks.length ? (
-        weeks.map((id) => {
-          const list = items.filter((it) => it.briefingId === id);
-          return (
-            <section key={id} className="cat-sec" data-cat={key} aria-label={list[0].period}>
-              <div className="cat-sec-head">
-                <h2 className="mono week-h">{list[0].period}</h2>
-                <Link href={`/news/briefings/${id}`} className="sub-link">
-                  그날 업데이트 전체 보기
-                </Link>
-              </div>
-              <ItemTable items={list} hrefFor={(it) => itemHref(id, it.name)} />
-            </section>
-          );
-        })
-      ) : (
-        <p className="none">아직 이 분류에 쌓인 항목이 없어.</p>
-      )}
+      {days.length ? <DayList days={days} hideCategory /> : <p className="found">아직 이 분류에 올라온 소식이 없어.</p>}
     </div>
   );
 }
