@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import { briefingItems, getBriefings } from "@/lib/briefings";
+import { mailReady } from "@/lib/mail";
 import { TOPIC_KEYS, topicOf } from "@/lib/topics";
 
 export const metadata: Metadata = {
@@ -18,7 +20,7 @@ export default function NewsLayout({ children }: { children: React.ReactNode }) 
       <Header topics={TOPIC_KEYS.filter((t) => used.has(t))} />
       <main id="main">{children}</main>
       <footer className="footer">
-        <p className="wrap">매일 아침 8시쯤 새 소식을 훑고, 출처 2곳 이상이나 공식 발표로 확인된 굵직한 것만 올려. 없는 날은 건너뛰어.</p>
+        <p className="wrap">매일 아침 8시쯤 새 소식을 훑고, 출처 2곳 이상이나 공식 발표로 확인된 굵직한 것만 올려. 없는 날은 건너뛰어.{mailReady() ? <> <Link href="/news/subscribe">메일로 받기</Link></> : null}</p>
       </footer>
     </>
   );

@@ -1,57 +1,51 @@
 import { NextResponse } from "next/server";
-import { getBriefing, getBriefings } from "@/lib/briefings";
+import { getBriefings } from "@/lib/briefings";
 import { emailHtml, emailSubject, emailText } from "@/lib/email";
+import { MailError, SITE, listSubscribers, mailReady, makeToken, sendBatch } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 /**
- * Vercel Cron이 매일 09:00 KST(vercel.json)에 부름.
- * 최신 업데이트가 최근 20시간 안에 올라왔을 때만 메일을 보냄 → 소식이 없어 업데이트를 건너뛴 날엔 메일도 안 감.
- *
- * 필요한 환경 변수: CRON_SECRET, RESEND_API_KEY, MAIL_FROM, MAIL_TO(쉼표로 여러 명), SITE_URL
- * 미리보기: /api/cron/send-briefing?preview=1 (Authorization: Bearer CRON_SECRET)
+ * 새 소식이 배포되면 GitHub Actions(.github/workflows/send-mail.yml)가 바로 부르고,
+ * 놓쳤을 때를 위해 Vercel Cron(vercel.json)이 한 번 더 부름. 여러 번 불려도 하루치는 한 번만 감 (Idempotency-Key).
+ * 최신 소식이 20시간 안에 올라온 것일 때만 보냄 → 소식을 건너뛴 날엔 메일도 없음.
+ * 미리보기: ?preview=1
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
-  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  }
+  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
-  const url = new URL(req.url);
-  const id = url.searchParams.get("id");
-  const b = id ? getBriefing(id) : getBriefings()[0];
-  if (!b) return NextResponse.json({ sent: false, reason: "브리핑 없음" });
-
-  const site = process.env.SITE_URL ?? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? url.host}`;
-
-  if (url.searchParams.get("preview")) {
-    return new NextResponse(emailHtml(b, site), { headers: { "content-type": "text/html; charset=utf-8" } });
+  const b = getBriefings()[0];
+  if (!b) return NextResponse.json({ sent: 0, reason: "소식 없음" });
+  if (new URL(req.url).searchParams.get("preview")) {
+    return new NextResponse(emailHtml(b, SITE, `${SITE}/news/subscribe/stop`), { headers: { "content-type": "text/html; charset=utf-8" } });
   }
 
   const ageHours = (Date.now() - Date.parse(b.publishedAt)) / 3_600_000;
-  if (!id && ageHours > 20) {
-    return NextResponse.json({ sent: false, reason: `최신 업데이트(${b.id})이 ${Math.round(ageHours)}시간 전 것이라 안 보냄` });
-  }
+  if (!(ageHours < 20)) return NextResponse.json({ sent: 0, reason: `${b.id} 소식은 새로 올라온 게 아니라서 안 보냄` });
+  if (!mailReady()) return NextResponse.json({ sent: 0, reason: "RESEND_API_KEY가 없음" }, { status: 503 });
 
-  const { RESEND_API_KEY, MAIL_FROM, MAIL_TO } = process.env;
-  if (!RESEND_API_KEY || !MAIL_FROM || !MAIL_TO) {
-    return NextResponse.json({ sent: false, reason: "RESEND_API_KEY, MAIL_FROM, MAIL_TO 환경 변수가 필요함" }, { status: 500 });
+  try {
+    const to = await listSubscribers();
+    let sent = 0;
+    for (let i = 0; i < to.length; i += 100) {
+      const mails = to.slice(i, i + 100).map((email) => {
+        const t = makeToken("stop", email);
+        const stop = `${SITE}/news/subscribe/stop?t=${t}`;
+        return {
+          to: email,
+          subject: emailSubject(b),
+          html: emailHtml(b, SITE, stop),
+          text: emailText(b, SITE, stop),
+          headers: { "List-Unsubscribe": `<${SITE}/api/subscribe/stop?t=${t}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+        };
+      });
+      if (await sendBatch(mails, `radar-${b.id}-${i / 100}`)) sent += mails.length;
+    }
+    return NextResponse.json({ id: b.id, subscribers: to.length, sent });
+  } catch (e) {
+    console.error("send briefing", e instanceof Error ? e.message : e);
+    return NextResponse.json({ error: e instanceof MailError ? e.message : "발송 실패" }, { status: 502 });
   }
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: MAIL_FROM,
-      to: MAIL_TO.split(",").map((s) => s.trim()).filter(Boolean),
-      subject: emailSubject(b),
-      html: emailHtml(b, site),
-      text: emailText(b, site),
-    }),
-  });
-
-  if (!res.ok) {
-    return NextResponse.json({ sent: false, status: res.status, error: await res.text() }, { status: 502 });
-  }
-  return NextResponse.json({ sent: true, id: b.id });
 }

@@ -1,0 +1,18 @@
+name: 새 소식 메일 보내기
+# Vercel 배포가 끝나면 메일 API를 부름. 새 소식이 아니거나 이미 보냈으면 API가 알아서 안 보냄.
+on: deployment_status
+permissions: {}
+jobs:
+  send:
+    if: github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET이 없어서 건너뜀"; exit 0; fi
+          code=$(curl -sS -o out.json -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $CRON_SECRET" https://mini-project.co.kr/api/cron/send-briefing)
+          cat out.json
+          # 503 = 메일 설정 전
+          [ "$code" = 200 ] || [ "$code" = 503 ]

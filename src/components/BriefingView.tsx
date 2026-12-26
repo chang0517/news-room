@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Briefing } from "@/lib/schema";
 import { briefingItems, dayLabel, findTopItem, getBriefings, itemHref, periodLabel, slugify } from "@/lib/briefings";
 import Radar from "./Radar";
+import SubscribeForm from "./SubscribeForm";
+import { mailReady } from "@/lib/mail";
 import Story from "./Story";
 import { radarData } from "@/lib/radar";
 import { topicOf } from "@/lib/topics";
@@ -38,6 +40,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
             </li>
           ))}
         </ul>
+        {isLatest && mailReady() ? <SubscribeForm /> : null}
         </div>
         {isLatest ? <Radar {...radarData()} /> : null}
         </div>

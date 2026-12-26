@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | ① 수집 ~ ⑤ 작성 | Claude 예약 작업 (매일 07:52 KST) | 조사 → 기준 통과한 게 있으면 `briefings/YYYY-MM-DD.json` 작성 (없으면 아무것도 안 함) → `npm run validate` → main에 push. 프롬프트: [docs/scheduled-task.md](docs/scheduled-task.md) |
 | ⑥ 게시 | Vercel | push되면 자동 배포. 브리핑은 레포 파일로 쌓임 |
-| ⑥ 알림 | Vercel Cron (매일 09:00 KST) | `/api/cron/send-briefing`이 그날 올라온 업데이트가 있을 때만(20시간 이내) 요약을 메일로 보냄 |
+| ⑥ 메일 | GitHub Actions + Vercel | 새 소식 배포가 끝나면 [send-mail.yml](.github/workflows/send-mail.yml)이 `/api/cron/send-briefing`을 불러 신청자에게 바로 보냄. 놓치면 Vercel Cron(09:30 KST쯤)이 한 번 더. 하루치는 한 번만 나감 |
 
 ## 화면
 
@@ -43,14 +43,15 @@ npm run dev
 ## Vercel 설정
 
 1. Vercel 프로젝트 → Settings → Git에서 이 레포 연결 (프레임워크: Next.js 자동 인식).
-2. 메일을 보내려면 Settings → Environment Variables에 추가:
+2. 메일 신청·발송을 켜려면 Settings → Environment Variables(Production)에 추가하고 다시 배포. 둘 다 있어야 사이트에 신청 칸이 보임:
 
 | 이름 | 값 |
 | --- | --- |
-| `CRON_SECRET` | 아무 긴 랜덤 문자열 (Vercel Cron이 자동으로 이 값을 붙여 부름) |
-| `RESEND_API_KEY` | [Resend](https://resend.com) API 키 |
-| `MAIL_FROM` | 보내는 주소. 예: `레이더 <radar@내도메인>` (Resend에서 도메인 인증 필요) |
-| `MAIL_TO` | 받는 주소들, 쉼표로 구분 |
-| `SITE_URL` | 사이트 주소. 예: `https://mini-project.co.kr` (뒤에 `/news`는 붙이지 않음) |
+| `RESEND_API_KEY` | [Resend](https://resend.com) API 키. 신청자 목록(Contacts)도 다루니 **Full access**. 보내는 도메인 `mini-project.co.kr` 인증 필요 |
+| `CRON_SECRET` | 아무 긴 랜덤 문자열. GitHub 레포의 Actions secret에도 같은 이름·같은 값으로. 바꾸면 이미 보낸 메일의 "구독 취소" 링크가 안 먹힘 |
+| `MAIL_FROM`, `SITE_URL` | 선택. 기본값은 `radar@mini-project.co.kr`, `https://mini-project.co.kr` |
+
+신청 → 확인 메일의 버튼 → Resend Contacts에 추가. "구독 취소"를 누르면 삭제. 이 Resend 계정의 Contacts 전체가 신청자라서 다른 용도와 섞어 쓰지 않기.
+무료 요금제는 하루 100통까지(확인 메일 포함)라 신청자가 그보다 많아지면 유료로.
 
 메일 미리보기: `curl -H "Authorization: Bearer $CRON_SECRET" "https://<사이트>/api/cron/send-briefing?preview=1"`
