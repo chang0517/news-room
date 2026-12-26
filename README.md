@@ -19,11 +19,12 @@
 | 경로 | 내용 |
 | --- | --- |
 | `/` | 대문: 뉴스와 축구 앱으로 가는 카드 |
-| `/news` | 최신 소식: 소식마다 한 줄 설명·활용 아이디어·핵심 숫자 + 최근 소식 목록 |
+| `/news` | 최신 소식: 최근 3주 소식 레이더, 소식마다 한 줄 설명 + 눌러 가며 보는 그림(`scene`) + 핵심 숫자, 주제별 최근 소식 |
+| `/news/topic/[key]` | 큰 주제 5개(ai·dev·semi·security·work)별 소식. 12개 분류를 묶는 규칙은 `src/lib/topics.ts` |
 | `/news/briefings` | 날짜별 업데이트 목록 + 전체 항목 검색 (분류 필터) |
 | `/news/briefings/[id]` | 특정 날 업데이트 |
 | `/news/briefings/[id]/[item]` | 항목 정리: 한 줄로 말하면, 쉽게 풀어보면, 용어 풀이, 핵심, 우리한테는, 적용 방법, 출처 |
-| `/news/skills` | Skills 모음: 지금 쓸 만한 skill 전체를 용도별로. 설치·쓰는 법·폐쇄망 반입법 |
+| `/news/skills` | Skills 골라 담기: 여러 개를 담으면 설치 명령을 한 번에 만들어 줌 (`src/lib/install.ts`) |
 | `/news/skills/[slug]` | skill 하나 자세히 |
 | `/news/category/[key]` | 분류(model·skills·agent·browser·dev·knowledge·work·data·infra·semi·security·etc)별로 모든 날의 항목 모아보기 |
 

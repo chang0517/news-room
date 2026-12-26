@@ -117,6 +117,66 @@
               "site": "Neowin"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "phone",
+              "name": "카메라·화면"
+            },
+            {
+              "icon": "ai",
+              "name": "GPT-Live"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "말하기",
+                  "text": "내가 말을 다 끝낼 때까지 AI는 기다려"
+                },
+                {
+                  "from": 2,
+                  "to": 0,
+                  "label": "대답",
+                  "text": "무전기처럼 한 번씩 번갈아 말해서 뚝뚝 끊겨",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "이제는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "보여 주기",
+                  "text": "카메라나 화면을 켜고 보여 줘"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "실시간 영상",
+                  "text": "AI가 보면서 동시에 듣고 있어"
+                },
+                {
+                  "from": 2,
+                  "to": 0,
+                  "label": "바로 대답",
+                  "text": "중간에 끼어들어도 알아듣고 이어 가",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -235,6 +295,71 @@
               "title": "ServiceNow vulnerability KB3241765: fixed versions to check",
               "url": "https://www.thetechbag.com/blog/servicenow-flaw-exploited-self-hosted-patch-kb3241765",
               "site": "TheTechBag"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "box",
+              "name": "샌드박스"
+            },
+            {
+              "icon": "server",
+              "name": "ServiceNow"
+            },
+            {
+              "icon": "people",
+              "name": "직원·서버 정보"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "패치 전",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "로그인 없이",
+                  "text": "로그인도 안 하고 스크립트를 넣어"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "울타리 탈출",
+                  "text": "격리 공간을 빠져나와 서버에서 실행돼",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "정보 접근",
+                  "text": "직원 정보와 시스템 계정이 위험해져",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "빌드를 올리면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "로그인 없이",
+                  "text": "같은 공격을 시도해도"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "막힘",
+                  "text": "울타리 틈이 메워져서 못 나와",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

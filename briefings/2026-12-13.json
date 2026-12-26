@@ -102,6 +102,58 @@
               "site": "GitHub"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "AI + skill"
+            },
+            {
+              "icon": "globe",
+              "name": "여러 사이트"
+            },
+            {
+              "icon": "doc",
+              "name": "한 장 요약"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어떻게 돌아가나",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "질문",
+                  "text": "\"요즘 이 주제로 뭐라고 해?\""
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "동시에 검색",
+                  "text": "Reddit, X, YouTube, GitHub를 한꺼번에 뒤져"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "반응 점수",
+                  "text": "추천과 조회가 많은 것만 위로 올려"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "요약",
+                  "text": "진짜 반응 큰 것만 한 장으로",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -176,6 +228,70 @@
               "site": "GitHub"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "doc",
+              "name": "DESIGN.md"
+            },
+            {
+              "icon": "ai",
+              "name": "AI"
+            },
+            {
+              "icon": "screen",
+              "name": "화면"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "규칙 없이",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "만들어 줘",
+                  "text": "그냥 부탁하면"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "제각각",
+                  "text": "만들 때마다 색과 버튼 모양이 달라",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "DESIGN.md 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "규칙 적기",
+                  "text": "색, 글꼴, 간격을 파일 하나에 적어"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "읽기",
+                  "text": "AI가 만들기 전에 먼저 읽어"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "늘 같은 모양",
+                  "text": "누가 시켜도 같은 모양으로 나와",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -243,6 +359,64 @@
               "title": "stablyai/orca README",
               "url": "https://github.com/stablyai/orca",
               "site": "GitHub"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "screen",
+              "name": "orca"
+            },
+            {
+              "icon": "ai",
+              "name": "AI 여러 명"
+            },
+            {
+              "icon": "code",
+              "name": "완성된 코드"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어떻게 돌아가나",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "큰 일 맡기기",
+                  "text": "큰 작업 하나를 던져"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "나눠 주기",
+                  "text": "쪼개서 AI들에게 하나씩 맡겨"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "상태 보고",
+                  "text": "누가 막혔는지 한 화면에 보여"
+                },
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "확인 요청",
+                  "text": "내가 봐야 할 것만 알려 줘"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "결과 모으기",
+                  "text": "각자 한 일을 모아서 돌려줘",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }
@@ -333,6 +507,64 @@
               "site": "GitHub"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "box",
+              "name": "큰 모델"
+            },
+            {
+              "icon": "chip",
+              "name": "GPU 메모리"
+            },
+            {
+              "icon": "db",
+              "name": "일반 메모리"
+            },
+            {
+              "icon": "db",
+              "name": "SSD"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "보통은",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "전부 올리기",
+                  "text": "모델이 너무 커서 GPU에 안 들어가",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "magnitude",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "자주 쓰는 것",
+                  "text": "자주 쓰는 부분만 제일 빠른 곳에"
+                },
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "가끔 쓰는 것",
+                  "text": "그다음은 일반 메모리에"
+                },
+                {
+                  "from": 0,
+                  "to": 3,
+                  "label": "거의 안 쓰는 것",
+                  "text": "나머지는 SSD에. 그래서 큰 모델도 돌아가",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -404,6 +636,64 @@
             "사내 시스템별로 쓰는 암호 방식(TLS 인증서의 RSA·ECC, SSH 키, 코드 서명, VPN)을 목록으로 정리",
             "인증서·키 만료와 교체 절차를 한곳에서 관리하게 만들어 둠 (나중에 양자내성 암호로 바꿀 때 그대로 씀)",
             "당장 바꿀 건 없고, 보안 부서·인프라 담당과 이 소식과 목록을 공유"
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "ai",
+              "name": "AI"
+            },
+            {
+              "icon": "lock",
+              "name": "지금 암호"
+            },
+            {
+              "icon": "shield",
+              "name": "새 암호"
+            },
+            {
+              "icon": "server",
+              "name": "우리 시스템"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "무슨 일",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "약점 발견",
+                  "text": "사람이 오래 못 찾던 수학적 약점을 찾았어",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "당장은 괜찮아",
+                  "text": "두 회사는 당장 위협은 아니라고 했어"
+                }
+              ]
+            },
+            {
+              "name": "그래서",
+              "steps": [
+                {
+                  "from": 3,
+                  "to": 3,
+                  "label": "목록 만들기",
+                  "text": "어디에 어떤 암호를 쓰는지 적어 둬"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "갈아타기",
+                  "text": "나중에 양자 컴퓨터에도 안전한 암호로 바꿔",
+                  "tone": "good"
+                }
+              ]
+            }
           ]
         }
       }

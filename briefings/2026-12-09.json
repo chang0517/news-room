@@ -95,6 +95,58 @@
               "site": "BetaNews"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "gear",
+              "name": "관리자"
+            },
+            {
+              "icon": "ai",
+              "name": "업무 에이전트"
+            },
+            {
+              "icon": "people",
+              "name": "우리 팀"
+            },
+            {
+              "icon": "doc",
+              "name": "회사 자료"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어떻게 돌아가나",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "사원증·권한",
+                  "text": "신원과 담당자, 볼 수 있는 범위를 정해 줘"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "일 넘기기",
+                  "text": "팀이 같이 쓰는 동료처럼 일을 맡겨"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "허락된 것만",
+                  "text": "정해진 범위의 자료만 봐"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "민감하면 확인",
+                  "text": "중요한 일은 사람 승인을 받고 진행해",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -172,6 +224,66 @@
               "title": "Async tools 문서",
               "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
               "site": "Claude Platform Docs"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "ai",
+              "name": "Claude"
+            },
+            {
+              "icon": "gear",
+              "name": "20분짜리 테스트"
+            },
+            {
+              "icon": "doc",
+              "name": "다른 일"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "실행",
+                  "text": "테스트를 돌리면"
+                },
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "20분 대기",
+                  "text": "끝날 때까지 가만히 기다렸어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "이제는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "맡겨 두기",
+                  "text": "\"결과는 나중에\" 하고 걸어 둬"
+                },
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "다른 일",
+                  "text": "그동안 문서를 쓰고 있어"
+                },
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "결과 도착",
+                  "text": "끝나면 이어서 처리해",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }
@@ -276,6 +388,60 @@
               "site": "CISA"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "gear",
+              "name": "리눅스 커널"
+            },
+            {
+              "icon": "key",
+              "name": "관리자 권한"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "옛날 커널",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "동시에 건드림",
+                  "text": "두 작업의 순서를 꼬이게 만들어"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "권한 탈취",
+                  "text": "관리자 권한으로 원하는 걸 실행해",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "업데이트하면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "동시에 건드림",
+                  "text": "같은 수법을 써도"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "막힘",
+                  "text": "6월에 이미 고쳐졌어. 재부팅까지 해야 적용돼",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -368,6 +534,71 @@
               "title": "26-year glibc flaw patched on Ubuntu and Debian",
               "url": "https://zerohour.day/story/948d6f5b32c2d03a6c6769cd32bd09ac75fc738f",
               "site": "ZeroHour"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "일반 계정"
+            },
+            {
+              "icon": "box",
+              "name": "glibc"
+            },
+            {
+              "icon": "gear",
+              "name": "관리자 프로그램"
+            },
+            {
+              "icon": "key",
+              "name": "관리자 권한"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "패치 전",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "숨긴 값",
+                  "text": "특정 설정값에 장난을 쳐 두면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "안 지우고 전달",
+                  "text": "지워야 할 값을 그대로 넘겨 버려",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "관리자 됨",
+                  "text": "일반 계정이 관리자 권한을 얻어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "패치 후",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "숨긴 값",
+                  "text": "같은 장난을 쳐도"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "지우고 전달",
+                  "text": "위험한 값을 지우고 넘겨",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

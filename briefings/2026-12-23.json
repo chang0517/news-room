@@ -131,6 +131,64 @@
               "site": "Quartz"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "Opus 5.6"
+            },
+            {
+              "icon": "ai",
+              "name": "Sonnet 5.6"
+            },
+            {
+              "icon": "doc",
+              "name": "결과"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어려운 일",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "긴 분석",
+                  "text": "어려운 코딩이나 빽빽한 차트는 Opus에게"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "더 정확히",
+                  "text": "그림과 문서를 읽는 정확도가 올라갔어",
+                  "tone": "good"
+                }
+              ]
+            },
+            {
+              "name": "평소 일",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "일상 업무",
+                  "text": "대부분의 일은 주력 모델 Sonnet에게"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "같은 값",
+                  "text": "가격은 그대로인데 코딩 실력이 올랐어",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -244,6 +302,78 @@
               "title": "5,000 Fake AI Agent Skills on skills.sh Deliver Windows Infostealer",
               "url": "https://aviatrix.ai/threat-research-center/fake-ai-agent-skills-skillssh-windows-infostealer-2026/",
               "site": "Aviatrix"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "chart",
+              "name": "인기 순위"
+            },
+            {
+              "icon": "ai",
+              "name": "AI 도구"
+            },
+            {
+              "icon": "pc",
+              "name": "내 PC"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "이렇게 당해",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "순위 조작",
+                  "text": "가짜 skill 8,000개를 뿌리고 1등처럼 꾸며",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "설치",
+                  "text": "인기 있어 보여서 AI 도구에 설치해"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "스크립트 실행",
+                  "text": "skill에 적힌 명령이 악성코드를 내려받아",
+                  "tone": "bad"
+                },
+                {
+                  "from": 3,
+                  "to": 0,
+                  "label": "비밀번호 유출",
+                  "text": "브라우저 비밀번호와 쿠키가 빠져나가",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "이렇게 막아",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "출처 확인",
+                  "text": "순위 말고 만든 곳과 내용을 먼저 읽어"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "설치 전 검사",
+                  "text": "스캐너도 놓치니까 스크립트를 사람이 직접 봐",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

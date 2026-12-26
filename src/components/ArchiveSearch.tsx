@@ -1,17 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CATEGORY_KEYS, CATEGORY_META, type CategoryKey } from "@/lib/schema";
+import { TOPIC_KEYS, TOPICS, topicOf, type TopicKey } from "@/lib/topics";
 import DayList, { type Day } from "./DayList";
 
 /** hay[i][j] = days[i].rows[j]의 검색용 글자 */
 export default function ArchiveSearch({ days, hay }: { days: Day[]; hay: string[][] }) {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<CategoryKey | "all">("all");
+  const [cat, setCat] = useState<TopicKey | "all">("all");
 
   const counts = useMemo(() => {
-    const c: Partial<Record<CategoryKey, number>> = {};
-    for (const d of days) for (const r of d.rows) c[r.category] = (c[r.category] ?? 0) + 1;
+    const c: Partial<Record<TopicKey, number>> = {};
+    for (const d of days) for (const r of d.rows) {
+      const t = topicOf(r.category);
+      c[t] = (c[t] ?? 0) + 1;
+    }
     return c;
   }, [days]);
 
@@ -20,7 +23,7 @@ export default function ArchiveSearch({ days, hay }: { days: Day[]; hay: string[
     return days
       .map((d, i) => ({
         ...d,
-        rows: d.rows.filter((r, j) => (cat === "all" || r.category === cat) && terms.every((t) => hay[i][j].includes(t))),
+        rows: d.rows.filter((r, j) => (cat === "all" || topicOf(r.category) === cat) && terms.every((t) => hay[i][j].includes(t))),
       }))
       .filter((d) => d.rows.length);
   }, [q, cat, days, hay]);
@@ -45,9 +48,9 @@ export default function ArchiveSearch({ days, hay }: { days: Day[]; hay: string[
           <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")}>
             전체
           </button>
-          {CATEGORY_KEYS.filter((k) => counts[k]).map((k) => (
-            <button key={k} type="button" aria-pressed={cat === k} onClick={() => setCat(k)}>
-              {CATEGORY_META[k].name} <small>{counts[k]}</small>
+          {TOPIC_KEYS.filter((k) => counts[k]).map((k) => (
+            <button key={k} type="button" data-topic={k} aria-pressed={cat === k} onClick={() => setCat(k)}>
+              {TOPICS[k].name} <small>{counts[k]}</small>
             </button>
           ))}
         </div>

@@ -2,7 +2,7 @@
 // 실행: npm run validate
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateBriefing } from "../src/lib/schema.ts";
+import { validateBriefing, validateScene } from "../src/lib/schema.ts";
 
 const dir = join(import.meta.dirname, "..", "briefings");
 const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
@@ -38,7 +38,9 @@ if (bad) {
 import { validateCatalog } from "../src/lib/skillSchema.ts";
 const catPath = join(import.meta.dirname, "..", "skills", "catalog.json");
 try {
-  const errs = validateCatalog(JSON.parse(readFileSync(catPath, "utf8")));
+  const catalog = JSON.parse(readFileSync(catPath, "utf8"));
+  const errs = validateCatalog(catalog);
+  for (const s of catalog) errs.push(...(s.scene ? validateScene(s.scene, `${s.slug}.scene`) : [`${s.slug}.scene: 눌러 가며 보는 그림이 필요함`]));
   if (errs.length) {
     console.error("✗ skills/catalog.json");
     for (const e of errs) console.error(`   - ${e}`);

@@ -5,6 +5,8 @@ import { CATEGORY_META } from "@/lib/schema";
 import { briefingItems, dayLabel, getBriefing, getBriefings, itemHref, slugify } from "@/lib/briefings";
 import BuildTags from "@/components/Build";
 import Facts from "@/components/Facts";
+import Scene from "@/components/Scene";
+import { topicOf } from "@/lib/topics";
 
 export const dynamicParams = false;
 
@@ -160,8 +162,10 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
   const sources = d?.sources ?? it.links.map((url) => ({ title: host(url), url, site: undefined, date: undefined }));
 
   return (
-    <article className="wrap item" data-cat={it.category}>
-      <header className="item-head">
+    <article className="item" data-topic={topicOf(it.category)}>
+      <header className="band">
+        <div className="wrap band-split">
+        <div>
         <p className="kicker">
           <Link href={`/news/category/${it.category}`} className="cat">
             {meta.name}
@@ -172,7 +176,11 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
         </p>
         <h1>{it.name}</h1>
         {d?.oneLine ? <p className="lead">{d.oneLine}</p> : null}
+        </div>
+        {it.scene ? <Scene scene={it.scene} title={it.name} /> : null}
+        </div>
       </header>
+      <div className="wrap">
 
       {d?.numbers?.length ? <Facts numbers={d.numbers} wide /> : null}
 
@@ -183,23 +191,16 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
             {summary}
           </section>
           {sections.map((s) => (
-            <section key={s.id} id={s.id}>
-              <h2>{s.title}</h2>
+            <details key={s.id} id={s.id} className="fold" open={s.id === "how" || s.id === "us"}>
+              <summary>
+                <h2>{s.title}</h2>
+              </summary>
               {s.body}
-            </section>
+            </details>
           ))}
         </div>
 
         <aside className="item-side">
-          <nav className="toc" aria-label="이 페이지 차례">
-            <h2>차례</h2>
-            <a href="#summary">핵심만</a>
-            {sections.map((s) => (
-              <a key={s.id} href={`#${s.id}`}>
-                {s.title}
-              </a>
-            ))}
-          </nav>
           <section>
             <h2>출처</h2>
             <ul className="sources">
@@ -234,6 +235,7 @@ export default async function ItemPage({ params }: { params: Promise<{ id: strin
           ) : null}
         </nav>
       ) : null}
+      </div>
     </article>
   );
 }

@@ -129,6 +129,64 @@
               "site": "Yahoo Finance"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "이전 모델"
+            },
+            {
+              "icon": "ai",
+              "name": "Helium"
+            },
+            {
+              "icon": "chart",
+              "name": "비용"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "이전 모델",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "질문",
+                  "text": "같은 질문을 던지면"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "길게 답함",
+                  "text": "말이 길어서 그만큼 돈이 더 들어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "Helium",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "질문",
+                  "text": "같은 질문을 던지면"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "40% 짧게",
+                  "text": "같은 수준의 답을 40% 덜 쓰고 내 (구글 측정)",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],

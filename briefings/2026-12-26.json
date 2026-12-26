@@ -131,6 +131,78 @@
               "site": "SecNews"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "shield",
+              "name": "방화벽"
+            },
+            {
+              "icon": "printer",
+              "name": "PaperCut 서버"
+            },
+            {
+              "icon": "server",
+              "name": "사내망"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "접속",
+                  "text": "인터넷에 열려 있으면 방화벽을 그냥 지나가"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "구멍 공격",
+                  "text": "아직 패치가 없어서 막을 방법이 없어",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "안쪽으로",
+                  "text": "뚫린 프린터 서버가 사내망으로 가는 발판이 돼",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "지금 막으면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "접속",
+                  "text": "공격자가 똑같이 들어오려고 해"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "차단",
+                  "text": "바깥에서 오는 접속을 막았으니 여기서 끝",
+                  "tone": "good"
+                },
+                {
+                  "from": 2,
+                  "to": 2,
+                  "label": "12/29 패치",
+                  "text": "패치가 나오면 서버를 고치고 다시 열어",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],

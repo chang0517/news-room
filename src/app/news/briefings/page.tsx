@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { briefingItems, getBriefings, toDay } from "@/lib/briefings";
 import ArchiveSearch from "@/components/ArchiveSearch";
 
-export const metadata: Metadata = { title: "지난 소식" };
+export const metadata: Metadata = { title: "전체 소식" };
 
 export default function Archive() {
   const briefings = getBriefings();
@@ -27,7 +27,7 @@ export default function Archive() {
   return (
     <div className="wrap page">
       <header className="page-head">
-        <h1>지난 소식</h1>
+        <h1>전체 소식</h1>
       </header>
       <ArchiveSearch days={briefings.map(toDay)} hay={hay} />
     </div>

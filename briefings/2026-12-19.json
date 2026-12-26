@@ -143,6 +143,72 @@
               "site": "ThreadLinqs"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "phone",
+              "name": "전화 서버"
+            },
+            {
+              "icon": "key",
+              "name": "직원 계정"
+            },
+            {
+              "icon": "server",
+              "name": "사내 핵심 서버"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "패치 전",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "구멍 공격",
+                  "text": "구멍 8개가 실제로 뚫리고 있었어",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "계정 훔치기",
+                  "text": "전화 서버에 저장된 직원 계정을 가져가",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "32분 만에",
+                  "text": "11월에는 32분 만에 핵심 서버까지 갔어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "새 버전",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "구멍 공격",
+                  "text": "같은 공격이 와도"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "막힘",
+                  "text": "15건 모두 고친 버전이 나왔어",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],

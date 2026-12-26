@@ -36,7 +36,72 @@
       "문서 skill은 일반 오픈소스 라이선스가 아님. 수정·재배포 전에 LICENSE 확인",
       "파일을 만들 때 Python 라이브러리(python-docx 등)가 필요할 수 있음 → 사내 PyPI 미러 확인"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "워드·엑셀·PPT·PDF를 진짜 파일로 만들어 줌",
+    "say": "이 CSV로 월별 합계랑 차트 있는 엑셀 만들어 줘",
+    "apply": {
+      "add": "anthropics/skills --skill docx xlsx pptx pdf"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "doc",
+          "name": "진짜 파일"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "skill 없이",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "엑셀 만들어 줘",
+              "text": "그냥 부탁하면"
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "label": "글로만",
+              "text": "모양이 어설프거나 다시 옮겨야 해",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "skill 있으면",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "엑셀 만들어 줘",
+              "text": "똑같이 부탁하면"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "label": "설명서 펼치기",
+              "text": "엑셀 만드는 법을 꺼내 읽고"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "완성",
+              "text": "수식과 차트가 살아 있는 파일을 줘",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "skill-creator",
@@ -68,7 +133,64 @@
     "forUs": "사내에 skill을 퍼뜨리는 가장 빠른 길이야. 부서마다 반복 업무를 skill로 만들고, 사내 Git에 모아 두면 누구나 가져다 쓸 수 있어.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "우리 팀 일하는 법을 skill로 만들어 줌",
+    "say": "우리 팀 장애 보고서 쓰는 법을 skill로 만들어 줘",
+    "apply": {
+      "add": "anthropics/skills --skill skill-creator"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "skill-creator"
+        },
+        {
+          "icon": "book",
+          "name": "우리 팀 skill"
+        },
+        {
+          "icon": "people",
+          "name": "팀원들"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "이런 일이야",
+              "text": "\"장애 보고서 쓰는 법이야\""
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "label": "질문",
+              "text": "절차와 양식을 하나씩 물어봐"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "만들고 시험",
+              "text": "초안을 쓰고 잘 되는지 돌려 봐"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "같이 쓰기",
+              "text": "팀 전체 AI가 같은 방식으로 일해",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "superpowers",
@@ -107,7 +229,80 @@
       "단계가 많아서 아주 작은 수정엔 과할 수 있음",
       "하위 에이전트를 많이 써서 토큰이 더 듦"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "코드부터 짜지 않고 질문 → 설계 → 테스트 순서로 일하게 함",
+    "say": "휴가 신청 화면 새로 만들자",
+    "apply": {
+      "add": "obra/superpowers",
+      "pc": [
+        "claude plugin marketplace add anthropics/claude-plugins-official",
+        "claude plugin install superpowers@claude-plugins-official"
+      ]
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "doc",
+          "name": "설계·계획"
+        },
+        {
+          "icon": "code",
+          "name": "코드"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "skill 없이",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "만들어 줘",
+              "text": "대충 말하면"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "label": "바로 코딩",
+              "text": "오해한 채로 코드를 쏟아내",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "skill 있으면",
+          "steps": [
+            {
+              "from": 1,
+              "to": 0,
+              "label": "먼저 질문",
+              "text": "진짜 원하는 게 뭔지 물어봐"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "설계",
+              "text": "계획을 써서 승인받아"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "테스트와 구현",
+              "text": "작게 나눠 만들고 검토까지 해",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "addyosmani-agent-skills",
@@ -139,7 +334,54 @@
     "forUs": "사내 코드 리뷰 기준을 맞추는 데 좋아. 사내 코딩 규칙을 덧붙여 '우리 팀 리뷰 skill'로 고쳐 쓰기도 쉬워.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "구글 출신 개발자의 일하는 순서 26가지",
+    "say": "이 변경사항, 합치기 전에 리뷰해 줘",
+    "apply": {
+      "add": "addyosmani/agent-skills"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "code",
+          "name": "바뀐 코드"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "리뷰해 줘",
+              "text": "합치기 전에 부탁해"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "다섯 관점",
+              "text": "정해진 기준으로 코드를 하나씩 봐"
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "label": "고칠 점",
+              "text": "매번 같은 기준의 리뷰가 돌아와",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "gstack",
@@ -168,7 +410,68 @@
     "forUs": "/careful(위험 명령 경고)만으로도 사내 서버에서 에이전트를 쓸 때 안전장치가 돼. PR 생성 부분은 사내 Git(GitHub Enterprise·GitLab) 설정에 맞춰야 해.",
     "airgap": "부분",
     "airgapNote": "skill은 반입 가능. 일부 기능(두 번째 모델 리뷰, 외부 서비스 연동)은 외부망 필요",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI가 짠 코드를 리뷰·테스트하고 위험한 명령을 막음",
+    "say": "/review",
+    "apply": {
+      "manual": [
+        "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack",
+        "cd ~/.claude/skills/gstack && ./setup"
+      ],
+      "note": "Git과 Bun이 먼저 깔려 있어야 해"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "gstack"
+        },
+        {
+          "icon": "code",
+          "name": "바뀐 코드"
+        },
+        {
+          "icon": "shield",
+          "name": "위험한 명령"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "/review",
+              "text": "명령 하나로 역할을 불러"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "버그 찾기",
+              "text": "운영에서 터질 문제를 찾아"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "/qa",
+              "text": "실제 브라우저로 눌러 보며 시험해"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "label": "경고",
+              "text": "파일을 지우는 명령 앞에서 멈춰 세워",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "ponytail",
@@ -200,7 +503,70 @@
     "caveats": [
       "숫자는 만든 사람의 자체 측정"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI가 쓸데없이 긴 코드를 안 쓰게 함",
+    "say": "이 함수 더 짧게 고쳐 줘",
+    "apply": {
+      "add": "DietrichGebert/ponytail",
+      "pc": [
+        "claude plugin marketplace add DietrichGebert/ponytail",
+        "claude plugin install ponytail@ponytail"
+      ]
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "code",
+          "name": "코드"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "skill 없이",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "기능 추가",
+              "text": "작은 걸 부탁했는데"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "50줄",
+              "text": "안 쓸 옵션까지 잔뜩 넣어",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "skill 있으면",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "기능 추가",
+              "text": "똑같이 부탁하면"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "꼭 필요한 만큼",
+              "text": "만든 사람 시험에서 코드가 53% 줄었대",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "karpathy-guidelines",
@@ -230,7 +596,76 @@
     "forUs": "가장 쉽게 시작할 수 있는 것. 사내 저장소 템플릿에 기본 CLAUDE.md로 넣어 두면 좋아. 파일 하나라 반입도 간단해.",
     "airgap": "가능",
     "airgapNote": "파일 하나 복사로 끝",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI 코딩의 흔한 실수를 막는 규칙 4개",
+    "say": "로그인 버그 고쳐 줘 (평소처럼 말하면 돼)",
+    "apply": {
+      "add": "forrestchang/andrej-karpathy-skills"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "doc",
+          "name": "규칙 4개"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "code",
+          "name": "코드"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "규칙 없이",
+          "steps": [
+            {
+              "from": 0,
+              "to": 2,
+              "label": "버그 고쳐 줘",
+              "text": "애매하게 말하면"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "멋대로 짐작",
+              "text": "묻지 않고 엉뚱한 데까지 고쳐",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "규칙 넣으면",
+          "steps": [
+            {
+              "from": 1,
+              "to": 2,
+              "label": "먼저 읽기",
+              "text": "생각하고, 단순하게, 필요한 곳만, 확인까지"
+            },
+            {
+              "from": 2,
+              "to": 0,
+              "label": "헷갈리면 질문",
+              "text": "짐작하는 대신 물어봐"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "딱 거기만",
+              "text": "고칠 곳만 고치고 확인해",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "planning-with-files",
@@ -258,7 +693,72 @@
     "forUs": "사내 장기 작업(대규모 코드 이관 등)에서 에이전트 작업을 사람끼리 넘길 때도 쓸 수 있어.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "긴 작업이 중간에 끊겨도 이어서 하게 계획을 파일로 남김",
+    "say": "계획 파일 보고 이어서 해",
+    "apply": {
+      "add": "OthmanAdi/planning-with-files --skill planning-with-files"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "doc",
+          "name": "계획 파일 3개"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "skill 없이",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "긴 작업",
+              "text": "몇 시간짜리 일을 하다가"
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "label": "기억 잃음",
+              "text": "대화가 끊기면 처음부터 다시 설명해야 해",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "skill 있으면",
+          "steps": [
+            {
+              "from": 1,
+              "to": 2,
+              "label": "계속 적기",
+              "text": "할 일, 이유, 확인 결과를 적어 둬"
+            },
+            {
+              "from": 0,
+              "to": 1,
+              "label": "이어서 해",
+              "text": "대화가 끊겨도"
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "다시 읽기",
+              "text": "파일을 읽고 하던 곳부터 이어 가",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "graphify",
@@ -292,7 +792,68 @@
     "caveats": [
       "무료 시작 + 유료 서비스 구조. 폐쇄망에서 되는 범위 확인 필요"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "코드·문서·DB가 어떻게 연결됐는지 지도로 보여 줌",
+    "say": "주문 테이블 쓰는 곳 다 알려 줘",
+    "apply": {
+      "manual": [
+        "uv tool install graphifyy",
+        "graphify install"
+      ],
+      "note": "파이썬과 uv가 먼저 깔려 있어야 해"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "code",
+          "name": "코드·문서·DB"
+        },
+        {
+          "icon": "box",
+          "name": "연결 지도"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "user",
+          "name": "나"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "미리 분석",
+              "text": "무엇이 무엇과 연결됐는지 지도로 만들어"
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "label": "질문",
+              "text": "\"주문 테이블 쓰는 곳 다 알려 줘\""
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "지도에서 찾기",
+              "text": "코드를 처음부터 안 뒤져도 돼"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "바로 대답",
+              "text": "고치면 어디가 깨질지도 보여",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "archify",
@@ -320,7 +881,54 @@
     "forUs": "사내 시스템 인수인계 문서, 아키텍처 리뷰 자료를 빨리 만드는 데 좋아. 결과물이 HTML 파일 하나라 사내 공유도 쉬워.",
     "airgap": "부분",
     "airgapNote": "설치 주소가 외부 사이트(archify.si). 저장소를 받아 skill 폴더에 직접 넣는 방식으로 반입",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "말로 설명하면 클릭되는 구조도를 그려 줌",
+    "say": "우리 결재 시스템 구조를 그림으로 그려 줘",
+    "apply": {
+      "add": "tt-a1i/archify --skill archify archify-pr"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "screen",
+          "name": "구조도"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "말로 설명",
+              "text": "\"결재 시스템 구조 그려 줘\""
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "label": "종류 고르기",
+              "text": "10가지 그림 중 맞는 걸 골라"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "웹 그림",
+              "text": "클릭해 볼 수 있는 파일로 만들어",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "diagram-design",
@@ -348,7 +956,58 @@
     "forUs": "사내 문서 그림 스타일을 맞추는 데 좋아. 결과가 SVG라 문서·위키에 바로 붙일 수 있어.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "보고서에 넣을 깔끔한 도표를 그려 줌",
+    "say": "이 절차를 흐름도로 그려 줘",
+    "apply": {
+      "add": "cathrynlavery/diagram-design"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "doc",
+          "name": "회사 색·글꼴"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "screen",
+          "name": "도표"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 1,
+              "to": 2,
+              "label": "처음 한 번",
+              "text": "회사 색과 글꼴을 알려 줘"
+            },
+            {
+              "from": 0,
+              "to": 2,
+              "label": "흐름도로",
+              "text": "\"이 절차를 흐름도로 그려 줘\""
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "같은 스타일",
+              "text": "54가지 형식 중 골라 깔끔하게 그려",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "skill-seekers",
@@ -379,7 +1038,67 @@
     "forUs": "사내에 가장 쓸모 있을 도구 중 하나야. 사내 위키·매뉴얼을 skill로 바꾸면 에이전트가 '우리 회사 방식'을 알게 돼. 사내 모델로 돌릴 수 있는지(LLM 설정)를 먼저 확인해.",
     "airgap": "부분",
     "airgapNote": "패키지는 반입 가능. 변환에 쓰는 LLM을 사내 모델로 연결해야 폐쇄망에서 동작",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "문서 사이트·PDF를 읽어서 skill로 바꿔 줌",
+    "say": "이 매뉴얼 PDF를 skill로 바꿔 줘",
+    "apply": {
+      "manual": [
+        "uv tool install skill-seekers"
+      ],
+      "note": "skill이 아니라 파이썬 프로그램이야. uv가 먼저 깔려 있어야 해"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "book",
+          "name": "문서·PDF"
+        },
+        {
+          "icon": "gear",
+          "name": "Skill Seekers"
+        },
+        {
+          "icon": "doc",
+          "name": "skill"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "읽기",
+              "text": "사이트, 저장소, PDF를 읽어"
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "label": "충돌 찾기",
+              "text": "서로 다른 내용이 있으면 알려 줘"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "변환",
+              "text": "AI가 읽는 형식으로 묶어"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "가르치기",
+              "text": "사내 도구도 제대로 알고 쓰게 돼",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "book-to-skill",
@@ -408,7 +1127,64 @@
     "forUs": "Skill Seekers와 비슷하지만 책·문서 묶음에 더 맞춰져 있어. 변환 결과를 GitHub에 올리는 옵션은 폐쇄망에선 끄고 써.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "두꺼운 책·표준 문서를 필요할 때 찾아 읽는 skill로 바꿈",
+    "say": "/book-to-skill 설계가이드.pdf",
+    "apply": {
+      "add": "virgiliojr94/book-to-skill"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "book",
+          "name": "두꺼운 책"
+        },
+        {
+          "icon": "doc",
+          "name": "skill"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "user",
+          "name": "나"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "바꾸기",
+              "text": "책이나 문서 폴더를 통째로 바꿔"
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "label": "질문",
+              "text": "일하다가 궁금한 걸 물으면"
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "그 부분만",
+              "text": "필요한 쪽만 찾아 읽어"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "대답",
+              "text": "책 전체를 매번 넣지 않아도 돼",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "last30days",
@@ -437,7 +1213,64 @@
     "forUs": "외부 검색이 본체라 폐쇄망 안에선 못 써. 외부망 PC에서 동향 조사용으로 쓰거나, 구조를 사내 게시판·위키 검색에 응용해.",
     "airgap": "불가",
     "airgapNote": "외부 사이트 검색이 핵심 기능",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "요즘 사람들 반응을 여러 사이트에서 모아 한 장으로 요약",
+    "say": "/last30days 사내 AI 비서",
+    "apply": {
+      "add": "mvanhorn/last30days-skill"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "globe",
+          "name": "여러 사이트"
+        },
+        {
+          "icon": "doc",
+          "name": "한 장 요약"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "주제",
+              "text": "/last30days 뒤에 주제만 적어"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "동시에 검색",
+              "text": "여러 사이트를 한꺼번에 뒤져"
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "반응 점수",
+              "text": "추천과 조회가 많은 순으로 골라"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "label": "요약",
+              "text": "최근 30일 분위기가 한 장으로",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "academic-research-skills",
@@ -470,7 +1303,64 @@
     "caveats": [
       "비상업 라이선스. 회사 업무 사용 전 확인"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "자료 조사부터 초안·검토까지 논문과 보고서 작성을 도움",
+    "say": "이 주제로 기술 보고서 쓰자. 자료 조사부터 해 줘",
+    "apply": {
+      "add": "Imbad0202/academic-research-skills"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "doc",
+          "name": "보고서"
+        },
+        {
+          "icon": "people",
+          "name": "심사자 역할"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "주제",
+              "text": "주제와 자료를 줘"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "조사와 초안",
+              "text": "관련 연구를 찾고 초안을 써"
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "label": "검토",
+              "text": "심사자처럼 약점을 짚어"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "고치기",
+              "text": "지적받은 곳을 고쳐서 마무리",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "scientific-agent-skills",
@@ -498,7 +1388,61 @@
     "forUs": "수율·계측 데이터 분석처럼 반도체 현업 데이터 작업에 응용할 수 있어. 필요한 파이썬 패키지가 사내 미러에 있는지 확인해.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "측정·실험 데이터 분석을 맡길 수 있음",
+    "say": "이 측정 데이터에서 이상치 찾아 줘",
+    "apply": {
+      "manual": [
+        "npx -y skills add K-Dense-AI/scientific-agent-skills -g -a claude-code"
+      ],
+      "note": "177개가 들어 있어. 실행하면 목록이 나오니까 필요한 것만 골라"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "db",
+          "name": "측정 데이터"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "gear",
+          "name": "분석 도구"
+        },
+        {
+          "icon": "chart",
+          "name": "그래프·해석"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "데이터 주기",
+              "text": "\"이상치 찾아 줘\""
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "맞는 도구로",
+              "text": "분야별 분석 도구를 제대로 써서"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "결과",
+              "text": "그래프와 해석까지 나와",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "humanizer",
@@ -530,7 +1474,54 @@
     "caveats": [
       "영어 중심"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI가 쓴 티 나는 글을 사람 글처럼 다듬음",
+    "say": "이 메일 초안 자연스럽게 다듬어 줘",
+    "apply": {
+      "add": "blader/humanizer"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "doc",
+          "name": "글"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "초안 주기",
+              "text": "누가 누구에게 쓰는 글인지도 같이"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "버릇 찾기",
+              "text": "같은 구조 반복, 과한 강조를 찾아"
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "label": "고친 글",
+              "text": "바뀐 이유와 함께 돌려줘",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "awesome-design-md",
@@ -558,7 +1549,61 @@
     "forUs": "사내 시스템이 많고 만드는 사람이 여럿이라 효과가 커. 텍스트 파일이라 반입도 쉬워.",
     "airgap": "가능",
     "airgapNote": "텍스트 파일 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI가 따라 그릴 화면 규칙 견본 134개",
+    "say": "DESIGN.md 규칙대로 설정 화면 만들어 줘",
+    "apply": {
+      "manual": [
+        "git clone --depth 1 https://github.com/VoltAgent/awesome-design-md"
+      ],
+      "note": "마음에 드는 DESIGN.md를 하나 골라 프로젝트 폴더에 복사하면 돼"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "book",
+          "name": "견본 134개"
+        },
+        {
+          "icon": "doc",
+          "name": "DESIGN.md"
+        },
+        {
+          "icon": "ai",
+          "name": "AI"
+        },
+        {
+          "icon": "screen",
+          "name": "화면"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "골라서 복사",
+              "text": "마음에 드는 화면 규칙을 하나 골라"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "읽기",
+              "text": "AI가 만들기 전에 읽어"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "같은 모양",
+              "text": "여러 시스템이 한 스타일로 나와",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "impeccable",
@@ -587,7 +1632,54 @@
     "forUs": "사내 업무 화면은 '되기만 하면 되는' 경우가 많은데, 큰 노력 없이 완성도를 올릴 수 있어. npm 패키지라 사내 npm 미러가 있으면 반입이 쉬워.",
     "airgap": "가능",
     "airgapNote": "사내 npm 미러 또는 패키지 반입",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI가 만든 티 나는 화면을 다듬고 점검함",
+    "say": "/impeccable audit",
+    "apply": {
+      "add": "pbakaus/impeccable"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "screen",
+          "name": "AI가 만든 화면"
+        },
+        {
+          "icon": "ai",
+          "name": "Impeccable"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 2,
+              "label": "점검 부탁",
+              "text": "/impeccable audit"
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "문제 찾기",
+              "text": "뻔한 모양과 어색한 곳을 짚어"
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "label": "다듬기",
+              "text": "고칠 방향을 정해서 손봐",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "taste-skill",
@@ -615,7 +1707,58 @@
     "forUs": "사내 대시보드·포털처럼 '보이는 게 중요한' 화면에 유용해.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "AI에게 디자인 감각을 줘서 뻔한 화면을 피하게 함",
+    "say": "사내 포털 첫 화면을 차분한 느낌으로 만들어 줘",
+    "apply": {
+      "add": "Leonxlnx/taste-skill --skill design-taste-frontend"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "globe",
+          "name": "참고 이미지"
+        },
+        {
+          "icon": "screen",
+          "name": "화면"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "분위기",
+              "text": "\"차분한 느낌으로 만들어 줘\""
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "방향 잡기",
+              "text": "참고 이미지를 보고 방향부터 정해"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "label": "만들고 확인",
+              "text": "브라우저로 직접 보면서 고쳐",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "skillspector",
@@ -645,7 +1788,73 @@
     "forUs": "외부 skill을 사내에 들일 거라면 가장 먼저 갖춰야 할 도구야. '반입 전 SkillSpector 통과'를 사내 규칙으로 정해 두는 걸 추천해.",
     "airgap": "가능",
     "airgapNote": "pip 패키지 반입",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "skill 깔기 전에 위험한 코드가 있는지 검사",
+    "say": "이 skill 폴더 안전한지 검사해 줘",
+    "apply": {
+      "manual": [
+        "uv tool install skillspector"
+      ],
+      "note": "skill이 아니라 파이썬 프로그램이야. uv가 먼저 깔려 있어야 해"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "box",
+          "name": "받은 skill"
+        },
+        {
+          "icon": "shield",
+          "name": "SkillSpector"
+        },
+        {
+          "icon": "user",
+          "name": "담당자"
+        },
+        {
+          "icon": "server",
+          "name": "사내"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "그냥 설치하면",
+          "steps": [
+            {
+              "from": 0,
+              "to": 3,
+              "label": "바로 설치",
+              "text": "숨은 명령이 있어도 AI가 그대로 따라",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "name": "먼저 검사하면",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "검사",
+              "text": "위험한 코드와 수상한 지시를 찾아"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "보고",
+              "text": "위험 항목을 사람이 확인해"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "통과한 것만",
+              "text": "안전한 것만 들여와",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "cybersecurity-skills",
@@ -678,7 +1887,61 @@
       "Anthropic 공식 아님",
       "817개라 전부 검증하기 어려움 → 필요한 것만"
     ],
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "보안 업무용 skill 817개 모음",
+    "say": "이 로그에서 침입 흔적 찾아 줘",
+    "apply": {
+      "manual": [
+        "npx -y skills add mukul975/Anthropic-Cybersecurity-Skills -g -a claude-code"
+      ],
+      "note": "800개가 넘어. 실행하면 목록이 나오니까 필요한 것만 골라"
+    },
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "보안 담당자"
+        },
+        {
+          "icon": "ai",
+          "name": "AI + skill"
+        },
+        {
+          "icon": "doc",
+          "name": "서버 로그"
+        },
+        {
+          "icon": "chart",
+          "name": "보고서"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "어떻게 돌아가나",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "부탁",
+              "text": "\"이 로그에서 침입 흔적 찾아 줘\""
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "절차대로 분석",
+              "text": "분야별 점검 순서를 따라가"
+            },
+            {
+              "from": 1,
+              "to": 3,
+              "label": "표준에 맞춰",
+              "text": "보안 표준 이름으로 정리해 줘",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "awesome-claude-skills",
@@ -704,7 +1967,54 @@
     "forUs": "사내 skill 저장소를 만들 때 후보를 고르는 출발점으로 좋아.",
     "airgap": "가능",
     "airgapNote": "목록은 외부에서 보고, 고른 skill만 반입",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "Claude skill 1,000개 넘게 모아 둔 목록",
+    "scene": {
+      "actors": [
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "book",
+          "name": "1,000개 목록"
+        },
+        {
+          "icon": "doc",
+          "name": "skill 하나"
+        },
+        {
+          "icon": "shield",
+          "name": "검사"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "이렇게 써",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "분야 찾기",
+              "text": "개발, 문서, 데이터로 나뉘어 있어"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "고르기",
+              "text": "필요한 것 하나를 골라"
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "label": "검사 후 설치",
+              "text": "안전한지 보고 설치해",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "voltagent-skills",
@@ -731,7 +2041,44 @@
     "forUs": "회사가 공식으로 만든 skill 위주라 사내 반입 후보로 더 안전한 편이야.",
     "airgap": "가능",
     "airgapNote": "고른 skill만 반입",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "회사·팀이 만든 공식 skill 위주 목록",
+    "scene": {
+      "actors": [
+        {
+          "icon": "people",
+          "name": "회사·개발팀"
+        },
+        {
+          "icon": "book",
+          "name": "골라 모은 목록"
+        },
+        {
+          "icon": "user",
+          "name": "나"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "이렇게 써",
+          "steps": [
+            {
+              "from": 0,
+              "to": 1,
+              "label": "직접 만든 것",
+              "text": "실제로 쓰는 skill 위주로 모았대"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "고르기",
+              "text": "회사별로 보고 필요한 것만 가져와",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "slug": "wshobson-agents",
@@ -758,6 +2105,49 @@
     "forUs": "사내 skill을 많이 만들게 되면 품질 점검 도구(plugin-eval) 쪽이 더 쓸모 있을 거야.",
     "airgap": "가능",
     "airgapNote": "외부망 PC에서 저장소를 통째로 받아(git clone 또는 zip) 반입한 뒤, 사내 PC의 skill 폴더(Claude Code는 ~/.claude/skills/, 다른 도구는 ~/.agents/skills/ 등)에 복사",
-    "starsAt": "2026-12-14"
+    "starsAt": "2026-12-14",
+    "short": "분야별 플러그인 묶음을 골라 까는 저장소",
+    "scene": {
+      "actors": [
+        {
+          "icon": "book",
+          "name": "분야별 묶음"
+        },
+        {
+          "icon": "user",
+          "name": "나"
+        },
+        {
+          "icon": "ai",
+          "name": "AI 도구"
+        }
+      ],
+      "tabs": [
+        {
+          "name": "이렇게 써",
+          "steps": [
+            {
+              "from": 1,
+              "to": 0,
+              "label": "분야 고르기",
+              "text": "파이썬, 테스트, 인프라 중에 골라"
+            },
+            {
+              "from": 0,
+              "to": 2,
+              "label": "설치",
+              "text": "필요한 묶음만 깔아"
+            },
+            {
+              "from": 1,
+              "to": 2,
+              "label": "점검",
+              "text": "plugin-eval로 품질을 확인해",
+              "tone": "good"
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

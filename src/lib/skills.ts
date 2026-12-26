@@ -23,3 +23,6 @@ export function fmtStars(n?: number) {
   if (n === undefined) return null;
   return n >= 1000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}k` : String(n);
 }
+
+/** 담을 수 있는 skill만, 설치 명령 만드는 데 필요한 값만 */
+export const getPicks = () => getSkills().flatMap(({ slug, name, airgap, apply }) => (apply ? [{ slug, name, airgap, apply }] : []));

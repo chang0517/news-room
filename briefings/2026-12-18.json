@@ -126,6 +126,67 @@
               "site": "Gadget Review"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "ChatGPT"
+            },
+            {
+              "icon": "screen",
+              "name": "내 Mac 화면"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "부탁",
+                  "text": "일을 시키면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "한참 생각",
+                  "text": "화면 찍고, 생각하고, 클릭 한 번. 느렸어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "이제는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "말로 시키기",
+                  "text": "말하는 도중에도 움직이기 시작해"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "바로 클릭",
+                  "text": "화면을 계속 보면서 직접 클릭하고 입력해",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "\"그거 말고\"",
+                  "text": "끼어들면 바로 방향을 바꿔",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -245,6 +306,65 @@
               "site": "IEEE IEDM"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "chip",
+              "name": "평면 DRAM"
+            },
+            {
+              "icon": "box",
+              "name": "3D DRAM"
+            },
+            {
+              "icon": "chip",
+              "name": "HBM"
+            },
+            {
+              "icon": "ai",
+              "name": "AI 서비스"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "3D DRAM",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 0,
+                  "label": "한계",
+                  "text": "셀을 평면에 깔아서는 더 작게 만들기 어려워",
+                  "tone": "bad"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "위로 쌓기",
+                  "text": "칩 안에서 아파트처럼 16층으로 쌓아",
+                  "tone": "good"
+                }
+              ]
+            },
+            {
+              "name": "AI용 메모리 고르기",
+              "steps": [
+                {
+                  "from": 3,
+                  "to": 2,
+                  "label": "일하는 모습",
+                  "text": "AI 서비스가 메모리를 어떻게 쓰는지 먼저 봐"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "미리 계산",
+                  "text": "후보 메모리를 모의실험으로 비교해 골라. 처리량 최대 2.3배",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -358,6 +478,71 @@
               "title": "VMware patches 23 flaws including another critical vCenter authentication bypass",
               "url": "https://fieldeffect.com/blog/vmware-patches-23-flaws-including-another-critical-vcenter-authentication-bypass",
               "site": "Field Effect"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "book",
+              "name": "출입 명부"
+            },
+            {
+              "icon": "key",
+              "name": "vCenter"
+            },
+            {
+              "icon": "server",
+              "name": "가상 서버들"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "패치 전",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "뒷문",
+                  "text": "출입 명부(vmdir) 쪽으로 물어보면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "확인 건너뜀",
+                  "text": "로그인 확인 없이 들어가져",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "전부 조종",
+                  "text": "모든 가상 서버를 켜고 끌 수 있어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "패치 후",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "뒷문",
+                  "text": "똑같이 뒷문을 두드려도"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "로그인 확인",
+                  "text": "확인을 건너뛸 수 없어. 업데이트만이 해결책이야",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

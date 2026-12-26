@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { CATEGORY_META, type CategoryKey, type Item } from "@/lib/schema";
+import { topicOf } from "@/lib/topics";
 import Facts from "./Facts";
+import Scene from "./Scene";
 import BuildTags from "./Build";
 
 /** 소식 하나: 왼쪽에 뭔지·할 일, 오른쪽에 핵심 숫자 */
 export default function Story({ it, category, href }: { it: Item; category: CategoryKey; href: string }) {
   const numbers = it.detail?.numbers?.slice(0, 3) ?? [];
   return (
-    <article className="story" data-cat={category} data-facts={numbers.length ? "" : undefined}>
+    <article className="story" data-topic={topicOf(category)}>
       <div className="story-main">
         <p className="kicker">
           <Link href={`/news/category/${category}`} className="cat">
@@ -38,7 +40,8 @@ export default function Story({ it, category, href }: { it: Item; category: Cate
           자세히 보기
         </Link>
       </div>
-      {numbers.length ? <Facts numbers={numbers} /> : null}
+      {it.scene ? <Scene scene={it.scene} title={it.name} /> : null}
+      {numbers.length ? <Facts numbers={numbers} wide /> : null}
     </article>
   );
 }

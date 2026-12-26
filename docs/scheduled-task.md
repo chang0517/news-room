@@ -44,7 +44,7 @@
    - sections: model / skills / agent / browser / dev / knowledge / work / data / infra / semi / security / etc. 비면 [].
      각 항목: name, org(선택), date("MM/DD", 선택), what(숫자 포함), signals(반응 수치, 선택),
      idea(활용 아이디어), build({ how, difficulty: "상"|"중"|"하"|null, airgap: "가능"|"부분"|"불가"|null, airgapNote(선택) } 또는 null),
-     links(http 주소 배열), detail(필수, 아래).
+     links(http 주소 배열), detail(필수, 아래), scene(필수, 아래 4-1).
    - continuing: 최대 3개 { title, text, link(선택) }. 없으면 [].
    - tryThis: 사내에서 바로 해볼 작은 실험 0~2개.
 
@@ -67,9 +67,19 @@
    - sources: [{ title, url, site, date }] 실제로 읽은 기사·문서.
    - 말투: 반말, 편하고 쉬운 우리말. 딱딱한 보고서체 금지.
 
+4-1. scene 쓰는 법 — 글을 안 읽어도 이해되는, 눌러 가며 보는 그림 (형식은 src/lib/schema.ts의 Scene, 예시는 최근 브리핑)
+   - actors: 등장인물 2~4개 { icon, name(13자 안쪽) }. 왼쪽부터 일이 흘러가는 순서로. icon은 SCENE_ICONS 중에서.
+   - tabs: 상황 1~2개 { name, steps }. 되도록 비교로: 보안은 "그냥 두면" / "막으면", 나머지는 "전에는" / "이제는".
+   - steps: 1~5단계 { from, to, label, text, tone }. from번 인물이 to번 인물에게 label(10자 안쪽)을 보내는 그림이 되고, text(45자 안쪽)가 아래에 크게 나옴.
+     혼자 하는 일은 from과 to를 같게. 나쁜 결과는 tone "bad", 좋은 결과는 "good", 나머지는 생략.
+   - 전문 용어 없이, 기사로 확인한 내용만. 회사 주장 숫자는 "회사 발표"라고 밝힘.
+
 5. Skills 모음 갱신
    - 오늘 🛠️ Skills·활용법에 넣은 skill 중 계속 쓸 만한 것(단발성 아님, 설치해서 쓰는 skill)은 skills/catalog.json에도 추가해.
      형식은 src/lib/skillSchema.ts의 SkillEntry. README를 읽고 쓰고, 설치 명령은 README에 있는 그대로.
+     short(카드에 나오는 짧은 설명), say(설치 뒤 이렇게 말하면 된다는 예시), scene(4-1과 같은 그림, 필수)도 채워.
+     apply는 "골라 담기"가 만드는 설치 명령이야: npx skills add로 깔리면 { "add": "owner/repo --skill 이름" }, 아니면 { "manual": [명령들], "note": "먼저 필요한 것" }.
+     add는 임시 폴더에서 npx -y skills add <값> -a claude-code --copy -y 로 실제로 깔리는지 확인한 것만 적어. skill이 50개 넘게 깔리는 저장소는 manual로. 목록형 저장소면 apply를 빼.
    - 이미 있는 skill은 stars·starsAt만 갱신 (GitHub 검색 API로 확인).
 
 6. 검사·올리기

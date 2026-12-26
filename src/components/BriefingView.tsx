@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { Briefing } from "@/lib/schema";
 import { briefingItems, dayLabel, findTopItem, getBriefings, itemHref, periodLabel, slugify } from "@/lib/briefings";
+import Radar from "./Radar";
 import Story from "./Story";
+import { radarData } from "@/lib/radar";
+import { topicOf } from "@/lib/topics";
 
 export default function BriefingView({ b, isLatest, children }: { b: Briefing; isLatest: boolean; children?: React.ReactNode }) {
   const all = getBriefings();
@@ -15,8 +18,10 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
   const items = briefingItems(b).sort((x, y) => rank(x.name) - rank(y.name));
 
   return (
-    <article className="wrap briefing">
-      <header className="day-head">
+    <article className="briefing">
+      <header className="hero">
+        <div className="wrap hero-in" data-radar={isLatest ? "" : undefined}>
+        <div>
         <p className="kicker">
           <span className="day">{dayLabel(b.id)}</span>
           {isLatest ? <span>최신</span> : null}
@@ -24,7 +29,20 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
           {b.period.start !== b.period.end ? <span>{periodLabel(b)} 소식을 다룸</span> : null}
         </p>
         <h1>{b.summary}</h1>
+        <ul className="hero-list">
+          {items.map((it) => (
+            <li key={it.name}>
+              <Link href={itemHref(b.id, it.name)} data-topic={topicOf(it.category)}>
+                {it.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        </div>
+        {isLatest ? <Radar {...radarData()} /> : null}
+        </div>
       </header>
+      <div className="wrap">
 
       {items.map((it) => (
         <Story key={it.name} it={it} category={it.category} href={itemHref(b.id, it.name)} />
@@ -81,6 +99,7 @@ export default function BriefingView({ b, isLatest, children }: { b: Briefing; i
           ) : null}
         </nav>
       )}
+      </div>
     </article>
   );
 }

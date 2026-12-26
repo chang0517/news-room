@@ -109,6 +109,70 @@
               "site": "Claude Platform Docs"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "AI"
+            },
+            {
+              "icon": "people",
+              "name": "하위 AI들"
+            },
+            {
+              "icon": "doc",
+              "name": "결과"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "옛날 지시",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "꼼꼼히 해",
+                  "text": "\"단계마다 확인받아, 항상 나눠서 해\""
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "잘게 쪼갬",
+                  "text": "혼자 할 일도 여럿에게 나눠"
+                },
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "또 물어봄",
+                  "text": "매번 멈춰서 시간과 돈만 써",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "요즘 지시",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "목표만",
+                  "text": "되돌리기 어려운 일만 물어보라고 해"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "바로 끝냄",
+                  "text": "필요한 만큼만 생각하고 끝내",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -186,6 +250,54 @@
               "title": "Concept Operator seed",
               "url": "https://thebridge.jp/2026/12/concept-operator-seed",
               "site": "BRIDGE"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "people",
+              "name": "우리 팀"
+            },
+            {
+              "icon": "ai",
+              "name": "Operator"
+            },
+            {
+              "icon": "cloud",
+              "name": "클라우드"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어떻게 돌아가나",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "신입 교육",
+                  "text": "팀 목표, 맡을 일, 권한을 알려 줘"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "일 찾기",
+                  "text": "놀고 있는데 돈만 나가는 GPU를 찾아내"
+                },
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "승인 요청",
+                  "text": "\"이거 꺼도 될까요?\""
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "끄기",
+                  "text": "허락받고 꺼. 피드백은 기억해 둬",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }
@@ -297,6 +409,70 @@
               "title": "December 2026 Patch Tuesday",
               "url": "https://www.ivanti.com/blog/december-2026-patch-tuesday",
               "site": "Ivanti"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "mail",
+              "name": "악성 메일"
+            },
+            {
+              "icon": "server",
+              "name": "Exchange"
+            },
+            {
+              "icon": "user",
+              "name": "메일 연 사람"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "공격",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "메일 보내기",
+                  "text": "함정이 든 메일을 보내"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "웹 메일",
+                  "text": "Exchange 웹 메일로 도착해"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "열기만 해도",
+                  "text": "메일을 연 사람의 권한을 빼앗겨",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "지금 할 일",
+              "steps": [
+                {
+                  "from": 2,
+                  "to": 2,
+                  "label": "임시 완화책",
+                  "text": "완화책이 켜져 있는지 먼저 확인해"
+                },
+                {
+                  "from": 3,
+                  "to": 2,
+                  "label": "12월 패치",
+                  "text": "나머지 1,300건 넘는 수정도 같이 깔아",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

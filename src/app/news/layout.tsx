@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import { briefingItems, getBriefings } from "@/lib/briefings";
+import { TOPIC_KEYS, topicOf } from "@/lib/topics";
 
 export const metadata: Metadata = {
   title: { default: "외부 신기술 레이더", template: "%s · 외부 신기술 레이더" },
@@ -7,12 +9,13 @@ export const metadata: Metadata = {
 };
 
 export default function NewsLayout({ children }: { children: React.ReactNode }) {
+  const used = new Set(getBriefings().flatMap((b) => briefingItems(b).map((it) => topicOf(it.category))));
   return (
     <>
       <a href="#main" className="skip">
         본문으로 건너뛰기
       </a>
-      <Header />
+      <Header topics={TOPIC_KEYS.filter((t) => used.has(t))} />
       <main id="main">{children}</main>
       <footer className="footer">
         <p className="wrap">매일 아침 8시쯤 새 소식을 훑고, 출처 2곳 이상이나 공식 발표로 확인된 굵직한 것만 올려. 없는 날은 건너뛰어.</p>

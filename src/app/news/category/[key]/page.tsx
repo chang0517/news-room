@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CATEGORY_KEYS, CATEGORY_META, type CategoryKey } from "@/lib/schema";
 import { getBriefings, toDay } from "@/lib/briefings";
+import { topicOf } from "@/lib/topics";
 import DayList from "@/components/DayList";
 
 export const dynamicParams = false;
@@ -29,12 +30,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ key: 
     .filter((d) => d.rows.length);
 
   return (
-    <div className="wrap page">
-      <header className="page-head">
+    <div className="page">
+      <header className="band" data-topic={topicOf(key)}>
+        <div className="wrap">
         <h1>{meta.name}</h1>
         <p>{meta.desc}</p>
+        </div>
       </header>
+      <div className="wrap">
       {days.length ? <DayList days={days} hideCategory /> : <p className="found">아직 이 분류에 올라온 소식이 없어.</p>}
+      </div>
     </div>
   );
 }

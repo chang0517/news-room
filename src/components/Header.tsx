@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TOPICS, type TopicKey } from "@/lib/topics";
 import ThemeToggle from "./ThemeToggle";
 
 export function RadarMark({ size = 26 }: { size?: number }) {
@@ -16,11 +17,12 @@ export function RadarMark({ size = 26 }: { size?: number }) {
   );
 }
 
-export default function Header() {
+export default function Header({ topics }: { topics: TopicKey[] }) {
   const path = usePathname();
-  const links = [
+  const links: { href: string; label: string; topic?: TopicKey; active: boolean }[] = [
     { href: "/news", label: "오늘", active: path === "/news" },
-    { href: "/news/briefings", label: "지난 소식", active: path.startsWith("/news/briefings") || path.startsWith("/news/category") },
+    ...topics.map((t) => ({ href: `/news/topic/${t}`, label: TOPICS[t].short, topic: t, active: path === `/news/topic/${t}` })),
+    { href: "/news/briefings", label: "전체", active: path.startsWith("/news/briefings") || path.startsWith("/news/category") },
     { href: "/news/skills", label: "Skills", active: path.startsWith("/news/skills") },
   ];
   return (
@@ -32,7 +34,7 @@ export default function Header() {
         </Link>
         <nav aria-label="주 메뉴">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}>
+            <Link key={l.href} href={l.href} data-topic={l.topic} aria-current={l.active ? "page" : undefined}>
               {l.label}
             </Link>
           ))}

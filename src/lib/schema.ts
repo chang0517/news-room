@@ -19,6 +19,49 @@ export const CATEGORY_META: Record<CategoryKey, { emoji: string; name: string; d
   etc: { emoji: "📌", name: "기타", desc: "정책·투자 흐름 중 사내에 영향 있는 것" },
 };
 
+/** 눌러 가며 보는 그림 */
+export const SCENE_ICONS = ["user", "people", "hacker", "server", "pc", "screen", "phone", "ai", "doc", "book", "lock", "shield", "chip", "cloud", "printer", "db", "code", "gear", "globe", "key", "mail", "chart", "box"] as const;
+export type SceneIconName = (typeof SCENE_ICONS)[number];
+export type Scene = {
+  /** 등장인물 2~4개, 왼쪽부터 */
+  actors: { icon: SceneIconName; name: string }[];
+  /** 상황 1~2개. 예: "공격받을 때" / "막았을 때", "전에는" / "이제는" */
+  tabs: {
+    name: string;
+    /** 한 단계 = from번 인물이 to번 인물에게 label을 보냄 (같은 번호면 혼자 하는 일) */
+    steps: { from: number; to: number; label: string; text: string; tone?: "good" | "bad" }[];
+  }[];
+};
+
+/** 이 날짜(id) 이후 브리핑부터 모든 항목에 scene이 필수 */
+const SCENE_REQUIRED_FROM = "2026-12-28";
+
+export function validateScene(s: any, p: string): string[] {
+  const e: string[] = [];
+  const text = (v: unknown, f: string, max: number) => {
+    if (typeof v !== "string" || !v.trim() || v.length > max) e.push(`${p}.${f}: 1~${max}자`);
+  };
+  if (!Array.isArray(s?.actors) || s.actors.length < 2 || s.actors.length > 4) return [`${p}.actors: 2~4개`];
+  s.actors.forEach((a: any, i: number) => {
+    if (!SCENE_ICONS.includes(a?.icon)) e.push(`${p}.actors[${i}].icon: ${SCENE_ICONS.join("|")}`);
+    text(a?.name, `actors[${i}].name`, 13);
+  });
+  if (new Set(s.actors.map((a: any) => a?.name)).size !== s.actors.length) e.push(`${p}.actors: 이름이 겹침`);
+  if (!Array.isArray(s.tabs) || s.tabs.length < 1 || s.tabs.length > 2) return [...e, `${p}.tabs: 1~2개`];
+  s.tabs.forEach((t: any, i: number) => {
+    text(t?.name, `tabs[${i}].name`, 14);
+    if (!Array.isArray(t?.steps) || t.steps.length < 1 || t.steps.length > 5) return void e.push(`${p}.tabs[${i}].steps: 1~5개`);
+    t.steps.forEach((st: any, j: number) => {
+      const q = `tabs[${i}].steps[${j}]`;
+      for (const k of ["from", "to"]) if (!Number.isInteger(st?.[k]) || st[k] < 0 || st[k] >= s.actors.length) e.push(`${p}.${q}.${k}: 등장인물 번호 0~${s.actors.length - 1}`);
+      text(st?.label, `${q}.label`, 12);
+      text(st?.text, `${q}.text`, 60);
+      if (st?.tone !== undefined && st.tone !== "good" && st.tone !== "bad") e.push(`${p}.${q}.tone: good|bad`);
+    });
+  });
+  return e;
+}
+
 export type Difficulty = "상" | "중" | "하";
 export type Airgap = "가능" | "부분" | "불가";
 
@@ -43,6 +86,8 @@ export type Item = {
     airgapNote?: string;
   } | null;
   links: string[];
+  /** 눌러 가며 보는 그림. 모든 항목에 하나씩 */
+  scene?: Scene;
   /** 항목을 눌렀을 때 보여 줄 정리. 참고한 기사를 읽고 씀. DETAIL_REQUIRED_FROM 이후 브리핑은 필수 */
   detail?: ItemDetail;
 };
@@ -147,6 +192,8 @@ export function validateBriefing(b: unknown, fileId?: string): string[] {
         }
         if (!Array.isArray(it?.links) || it.links.some((l: unknown) => typeof l !== "string" || !/^https?:\/\//.test(l)))
           e.push(`${p}.links: http(s) 주소 배열`);
+        if (it?.scene !== undefined) e.push(...validateScene(it.scene, `${p}.scene`));
+        else if (String(o.id) >= SCENE_REQUIRED_FROM) e.push(`${p}.scene: 눌러 가며 보는 그림이 필요함 (docs/scheduled-task.md의 scene 설명 참고)`);
         const d = it?.detail;
         if (d === undefined) {
           if (String(o.id) >= DETAIL_REQUIRED_FROM) e.push(`${p}.detail: 항목 정리가 필요함 (summary, sources 등)`);

@@ -111,6 +111,59 @@
               "site": "Let's Data Science"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "people",
+              "name": "여러 직원"
+            },
+            {
+              "icon": "ai",
+              "name": "전체 350억"
+            },
+            {
+              "icon": "chip",
+              "name": "쓰는 건 30억"
+            },
+            {
+              "icon": "server",
+              "name": "GPU 한 장"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "어떻게 가벼운가",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "질문",
+                  "text": "질문이 들어오면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "필요한 것만",
+                  "text": "전체 중에 필요한 30억 개만 골라 써"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "가볍게 계산",
+                  "text": "그래서 작은 GPU에서도 빨라",
+                  "tone": "good"
+                },
+                {
+                  "from": 3,
+                  "to": 0,
+                  "label": "대답",
+                  "text": "아는 건 많고 계산은 적어",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -126,7 +179,42 @@
         },
         "links": [
           "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
-        ]
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "people",
+              "name": "MiniMax"
+            },
+            {
+              "icon": "ai",
+              "name": "M4 모델"
+            },
+            {
+              "icon": "server",
+              "name": "우리 서버"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "지금 상황",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "출시",
+                  "text": "새 모델이 나왔어"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "아직",
+                  "text": "내려받는 파일은 몇 주 안에 공개할 예정이야"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "skills": [],
@@ -214,6 +302,70 @@
               "title": "Kernel raises $60M at $600M valuation: can it become the browser layer for AI agents?",
               "url": "https://techfundingnews.com/kernel-raises-60m-at-600m-valuation-can-it-become-the-browser-layer-for-ai-agents/",
               "site": "Tech Funding News"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "ai",
+              "name": "에이전트"
+            },
+            {
+              "icon": "cloud",
+              "name": "Kernel"
+            },
+            {
+              "icon": "globe",
+              "name": "웹사이트"
+            },
+            {
+              "icon": "key",
+              "name": "결제"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "혼자 하면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "접속",
+                  "text": "직접 브라우저를 띄우면"
+                },
+                {
+                  "from": 2,
+                  "to": 0,
+                  "label": "막힘",
+                  "text": "로그인이 풀리고 로봇이라고 막혀",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "Kernel 쓰면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "빌려 쓰기",
+                  "text": "클라우드에 있는 브라우저를 빌려"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "로그인 유지",
+                  "text": "로그인한 상태로 계속 일해"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "결제까지",
+                  "text": "결제 회사와 연결돼 끝까지 처리해",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

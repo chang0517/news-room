@@ -118,6 +118,59 @@
               "site": "Let's Data Science"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "mail",
+              "name": "메일·일정"
+            },
+            {
+              "icon": "ai",
+              "name": "Duet"
+            },
+            {
+              "icon": "user",
+              "name": "나"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "시키기",
+                  "text": "내가 물어봐야만"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "대답",
+                  "text": "그때 답했어"
+                }
+              ]
+            },
+            {
+              "name": "이제는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "먼저 읽기",
+                  "text": "메일과 일정을 계속 보고 있다가"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "\"이거 해 둘까?\"",
+                  "text": "회의 자료나 답장 초안을 먼저 챙겨",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       }
     ],
@@ -211,6 +264,70 @@
               "title": "Perplexity adds browser to Agent API, closing the web interaction gap",
               "url": "https://futurumgroup.com/insights/perplexity-adds-browser-to-agent-api-closing-the-web-interaction-gap/",
               "site": "Futurum"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "나"
+            },
+            {
+              "icon": "ai",
+              "name": "에이전트"
+            },
+            {
+              "icon": "globe",
+              "name": "전용 브라우저"
+            },
+            {
+              "icon": "lock",
+              "name": "로그인 페이지"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "자료 찾아 줘",
+                  "text": "웹에서 뭘 가져오라고 하면"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "글만 긁기",
+                  "text": "로그인이나 입력 폼 뒤는 못 읽었어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "이제는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "자료 찾아 줘",
+                  "text": "똑같이 부탁하면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "브라우저 열기",
+                  "text": "자기 전용 공간에서 브라우저를 띄워"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "클릭·입력",
+                  "text": "사람처럼 누르고 써서 안쪽까지 들어가",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }
@@ -323,6 +440,70 @@
               "site": "N環球"
             }
           ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "설계자"
+            },
+            {
+              "icon": "ai",
+              "name": "AI 조수들"
+            },
+            {
+              "icon": "chip",
+              "name": "칩 설계"
+            },
+            {
+              "icon": "doc",
+              "name": "검증 기록"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "사람만",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "조금 고침",
+                  "text": "회로를 조금만 바꿔도"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "전체 재검증",
+                  "text": "전문가들이 몇 달씩 기록을 들여다봐야 해",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "AI와 함께",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "중요한 결정",
+                  "text": "구조는 사람이 정하고"
+                },
+                {
+                  "from": 1,
+                  "to": 3,
+                  "label": "기록 뒤지기",
+                  "text": "AI들이 막힌 곳을 찾고 수정안을 동시에 시험해"
+                },
+                {
+                  "from": 3,
+                  "to": 0,
+                  "label": "3시간 이내",
+                  "text": "몇 달 걸리던 재검증이 끝나. 데이터는 학교 서버 안에만",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
         }
       },
       {
@@ -417,6 +598,70 @@
               "title": "Synopsys debuts Autopilot platform for developing chips autonomously using AI",
               "url": "https://www.tomshardware.com/tech-industry/semiconductors/synopsys-debuts-autopilot-platform-for-developing-chips-autonomously-using-ai-new-agentengineer-platform-is-poised-for-general-availability-by-the-end-of-2026",
               "site": "Tom's Hardware"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "연구원"
+            },
+            {
+              "icon": "ai",
+              "name": "AI 에이전트"
+            },
+            {
+              "icon": "chip",
+              "name": "시뮬레이션"
+            },
+            {
+              "icon": "chart",
+              "name": "결과"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "전에는",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "조건 넣기",
+                  "text": "조건을 사람이 하나씩 정해"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "며칠",
+                  "text": "무거운 물리 계산이라 오래 걸려",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "Sentaurus II",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "목표만",
+                  "text": "뭘 알고 싶은지만 말하면"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "빠른 계산",
+                  "text": "AI가 비슷한 답을 먼저 내고, 정밀 계산은 필요한 곳만"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "몇 시간",
+                  "text": "최대 10배 빠르다고 회사가 발표했어",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }
@@ -522,6 +767,72 @@
               "title": "NemesIIS and IIS2Bleed: how to check and secure your IIS servers",
               "url": "https://lazyadmin.nl/it/nemesiis-and-iis2bleed-how-to-check-and-secure-your-iis-servers/",
               "site": "LazyAdmin"
+            }
+          ]
+        },
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "server",
+              "name": "IIS 서버"
+            },
+            {
+              "icon": "key",
+              "name": "비밀 키"
+            },
+            {
+              "icon": "user",
+              "name": "관리자"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "공격",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "로그인 없이",
+                  "text": "로그인 없이 서버에서 명령을 실행해",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "키 훔치기",
+                  "text": "로그인 정보를 잠그는 비밀 키를 가져가",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "다시 들어옴",
+                  "text": "패치만 하면 훔친 키로 또 들어와",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "제대로 막기",
+              "steps": [
+                {
+                  "from": 3,
+                  "to": 1,
+                  "label": "패치 두 개",
+                  "text": "두 업데이트를 다 깔고 다시 시작해"
+                },
+                {
+                  "from": 3,
+                  "to": 2,
+                  "label": "키 바꾸기",
+                  "text": "훔쳐 간 키가 쓸모없어져",
+                  "tone": "good"
+                }
+              ]
             }
           ]
         }

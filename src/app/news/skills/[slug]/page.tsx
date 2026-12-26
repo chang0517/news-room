@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SKILL_GROUP_META } from "@/lib/skillSchema";
-import { fmtStars, getSkill, getSkills } from "@/lib/skills";
+import AddButton from "@/components/AddButton";
+import Scene from "@/components/Scene";
+import CartTray from "@/components/CartTray";
+import { fmtStars, getPicks, getSkill, getSkills } from "@/lib/skills";
 
 export const dynamicParams = false;
 
@@ -26,10 +29,13 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
   const url = `https://github.com/${s.repo}`;
 
   return (
-    <article className="wrap item">
-      <header className="item-head">
+    <>
+    <article className="item">
+      <header className="band" data-group={s.group}>
+        <div className="wrap band-split">
+        <div>
         <p className="kicker">
-          <Link href={`/news/skills#g-${s.group}`} className="cat">
+          <Link href="/news/skills" className="cat">
             {g.name}
           </Link>
           <a href={url} target="_blank" rel="noopener noreferrer">
@@ -44,7 +50,13 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
         </p>
         <h1>{s.name}</h1>
         <p className="lead">{s.oneLine}</p>
+        {s.say ? <p className="bubble">{s.say}</p> : null}
+        {s.apply ? <AddButton slug={s.slug} name={s.name} /> : null}
+        </div>
+        {s.scene ? <Scene scene={s.scene} title={s.name} /> : null}
+        </div>
       </header>
+      <div className="wrap">
 
       <div className="item-body">
         <div className="item-main">
@@ -127,6 +139,9 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
           </Link>
         ) : null}
       </nav>
+      </div>
     </article>
+    <CartTray all={getPicks()} />
+    </>
   );
 }
