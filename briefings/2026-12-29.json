@@ -1,0 +1,210 @@
+{
+  "id": "2026-12-29",
+  "period": {
+    "start": "2026-12-29",
+    "end": "2026-12-29"
+  },
+  "publishedAt": "2026-12-28T22:53:34.084Z",
+  "quiet": false,
+  "summary": "연휴에도 사내망 '정문'을 노린 공격이 이어져. SonicWall 원격접속 장비 인증 우회가 KEV에 올랐고, PaperCut 패치는 오늘 아침 나와.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "SonicWall SMA1000 원격접속 장비 인증 우회 (CVE-2026-152654) KEV 등재",
+      "line": "로그인 없이 관리 기능, 펌웨어 12.4.3-04052로"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "SonicWall SMA1000 원격접속 장비 인증 우회 (CVE-2026-152654) KEV 등재",
+        "org": "SonicWall",
+        "date": "12/28",
+        "what": "원격접속(VPN) 장비 SonicWall SMA1000의 관리 콘솔 REST API를 로그인 없이 우회하는 취약점(CVSS 9.8). 12.4.x 펌웨어(12.4.3-03670 이하, 6210·7210·8200v) 해당, 12.4.3-04052로 수정(SNWLID-2026-0024). 12/28 CISA KEV 등재(연방기관 마감 12/31), 같은 날 Movable Type·Rocket Terminal Emulator도 등재",
+        "signals": [
+          "CISA KEV 12/28 3건 등재",
+          "SonicWall '악용 시도 의심' 공지",
+          "SecurityOnline·Rescana·ThreadLinqs 등 보도"
+        ],
+        "idea": "사내 원격접속 장비 목록에서 SMA1000 확인 → 펌웨어 12.4.3-04052, 관리 콘솔 외부 노출 차단",
+        "build": null,
+        "links": [
+          "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "https://securityonline.info/sonicwall-sma-1000-vulnerability-cve-2026-152654/",
+          "https://www.rescana.com/post/sonicwall-sma-1000-series-cve-2026-152654-management-api-flaw-lets-attackers-bypass-authentication-upgrade-now"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "shield",
+              "name": "SMA1000"
+            },
+            {
+              "icon": "server",
+              "name": "사내 시스템"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "관리 API 요청",
+                  "text": "로그인 없이 관리 콘솔 API에 다른 길로 접근해"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "인증 통과",
+                  "text": "장비가 관리자로 착각하고 설정을 바꾸게 해 줘",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "내부 진입",
+                  "text": "원격접속 장비를 발판 삼아 사내망으로 들어가",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "12.4.3-04052",
+                  "text": "펌웨어를 고친 버전으로 올려서 구멍을 막아",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "관리 API 요청",
+                  "text": "관리 콘솔은 외부에서 접근 자체가 안 되게 막아 둬",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "밖에서 사내로 접속할 때 쓰는 SonicWall 원격접속 장비에 로그인 없이 관리자 기능을 쓸 수 있는 구멍이 있어. 펌웨어를 12.4.3-04052로 올려야 해.",
+          "explain": [
+            "SonicWall SMA1000은 직원이 집이나 출장지에서 회사 시스템에 안전하게 접속하게 해 주는 원격접속(SSL VPN) 장비야. 회사 네트워크의 정문 역할이라 항상 인터넷에 노출돼 있고, 여기가 뚫리면 공격자가 바로 사내망 안으로 들어올 수 있어. 그래서 VPN 장비 취약점은 랜섬웨어 조직들이 가장 먼저 노리는 표적이야.",
+            "이번 CVE-2026-152654(CVSS 9.8)는 장비 관리 콘솔의 REST API(프로그램끼리 주고받는 관리용 통로)에 있어. 정상적인 로그인 절차를 건너뛰는 다른 길(alternate path)이 있어서, 로그인 없이 관리 기능을 쓸 수 있대. 비유하면 정문 경비실은 철저한데, 경비실 뒤편 관리용 쪽문이 출입증 확인 없이 열리는 셈이야.",
+            "대상은 6210·7210·8200v 모델의 12.4.x 펌웨어(12.4.3-03670 이하)이고, SonicWall은 12.4.3-04052(SNWLID-2026-0024)로 고쳤어. SonicWall은 '악용 시도로 의심되는 정황'을 알렸고, 12/28 CISA가 KEV(실제 공격에 쓰이는 취약점 목록)에 올리면서 연방기관에 12/31까지 고치라고 했어. 같은 날 Movable Type(웹 게시 도구)과 Rocket Terminal Emulator 취약점도 함께 올라갔어.",
+            "의미는 연말 연휴에 원격접속 장비를 노린 공격이 계속된다는 거야. 앞서 PaperCut도 연휴 인력 공백을 노렸다고 했지. VPN 장비는 패치가 늦어지기 쉬운 장비라, 사내에서 쓰면 바로 확인하는 게 맞아."
+          ],
+          "summary": [
+            "CVE-2026-152654: SMA1000 관리 콘솔 REST API 인증 우회, CVSS 9.8",
+            "해당: 6210·7210·8200v, 펌웨어 12.4.3-03670 이하 12.4.x",
+            "수정: 12.4.3-04052 (SNWLID-2026-0024)",
+            "12/28 CISA KEV 등재, 연방기관 마감 12/31",
+            "같은 날 Movable Type(CVE-2026-139968)·Rocket Terminal Emulator(CVE-2026-155261)도 KEV 등재"
+          ],
+          "why": "사내망 정문인 원격접속 장비에서 인증 우회가 나오고 CISA KEV까지 올라가서 SecurityOnline·Rescana·ThreadLinqs 등이 다뤘어.",
+          "forUs": "재택·출장 접속을 SonicWall SMA1000으로 하고 있다면 이번 주 안에 펌웨어를 올려야 해. 폐쇄망이라도 원격접속 장비는 바깥과 맞닿은 유일한 문인 경우가 많아서 제일 위험한 지점이야. 관리 콘솔은 원래 인터넷에 열려 있으면 안 되니까 이번에 접근 범위도 같이 점검해.",
+          "glossary": [
+            {
+              "term": "SMA1000",
+              "meaning": "SonicWall의 기업용 원격접속(SSL VPN) 장비"
+            },
+            {
+              "term": "REST API",
+              "meaning": "프로그램끼리 웹 주소로 명령을 주고받는 통로. 여기선 장비 관리용"
+            },
+            {
+              "term": "인증 우회",
+              "meaning": "로그인·권한 확인을 건너뛰고 기능을 쓸 수 있게 되는 취약점"
+            },
+            {
+              "term": "CISA KEV",
+              "meaning": "미국 사이버보안청이 '실제 공격에 쓰이는 게 확인된' 취약점만 모아 둔 목록"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "CVSS",
+              "value": "9.8 (인증 불필요)"
+            },
+            {
+              "label": "고친 펌웨어",
+              "value": "12.4.3-04052"
+            },
+            {
+              "label": "CISA 마감",
+              "value": "12/31"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: SMA1000 관리 콘솔(AMC) 대시보드 또는 '시스템 → 정보'에서 모델(6210·7210·8200v)과 펌웨어 버전 확인. 12.4.3-03670 이하 12.4.x면 해당",
+            "고친 버전 적용: 12.4.3-04052 플랫폼 핫픽스 설치(SNWLID-2026-0024). 폐쇄망이면 MySonicWall에서 받아 반입, 설치 전 설정 백업, 이중화 구성이면 한 대씩 순서대로",
+            "임시 조치: 패치 전까지 관리 콘솔(AMC)·관리 API 접근을 관리자 전용 IP로만 제한, 인터넷에서 관리 포트 차단",
+            "침해 흔적 점검: 관리자 계정 추가·변경, 설정 변경 이력, 12월 중순 이후 낯선 IP의 관리 API 접근 로그 확인. 의심되면 관리자·LDAP 연동 계정 비밀번호와 인증서 교체",
+            "같은 날 KEV에 오른 Movable Type(9.3.3·9.0.13·8.8.9 이상으로)·Rocket Terminal Emulator도 사내 사용 여부 확인"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 CISA·SonicWall 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "SonicWall은 '악용 시도 의심'까지만 밝혔고, 고객 시스템 피해 확인 여부는 매체마다 다름",
+            "12/18 기준 자료엔 KEV 미등재로 나와 있어 12/28 등재는 CISA 공지 목록 기준"
+          ],
+          "sources": [
+            {
+              "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+              "site": "CISA",
+              "date": "12/28"
+            },
+            {
+              "title": "CISA Adds 3 Exploited Flaws to KEV: SonicWall, Movable Type, RTE Web",
+              "url": "https://securityonline.info/cisa-kev-sonicwall-movable-type-rocket/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "CVE-2026-152654: SMA 1000 Auth Bypass Exploited, Patch Now",
+              "url": "https://securityonline.info/sonicwall-sma-1000-vulnerability-cve-2026-152654/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "SonicWall SMA 1000 Series Management API Flaw Lets Attackers Bypass Authentication: Upgrade Now",
+              "url": "https://www.rescana.com/post/sonicwall-sma-1000-series-cve-2026-152654-management-api-flaw-lets-attackers-bypass-authentication-upgrade-now",
+              "site": "Rescana"
+            },
+            {
+              "title": "SonicWall SMA 1000 Authentication Bypass (CVE-2026-152654) - Suspected Exploitation Attempts",
+              "url": "https://intel.threadlinqs.com/threat/TL-2026-8735",
+              "site": "ThreadLinqs"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [
+    {
+      "title": "PaperCut 제로데이 패치 나오는 날 (12/29 08:00)",
+      "text": "12/26에 다룬 PaperCut NG·MF 패치(26.0.8·25.0.15)가 오늘 오전 8시 공개 예정이야. 적용 전까지 외부 차단 유지, 적용 후 관리자 계정·로그 점검까지 해.",
+      "link": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers"
+    }
+  ],
+  "tryThis": []
+}
