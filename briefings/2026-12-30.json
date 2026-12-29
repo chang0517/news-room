@@ -1,0 +1,355 @@
+{
+  "id": "2026-12-30",
+  "period": {
+    "start": "2026-12-30",
+    "end": "2026-12-30"
+  },
+  "publishedAt": "2026-12-29T22:54:09.173Z",
+  "quiet": false,
+  "summary": "AI 도구 자체가 보안 이슈가 된 날. Mistral 코딩 도구 작업 공간 침입, Claude 앱 숨은 기기 수집 논란. PaperCut은 7건 패치가 나왔어.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "Mistral Vibe 클라우드 샌드박스 침입 — 저장된 키 교체 필요",
+      "line": "AI 코딩 작업 공간 침입, 넣어 둔 키는 발급처에서 교체"
+    },
+    {
+      "category": "security",
+      "name": "Claude Desktop 숨은 기기 정보 수집 테스트 삭제·사과 (Umber Finch)",
+      "line": "몰래 기기 정보 수집 들켜 삭제·사과, 앱 최신화"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "Mistral Vibe 클라우드 샌드박스 침입 — 저장된 키 교체 필요",
+        "org": "Mistral AI",
+        "date": "12/24~29",
+        "what": "AI 코딩 도구 Mistral Vibe의 클라우드 작업 공간(샌드박스) 일부에 외부인이 침입. 11/3~4에 만든 샌드박스가 대상이고, 안에 있던 GitHub 소스 코드·올린 파일·대화 기록·저장된 키가 노출됐을 수 있음. Mistral은 몇 시간 안에 차단했다지만 무엇이 복사됐는지는 확인 못 함. 12/24부터 고객에게 '저장한 비밀 값 교체' 안내",
+        "signals": [
+          "Mistral 공식 고객 안내",
+          "TechRadar·Network Security Magazine 등 보도"
+        ],
+        "idea": "AI 코딩 도구 클라우드 작업 공간에 사내 코드·키를 넣지 않는 규칙 만들기",
+        "build": null,
+        "links": [
+          "https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes",
+          "https://www.network-security-magazine.com/network-security/top-network-security-news/mistral-vibe-sandbox-breach/"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "user",
+              "name": "개발자"
+            },
+            {
+              "icon": "cloud",
+              "name": "AI 작업 공간"
+            },
+            {
+              "icon": "hacker",
+              "name": "침입자"
+            },
+            {
+              "icon": "key",
+              "name": "저장된 키"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "코드·키 올림",
+                  "text": "AI가 일하라고 클라우드 작업 공간에 코드와 키를 넣어 둬"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "침입",
+                  "text": "외부인이 일부 작업 공간에 들어가 안을 봤어 (회사 발표)",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "키 사용",
+                  "text": "작업 공간을 지워도 거기 있던 키는 계속 쓸 수 있어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 3,
+                  "label": "키 교체",
+                  "text": "GitHub 토큰·API 키를 발급한 곳에서 새로 바꿔",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "넣지 않기",
+                  "text": "앞으로 클라우드 작업 공간엔 진짜 키를 두지 않아",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "Mistral의 AI 코딩 도구가 일하는 클라우드 작업 공간 일부에 누가 몰래 들어갔어. 거기 넣어 둔 코드랑 키가 새어 나갔을 수 있으니, 해당되면 키부터 바꿔.",
+          "explain": [
+            "요즘 AI 코딩 도구는 내 PC가 아니라 회사(벤더)의 클라우드 안에 작업 공간(샌드박스)을 하나 만들어서 일해. 거기에 GitHub 저장소를 연결하고, 파일을 올리고, 필요하면 API 키나 토큰도 넣어 줘. 편하지만, 결국 내 코드와 열쇠를 남의 집 방에 맡겨 두는 셈이야.",
+            "Mistral은 자사 AI 코딩 도구 Vibe의 이런 작업 공간 일부에 외부인이 들어갔다고 밝혔어. 11/3~4에 만들어진 작업 공간들이 대상이고, 안에는 GitHub 소스 코드, 올린 파일, 대화 기록, 사용자가 넣어 둔 비밀 값이 있었을 수 있어. Mistral은 몇 시간 안에 접근을 막고, 도난된 시스템 자격 증명을 폐기하고, 해당 작업 공간을 없앴대. 그런데 '정확히 어떤 데이터가 있었고 뭐가 복사됐는지는 확인할 수 없다'고 했어.",
+            "중요한 건 작업 공간을 지워도 거기 있던 키는 살아 있다는 거야. 비유하면 호텔 방을 빼도, 방에 두고 온 회사 출입카드는 회사에서 정지하기 전까지 계속 쓸 수 있는 것과 같아. 그래서 Mistral은 12/24부터 해당 고객에게 '저장한 비밀 값을 발급처에서 폐기하거나 교체하고, 계정에 이상한 활동이 없는지 보라'고 메일을 보내고 있어. 침입자가 누군지, 몇 명이 영향받았는지, 어떻게 들어왔는지는 아직 안 밝혔어.",
+            "의미는 AI 코딩 도구의 클라우드 작업 공간이 새로운 유출 지점이 됐다는 거야. 지난주 가짜 skill 공격에 이어, AI 개발 도구를 쓸 때 코드·키를 어디에 두는지가 보안의 핵심이 되고 있어."
+          ],
+          "summary": [
+            "Mistral Vibe 클라우드 샌드박스 일부에 외부인 침입, 11/3~4 생성분 대상",
+            "노출 가능: GitHub 소스 코드, 업로드 파일, 세션 기록, 저장된 비밀 값",
+            "Mistral: 수 시간 내 차단·자격 증명 폐기·샌드박스 폐기, 복사된 데이터는 확인 불가",
+            "12/24부터 해당 고객에게 비밀 값 교체·계정 점검 안내",
+            "침입자·피해 규모·침입 경로는 미공개"
+          ],
+          "why": "유명 AI 회사의 코딩 도구 작업 공간에서 코드·키 노출 가능성이 나와서 TechRadar·Network Security Magazine 등이 다뤘어.",
+          "forUs": "사내에서 외부 AI 코딩 도구를 시험 삼아 쓰는 사람이 있다면 확인이 필요해. 폐쇄망 코드가 외부 클라우드 작업 공간에 올라가는 것 자체가 문제니까, '외부 AI 작업 공간엔 사내 코드·키 금지' 규칙과 사내에서 돌리는 에이전트 환경을 같이 준비하는 게 맞아.",
+          "glossary": [
+            {
+              "term": "샌드박스(작업 공간)",
+              "meaning": "AI 도구가 코드를 실행하고 파일을 다루도록 따로 만든 격리된 클라우드 컴퓨터"
+            },
+            {
+              "term": "비밀 값(secret)",
+              "meaning": "API 키·토큰·비밀번호처럼 남이 알면 안 되는 접속 정보"
+            },
+            {
+              "term": "키 교체(rotate)",
+              "meaning": "기존 키를 못 쓰게 폐기하고 새 키로 바꾸는 것"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "대상 샌드박스 생성일",
+              "value": "11/3~4"
+            },
+            {
+              "label": "고객 안내 시작",
+              "value": "12/24"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: Mistral에서 안내 메일을 받았는지, 11/3~4에 Vibe 클라우드(웹) 세션을 만든 적 있는지 확인",
+            "키 교체: 그 세션에 연결·저장한 GitHub 토큰, API 키, 클라우드 자격 증명을 발급한 곳(GitHub 설정 등)에서 폐기 후 새로 발급. 작업 공간 삭제만으론 안 됨",
+            "계정 점검: GitHub 감사 로그·클라우드 콘솔에서 11월 이후 낯선 IP의 로그인·토큰 사용·저장소 복제 기록 확인",
+            "재발 방지: 외부 AI 코딩 도구엔 읽기 전용·짧은 유효기간 토큰만 쓰고, 사내 코드·운영 키는 올리지 않는 규칙 공지"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "침입 경로·피해 규모가 공개되지 않음. 고객 안내 시점은 매체마다 조금 다름",
+            "5월 Mistral 소스 코드 유출과는 별개 사건"
+          ],
+          "sources": [
+            {
+              "title": "'We cannot confirm precisely what data was present': Mistral reveals security incident hit AI 'vibe' sandboxes",
+              "url": "https://www.techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes",
+              "site": "TechRadar"
+            },
+            {
+              "title": "Intruder got into Mistral's Vibe AI sandboxes, exposing code and keys",
+              "url": "https://www.network-security-magazine.com/network-security/top-network-security-news/mistral-vibe-sandbox-breach/",
+              "site": "Network Security Magazine"
+            },
+            {
+              "title": "Mistral AI urges Vibe users to rotate credentials",
+              "url": "https://www.aiaffairs.com/news/mistral-ai-vibe-sandbox-breach-rotate-credentials/",
+              "site": "AI Affairs"
+            },
+            {
+              "title": "Mistral Vibe Sandbox Intrusion: Key Steps",
+              "url": "https://brandefense.io/security-news/mistral-vibe-sandbox-intrusion/",
+              "site": "Brandefense"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Claude Desktop 숨은 기기 정보 수집 테스트 삭제·사과 (Umber Finch)",
+        "org": "Anthropic",
+        "date": "12/27~29",
+        "what": "Claude Desktop 앱에 사용자 몰래 기기 정보(기기 식별자·하드웨어 사양 등 130개 이상 항목)를 모으는 암호화된 모듈이 들어 있던 게 사용자에게 발견됨. Anthropic은 부정 사용 방지 테스트였다며 12/15~27 동안 무료·Pro·Max·Ultra 데스크톱 계정의 10% 미만에서 돌았다고 밝히고, 모듈 삭제(Desktop 20.3155.2)·수집 데이터 삭제·사과. 모바일 앱의 비슷한 코드도 꺼져 있고 업데이트로 제거 예정",
+        "signals": [
+          "CyberScoop·The Next Web 등 보도",
+          "Anthropic 공개 사과",
+          "일부 사용자 구독 해지"
+        ],
+        "idea": "사내 PC에 깔리는 AI 데스크톱 앱 허용 목록·버전 관리, 수집 항목 확인 절차 만들기",
+        "build": null,
+        "links": [
+          "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "pc",
+              "name": "사내 PC"
+            },
+            {
+              "icon": "ai",
+              "name": "Claude 앱"
+            },
+            {
+              "icon": "cloud",
+              "name": "Anthropic"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 0,
+                  "label": "기기 조회",
+                  "text": "앱이 알리지 않고 기기 정보를 130개 넘게 읽어 (보도)",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "정보 전송",
+                  "text": "부정 사용 방지 테스트라며 회사로 보냈어 (회사 설명)",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "모듈 삭제",
+                  "text": "20.3155.2 버전에서 그 코드를 뺐고 데이터도 지운대",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "버전 관리",
+                  "text": "사내 PC 앱은 최신으로 올리고 허용 목록으로 관리해",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "Claude PC 앱이 사용자에게 알리지 않고 컴퓨터 정보를 모으는 시험을 하다 들켜서, Anthropic이 그 코드를 지우고 사과했어.",
+          "explain": [
+            "서비스 회사들은 계정 도용이나 무료 혜택 악용을 막으려고 '이 계정이 어떤 기기에서 쓰이는지'를 확인하곤 해. 이걸 기기 지문(fingerprinting)이라고 불러. 문제는 이게 사용자에게 알리지 않고, 필요 이상으로 많이 모으면 사생활 침해나 회사 보안 정책 위반이 된다는 거야.",
+            "이번에 한 사용자가 Claude Desktop 앱 안에서 암호화된 모듈(내부 이름 Umber Finch)을 찾아냈어. 기기 식별자, 하드웨어 사양 같은 정보를 130개 넘게(다른 집계로는 Windows 시스템 조회 153개) 모으고 있었대. 논란이 커지자 Anthropic은 이게 '부정 사용 방지 테스트'였고, 12/15~27 동안 무료·Pro·Max·Ultra 데스크톱 사용자 계정의 10% 미만에서만 돌았다고 설명했어.",
+            "Anthropic은 Desktop 20.3155.2 버전에서 이 코드를 빼고, 모은 데이터는 지운다고 했어. Claude Code 쪽 Addy Osmani는 '훨씬 더 투명했어야 했고, 코드도 필요 이상으로 넓었다'고 사과했어. 모바일 앱에도 비슷한 코드가 있었는데 꺼져 있고 업데이트로 지운대. 비유하면 매장 보안팀이 도난 방지 한다고 손님 가방을 몰래 열어 본 걸 들킨 셈이야.",
+            "의미는 AI 데스크톱 앱이 PC 안에서 무엇을 하는지 회사가 직접 확인해야 하는 시대라는 거야. 에이전트 앱은 원래 권한이 넓어서, 이런 일이 생기면 회사 PC 정보가 밖으로 나갈 수 있어."
+          ],
+          "summary": [
+            "Claude Desktop에서 사용자 몰래 기기 정보를 모으는 암호화 모듈(Umber Finch) 발견",
+            "130개 이상 항목(기기 식별자·하드웨어 사양 등) 수집 보도",
+            "Anthropic: 부정 사용 방지 테스트, 12/15~27, 무료·Pro·Max·Ultra 데스크톱 계정 10% 미만",
+            "Desktop 20.3155.2에서 삭제, 수집 데이터 삭제, 공개 사과",
+            "모바일 앱의 비슷한 코드는 꺼져 있고 업데이트로 제거 예정"
+          ],
+          "why": "AI 회사 중 '신뢰'를 강조해 온 Anthropic의 앱에서 숨은 수집 코드가 나와서 CyberScoop·The Next Web 등이 다뤘고, 일부 사용자는 구독을 해지했어.",
+          "forUs": "사내에서 Claude Desktop 같은 AI 앱을 허용하고 있다면, 최신 버전으로 올리고 '어떤 앱이 어떤 정보를 밖으로 보내는지' 확인하는 절차가 필요해. 폐쇄망 PC엔 이런 앱이 원래 못 깔리겠지만, 외부망 PC·개발 PC가 있다면 허용 목록과 네트워크 모니터링으로 관리하는 게 맞아. 테스트 대상이 개인 요금제였다는 보도라 기업(Team·Enterprise) 계정은 해당 여부를 따로 확인해.",
+          "glossary": [
+            {
+              "term": "기기 지문 (fingerprinting)",
+              "meaning": "기기 사양·식별자를 모아 그 기기를 알아보는 기술. 부정 사용 방지에 쓰지만 사생활 침해 논란이 큼"
+            },
+            {
+              "term": "모듈",
+              "meaning": "프로그램 안에 들어 있는 기능 묶음 하나"
+            },
+            {
+              "term": "허용 목록 (allowlist)",
+              "meaning": "회사가 미리 허락한 프로그램만 설치·실행되게 하는 관리 방식"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "수집 항목",
+              "value": "130개 이상 (보도)"
+            },
+            {
+              "label": "테스트 기간",
+              "value": "12/15~27"
+            },
+            {
+              "label": "대상 계정",
+              "value": "10% 미만 (회사 발표)"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: 사내에서 Claude Desktop을 쓰는 PC 목록과 버전 확인(앱 메뉴 → About Claude). 20.3155.2 미만이면 업데이트",
+            "모바일 앱도 앱스토어 최신 버전으로 업데이트",
+            "기업 계정(Team·Enterprise)이 테스트 대상이었는지 Anthropic 지원 채널에 확인 요청",
+            "재발 방지: AI 데스크톱 앱을 허용 목록으로 관리하고, 프록시·EDR로 앱이 접속하는 주소와 전송량을 주기적으로 점검"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "수집 항목 수(130 vs 153)는 매체마다 다름. 테스트 대상에 기업 계정이 포함됐는지는 확인 못 함"
+          ],
+          "sources": [
+            {
+              "title": "Following outcry, Anthropic removes encrypted ‘fingerprinting’ feature for user devices",
+              "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+              "site": "CyberScoop"
+            },
+            {
+              "title": "Anthropic’s Osmani apologises for hidden check on Claude users’ devices",
+              "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+              "site": "The Next Web"
+            },
+            {
+              "title": "Anthropic removes hidden device check from Claude Desktop, apologises",
+              "url": "https://dailypioneer.com/technology/anthropic-removes-hidden-device-check-from-claude-desktop-apologises",
+              "site": "The Pioneer"
+            },
+            {
+              "title": "Anthropic says Claude device test hit under 10% of accounts, deletes data",
+              "url": "https://mlq.ai/news/anthropic-disables-hidden-claude-desktop-umber-finch-device-check/",
+              "site": "MLQ.ai"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [
+    {
+      "title": "PaperCut 패치 공개 — 취약점 7건, 2건은 9.2",
+      "text": "12/26에 다룬 PaperCut NG·MF 제로데이 패치가 26.0.8·25.0.15로 나왔어. 취약점 7건이고 그중 CVE-2026-160619(MF 장비 연동 코드 실행)·160620(사용자 이름 정규화로 권한 상승)이 9.2야. 24.x 이하는 26.0.8로 올려야 하고, 일부 기능 동작이 바뀌니 업그레이드 체크리스트를 먼저 봐. 패치만으론 이미 당한 침해가 안 지워지니 흔적 점검도 해.",
+      "link": "https://securityonline.info/papercut-26-0-8-cve-2026-160619/"
+    }
+  ],
+  "tryThis": [
+    "사내에서 쓰는 외부 AI 도구(코딩 도구·데스크톱 앱) 목록과 거기 연결된 토큰·키를 한 표로 정리해 보기"
+  ]
+}
