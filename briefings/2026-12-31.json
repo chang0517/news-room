@@ -1,0 +1,367 @@
+{
+  "id": "2026-12-31",
+  "period": {
+    "start": "2026-12-31",
+    "end": "2026-12-31"
+  },
+  "publishedAt": "2026-12-30T22:54:00.710Z",
+  "quiet": false,
+  "summary": "한 해 마지막 날도 보안 이슈. 구글 Gemini 4 모델 코드가 도난당했고, vCenter엔 또 실제 공격받는 구멍이 나왔어.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "구글 Gemini 4 모델 코드 도난 (SEC 공시)",
+      "line": "직원 계정 쪽 구멍으로 테스트 환경 침입, 모델 코드 복사"
+    },
+    {
+      "category": "security",
+      "name": "VMware vCenter sendmail 명령 주입 (CVE-2026-149566) 실제 악용",
+      "line": "한 달 새 두 번째 vCenter 실제 악용, 11월 패치론 부족"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "구글 Gemini 4 모델 코드 도난 (SEC 공시)",
+        "org": "Google (Alphabet)",
+        "date": "12/29~30",
+        "what": "공격자가 직원 계정 자격 증명 관련 취약점으로 별도 클라우드 테스트 환경에 들어가 Gemini 4 모델 두 개(Hydrogen·Carbon)의 코드를 복사(12/24~25). Alphabet이 SEC에 '중대한 사이버 사고'(8-K)로 공시. 모델 변조·내부자 개입·고객·사용자·학습 데이터 접근 흔적은 없다고 밝힘. 모델 가중치 유출 여부는 미공개, FBI 등과 조사 중",
+        "signals": [
+          "Alphabet SEC 8-K 공시",
+          "CNBC·BleepingComputer·CyberScoop 등 보도"
+        ],
+        "idea": "사내 AI 모델·학습 코드가 있는 테스트 환경 접근 권한·계정 점검",
+        "build": null,
+        "links": [
+          "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+          "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "key",
+              "name": "직원 계정"
+            },
+            {
+              "icon": "cloud",
+              "name": "테스트 환경"
+            },
+            {
+              "icon": "code",
+              "name": "모델 코드"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "이번에 생긴 일",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "계정 악용",
+                  "text": "직원 계정 자격 증명 관련 구멍을 이용해 (회사 공시)"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "환경 접속",
+                  "text": "본 서비스와 떨어진 클라우드 테스트 환경에 들어가"
+                },
+                {
+                  "from": 2,
+                  "to": 3,
+                  "label": "코드 복사",
+                  "text": "Gemini 4 모델 두 개의 코드를 복사해 갔어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "계정 강화",
+                  "text": "테스트 환경 계정도 운영과 똑같이 다단계 인증·최소 권한으로",
+                  "tone": "good"
+                },
+                {
+                  "from": 2,
+                  "to": 2,
+                  "label": "감시",
+                  "text": "테스트 환경의 대량 복사·낯선 접속도 운영처럼 감시해",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "해커가 구글 직원 계정 쪽 구멍으로 테스트용 클라우드에 들어가서 최신 AI 모델(Gemini 4) 코드를 복사해 갔어. 구글이 미국 증권 당국에 '중대한 사고'로 신고했어.",
+          "explain": [
+            "AI 회사에게 모델 코드와 가중치(학습으로 만들어진 모델 그 자체)는 가장 비싼 자산이야. 그래서 운영 서버는 철저히 지키는데, 개발·테스트용 환경은 상대적으로 느슨한 경우가 많아. 이번 사건이 바로 그 틈을 탔어.",
+            "Alphabet이 12/29 SEC(미국 증권거래위원회)에 낸 공시(8-K)에 따르면, 공격자는 12/24~25 직원 자격 증명과 관련된 취약점을 이용해 본 서비스와 분리된 클라우드 테스트 환경에 들어갔어. 그리고 Gemini 4 모델 두 개(Hydrogen, Carbon)의 코드를 복사했어. 구글은 접근을 막았고, 모델 변조나 내부자 개입, 고객·사용자·학습 데이터 접근 흔적은 없다고 했어. 수사기관과 함께 공격자를 찾고 있대.",
+            "다만 뭐가 정확히 빠져나갔는지는 안 밝혔어. 특히 모델 가중치까지 가져갔는지가 핵심인데, 공시엔 그 내용이 없어. 비유하면 '연구소 창고에서 설계 도면을 복사해 갔다'는 건 확인됐는데, 완성품 시제품까지 들고 갔는지는 아직 모르는 셈이야. 구글이 이걸 '중대한(material)' 사고로 공시한 이유도 설명하지 않아서 추측이 많아.",
+            "의미는 테스트 환경과 직원 계정이 AI 회사 보안의 약한 고리라는 게 드러났다는 거야. 앞선 Mistral 작업 공간 침입과 함께, AI 개발 환경이 공격자들의 주요 목표가 되고 있어."
+          ],
+          "summary": [
+            "12/24~25 공격자가 직원 자격 증명 관련 취약점으로 별도 클라우드 테스트 환경 침입",
+            "Gemini 4 모델 2종(Hydrogen·Carbon) 코드 복사",
+            "Alphabet, SEC에 '중대한 사이버 사고'(8-K)로 공시(12/29)",
+            "모델 변조·내부자 개입·고객·사용자·학습 데이터 접근 흔적 없음(회사 발표)",
+            "모델 가중치 유출 여부·취약점 내용은 미공개, 수사기관과 조사 중"
+          ],
+          "why": "최대 AI 회사 중 하나가 최신 모델 코드 도난을 증권 당국에 공시한 첫 사례급이라 CNBC·BleepingComputer·CyberScoop 등 주요 매체가 크게 다뤘어.",
+          "forUs": "사내에서 AI 모델을 학습·튜닝하는 환경이 있다면, 운영 환경만큼 테스트·개발 환경도 지켜야 한다는 교훈이야. 폐쇄망 안이라도 직원 계정 하나로 모델·데이터를 통째로 복사할 수 있다면 같은 위험이 있어. 계정 권한, 대량 다운로드 감시, 테스트 환경의 접속 기록부터 점검해.",
+          "glossary": [
+            {
+              "term": "8-K 공시",
+              "meaning": "미국 상장사가 중요한 사건을 투자자에게 알리려 SEC에 내는 수시 보고서. 중대한 사이버 사고도 여기 포함"
+            },
+            {
+              "term": "모델 가중치",
+              "meaning": "학습으로 만들어진 AI 모델 그 자체의 숫자 값들. 이게 있으면 모델을 그대로 돌릴 수 있음"
+            },
+            {
+              "term": "테스트 환경",
+              "meaning": "실제 서비스와 분리해 새 기능·모델을 시험하는 개발용 서버·클라우드"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "침입 일자",
+              "value": "12/24~25"
+            },
+            {
+              "label": "도난 대상",
+              "value": "Gemini 4 모델 2종"
+            },
+            {
+              "label": "공시",
+              "value": "SEC 8-K (12/29)"
+            }
+          ],
+          "howTo": [
+            "사내 AI 학습·튜닝·테스트 환경 목록과 접근 가능한 계정을 정리하고, 퇴사자·안 쓰는 계정 정리",
+            "테스트 환경 계정에도 다단계 인증과 최소 권한 적용, 공용 계정 없애기",
+            "모델 파일·코드 저장소의 대량 다운로드·복사를 알림으로 받도록 감시 설정",
+            "외부 클라우드에 사내 모델·데이터를 올린 테스트 환경이 있는지 확인"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "모델 가중치 유출 여부·공격 경로 상세는 공시에 없음",
+            "공시 번호·서명자 등 일부 세부는 SEC 원문으로 확인 못 함"
+          ],
+          "sources": [
+            {
+              "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+              "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+              "site": "CNBC",
+              "date": "12/29"
+            },
+            {
+              "title": "Google says the Gemini hack was material. It hasn’t said why",
+              "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+              "site": "CNBC",
+              "date": "12/30"
+            },
+            {
+              "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+              "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+              "site": "BleepingComputer"
+            },
+            {
+              "title": "Hackers made off with Google’s AI code, company says in SEC disclosure",
+              "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+              "site": "CyberScoop"
+            }
+          ]
+        }
+      },
+      {
+        "name": "VMware vCenter sendmail 명령 주입 (CVE-2026-149566) 실제 악용",
+        "org": "Broadcom VMware",
+        "date": "12/30",
+        "what": "vCenter의 메일 발송(sendmail) 기능에서 관리자 권한이 있는 공격자가 서버 명령을 실행하는 취약점(CVSS 7.2). 12/30 CISA KEV 등재(연방기관 마감 1/2). Broadcom 공지 VMSA-2026-0012, 고친 버전은 매체마다 다름(8.0 U3n·9.0.2.0400·9.1.2.0100 보도). 임시 조치 없음. 12/15에 다룬 vmdir 인증 우회와 엮이면 로그인 없이 끝까지 갈 수 있음",
+        "signals": [
+          "CISA KEV 12/30 8건 등재(PaperCut·Trellix 포함)",
+          "ThreadLinqs·PatchBriefing 등 보도"
+        ],
+        "idea": "vCenter를 12월 말 기준 최신 빌드로 다시 확인 — 11월 패치(8.0 U3m)만으론 부족",
+        "build": null,
+        "links": [
+          "https://intel.threadlinqs.com/threat/TL-2026-9200",
+          "https://patchbriefing.com/critical/actively-exploited-flaw-in-broadcom-vmware-vcenter-what-we-know-so-far",
+          "https://cybersixt.com/originals/vcenter-cve-2026-149566-exploited"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "server",
+              "name": "vCenter"
+            },
+            {
+              "icon": "mail",
+              "name": "메일 설정"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "관리자 권한",
+                  "text": "훔친 계정이나 다른 구멍으로 관리자 권한을 얻어"
+                },
+                {
+                  "from": 0,
+                  "to": 2,
+                  "label": "명령 끼워넣기",
+                  "text": "메일 발송 설정에 서버 명령을 몰래 섞어 넣어",
+                  "tone": "bad"
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "label": "명령 실행",
+                  "text": "vCenter 서버가 그 명령을 그대로 실행해 버려",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "최신 빌드",
+                  "text": "VMSA-2026-0012의 고친 빌드로 올려 (11월 패치로는 부족)",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "관리망만",
+                  "text": "vCenter 관리 화면은 관리자 IP에서만 열리게 막아",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "가상 서버를 관리하는 vCenter에 또 실제 공격받는 구멍이 나왔어. 11월에 패치했어도 이번 건은 따로 막아야 해.",
+          "explain": [
+            "vCenter는 VMware 가상화 서버들을 한곳에서 관리하는 중앙 서버야. 12/18 브리핑에서 로그인 없이 들어가는 vmdir 인증 우회(CVE-2026-123903)를 다뤘는데, 이번엔 또 다른 취약점이 실제 공격에 쓰인다고 확인됐어.",
+            "이번 CVE-2026-149566(CVSS 7.2)은 vCenter가 알림 메일을 보내는 기능(sendmail)에 있어. 관리자 권한을 가진 사람이 메일 설정 값에 서버 명령을 몰래 섞어 넣으면, vCenter가 그걸 그대로 실행해 버려. 비유하면 '이 주소로 편지 보내 줘'라는 쪽지 끝에 '그리고 금고 열어 줘'를 적어 넣었더니 직원이 둘 다 해 버린 셈이야. 관리자 권한이 필요해서 점수는 7.2지만, 앞서 다룬 인증 우회처럼 관리자 권한을 얻는 다른 구멍과 엮이면 위험도가 확 올라가.",
+            "12/30 CISA는 이걸 KEV(실제 공격에 쓰이는 취약점 목록)에 올리고 연방기관에 1/2까지 고치라고 했어. 같은 날 PaperCut·Trellix HX 취약점들도 함께 올라가서 모두 8건이야. Broadcom 공지는 VMSA-2026-0012인데, 고친 빌드 번호는 매체마다 다르게 적혀 있어(8.0 U3n, 9.0.2.0400, 9.1.2.0100 등). 임시로 막는 설정은 없다고 해.",
+            "의미는 '11월에 vCenter 패치 했으니 끝'이 아니라는 거야. 한 달 사이 vCenter 실제 악용이 두 번째라, 공격자들이 vCenter를 집중적으로 노리고 있다고 보면 돼."
+          ],
+          "summary": [
+            "CVE-2026-149566: vCenter sendmail 기능 명령 주입, 관리자 권한 필요, CVSS 7.2",
+            "12/30 CISA KEV 등재, 연방기관 마감 1/2",
+            "Broadcom VMSA-2026-0012, 고친 빌드는 매체마다 다름(8.0 U3n·9.0.2.0400·9.1.2.0100 보도)",
+            "임시 조치 없음, 11월 패치(8.0 U3m)로는 안 막힘(보도)",
+            "같은 날 PaperCut·Trellix HX 포함 8건 KEV 등재"
+          ],
+          "why": "한 달 사이 vCenter 실제 악용이 두 번째인 데다, 12월 KEV 대량 등재 흐름 속에서 나와서 ThreadLinqs·PatchBriefing·Cybersixt 등이 다뤘어.",
+          "forUs": "사내 가상화가 VMware라면 12/18에 패치했더라도 다시 확인해야 해. vCenter 관리자 계정이 털리면 이 구멍으로 서버 자체를 장악할 수 있으니, 관리자 계정 정리와 관리망 분리도 같이 점검해.",
+          "glossary": [
+            {
+              "term": "vCenter",
+              "meaning": "VMware 가상화 서버들을 한곳에서 관리하는 중앙 관리 서버"
+            },
+            {
+              "term": "명령 주입",
+              "meaning": "입력값에 서버 명령을 섞어 넣어 서버가 실행하게 만드는 공격"
+            },
+            {
+              "term": "sendmail",
+              "meaning": "서버가 메일을 보낼 때 쓰는 프로그램·기능"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "CVSS",
+              "value": "7.2 (관리자 권한 필요)"
+            },
+            {
+              "label": "KEV 등재 / 마감",
+              "value": "12/30 / 1/2"
+            },
+            {
+              "label": "Broadcom 공지",
+              "value": "VMSA-2026-0012"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: vSphere Client 'vCenter 정보' 또는 VAMI(https://<vcenter>:5480)에서 빌드 확인. SSH에선 vpxd -v",
+            "고친 버전 적용: Broadcom VMSA-2026-0012에서 우리 계열(8.0·9.0·9.1)의 고친 빌드를 확인해 업데이트(보도상 8.0 U3n, 9.0.2.0400, 9.1.2.0100). 11월 8.0 U3m에서 멈춰 있으면 다시 올려야 함",
+            "임시 조치는 없음. 패치 전까지 vCenter 관리 화면·SSH를 관리자 IP로만 제한하고, 쓰지 않는 관리자 계정 비활성화",
+            "침해 흔적 점검: 12월 이후 메일(SMTP) 설정 변경 이력, vCenter 셸의 낯선 프로세스·파일, SSO 관리자 그룹 변경 확인. vmdir 인증 우회(CVE-2026-123903) 흔적도 함께",
+            "의심되면 SSO 관리자·서비스 계정 비밀번호 교체 후 보안팀 포렌식"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "고친 빌드 번호가 매체마다 다르고 일부는 '확인 안 됨'으로 표시. Broadcom 공지로 확인 필요"
+          ],
+          "sources": [
+            {
+              "title": "CISA KEV: Eight Actively Exploited Flaws in Trellix HX Console, PaperCut NG/MF and Broadcom VMware vCenter",
+              "url": "https://intel.threadlinqs.com/threat/TL-2026-9200",
+              "site": "ThreadLinqs",
+              "date": "12/30"
+            },
+            {
+              "title": "VMware vCenter Command Injection Flaw (CVE-2026-149566) Added to CISA's Known Exploited Vulnerabilities Catalog",
+              "url": "https://patchbriefing.com/critical/actively-exploited-flaw-in-broadcom-vmware-vcenter-what-we-know-so-far",
+              "site": "PatchBriefing"
+            },
+            {
+              "title": "vCenter CVE-2026-149566 exploited: November patch not enough",
+              "url": "https://cybersixt.com/originals/vcenter-cve-2026-149566-exploited",
+              "site": "Cybersixt"
+            },
+            {
+              "title": "CVE-2026-149566: VMware vCenter sendmail authenticated command-injection (exploited)",
+              "url": "https://cvefocus.com/cve/CVE-2026-149566",
+              "site": "CVEFocus"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [
+    {
+      "title": "PaperCut·Trellix HX도 CISA KEV에",
+      "text": "12/30 CISA KEV 8건에 12/26·12/30에 다룬 PaperCut 취약점들(CVE-2026-160619 등)과 12/27에 걸러 낸 Trellix HX 3건(CVE-2026-13403 등)이 들어갔어. PaperCut은 26.0.8·25.0.15, Trellix HX는 핫픽스 적용과 침해 흔적(IOC) 점검까지 해.",
+      "link": "https://intel.threadlinqs.com/threat/TL-2026-9200"
+    }
+  ],
+  "tryThis": []
+}
