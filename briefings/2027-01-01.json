@@ -1,0 +1,205 @@
+{
+  "id": "2027-01-01",
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-01-01"
+  },
+  "publishedAt": "2026-12-31T22:53:44.551Z",
+  "quiet": false,
+  "summary": "새해 첫날도 패치부터. IT 헬프데스크 도구(HaloPSA·GLPI)가 실제 공격받아 CISA KEV에 올랐어.",
+  "top3": [
+    {
+      "category": "security",
+      "name": "IT 헬프데스크 도구 실제 악용: HaloPSA·GLPI (CISA KEV)",
+      "line": "헬프데스크·자산 관리 서버 실제 공격, 버전 올리고 외부 차단"
+    }
+  ],
+  "sections": {
+    "model": [],
+    "skills": [],
+    "agent": [],
+    "browser": [],
+    "dev": [],
+    "knowledge": [],
+    "work": [],
+    "data": [],
+    "infra": [],
+    "semi": [],
+    "security": [
+      {
+        "name": "IT 헬프데스크 도구 실제 악용: HaloPSA·GLPI (CISA KEV)",
+        "org": "Halo Service Solutions · GLPI",
+        "date": "12/29~31",
+        "what": "IT 요청·자산 관리 도구 두 개가 연달아 CISA KEV에 등재. HaloPSA(CVE-2026-160777, CVSS 9.8): /api/Tickets로 로그인 없이 인증 우회, 공개 공격 코드(Halo2Shell) 있음, 자체 설치형 공격 확인 → stable 2.250.115·beta 2.264.9로 수정(12/31 등재). GLPI: GenericObject 플러그인 코드 주입(CVE-2026-52728, 8.9, 다른 권한 문제와 엮여 로그인 없이 코드 실행)과 2020년 파일 노출(CVE-2020-15175) → 플러그인 2.14.16·GLPI 최신 지원 버전 권장(12/29 등재)",
+        "signals": [
+          "CISA KEV 12/29(GLPI)·12/31(HaloPSA)",
+          "Halo 벤더 악용 확인",
+          "The Hacker News·BleepingComputer·SecurityOnline 등 보도"
+        ],
+        "idea": "사내 헬프데스크·자산 관리 도구(GLPI 등) 버전 점검, 외부 노출 차단",
+        "build": null,
+        "links": [
+          "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+          "https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks",
+          "https://securityonline.info/cisa-kev-flaws-glpi-carel-boss/"
+        ],
+        "scene": {
+          "actors": [
+            {
+              "icon": "hacker",
+              "name": "공격자"
+            },
+            {
+              "icon": "server",
+              "name": "헬프데스크"
+            },
+            {
+              "icon": "db",
+              "name": "자산·계정 정보"
+            }
+          ],
+          "tabs": [
+            {
+              "name": "그냥 두면",
+              "steps": [
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "티켓 API 요청",
+                  "text": "로그인 없이 요청 접수 기능의 구멍으로 들어가"
+                },
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "코드 실행",
+                  "text": "헬프데스크 서버에서 공격자 코드가 돌아가",
+                  "tone": "bad"
+                },
+                {
+                  "from": 1,
+                  "to": 2,
+                  "label": "정보 탈취",
+                  "text": "서버·PC 목록, 계정·비밀번호 메모까지 털릴 수 있어",
+                  "tone": "bad"
+                }
+              ]
+            },
+            {
+              "name": "막으면",
+              "steps": [
+                {
+                  "from": 1,
+                  "to": 1,
+                  "label": "버전 올림",
+                  "text": "HaloPSA 2.250.115, GLPI 플러그인 2.14.16 이상으로",
+                  "tone": "good"
+                },
+                {
+                  "from": 0,
+                  "to": 1,
+                  "label": "외부 차단",
+                  "text": "헬프데스크는 사내망에서만 열리게 막아 둬",
+                  "tone": "good"
+                }
+              ]
+            }
+          ]
+        },
+        "detail": {
+          "oneLine": "직원들이 IT 요청을 올리고 회사 PC·서버 목록을 관리하는 헬프데스크 도구 두 개(HaloPSA, GLPI)가 실제로 공격받고 있어. 버전부터 올려.",
+          "explain": [
+            "회사 IT팀은 'PC가 안 켜져요' 같은 요청을 받는 헬프데스크와, 어떤 서버·PC·소프트웨어가 어디 있는지 적어 두는 자산 관리 도구를 써. 오픈소스 GLPI는 국내외 기업·공공기관에서 많이 쓰고, HaloPSA는 IT 서비스 업체·기업 IT팀이 쓰는 상용 도구야. 이런 도구엔 회사 전산 지도와 계정 정보, 때로는 비밀번호 메모까지 들어 있어서 털리면 피해가 커.",
+            "12/31 CISA는 HaloPSA의 CVE-2026-160777(CVSS 9.8)을 KEV(실제 공격에 쓰이는 취약점 목록)에 올렸어. 요청 접수 기능(/api/Tickets)에서 로그인 확인을 우회할 수 있고, 'Halo2Shell'이라는 공격 코드가 공개돼 있어. Halo는 자체 설치형 서버가 공격받은 걸 확인했고, 한때는 '고친 버전이 나올 때까지 서버를 오프라인으로 내리라'고까지 했어. 지금은 stable 2.250.115, beta 2.264.9로 고쳐졌어. Halo가 운영하는 클라우드형은 이미 패치됐대.",
+            "이틀 앞선 12/29엔 GLPI 취약점 두 개가 KEV에 올랐어. 하나는 GenericObject 플러그인의 코드 주입(CVE-2026-52728, 8.9)인데, 다른 권한 문제와 엮여서 로그인 없이 서버 코드를 실행하는 데 쓰였대. 다른 하나는 2020년에 이미 고쳐진 파일 노출(CVE-2020-15175)인데, 아직 업데이트 안 한 오래된 GLPI가 공격받고 있다는 뜻이야. 비유하면 6년 전에 고장 신고된 뒷문을 아직 안 고친 집들이 털리는 셈이야.",
+            "의미는 IT 관리 도구가 '회사 전체로 가는 지름길'이라 공격자들이 집중적으로 노린다는 거야. 패치는 물론, 이런 도구를 인터넷에 열어 두지 않는 게 기본이야."
+          ],
+          "summary": [
+            "HaloPSA CVE-2026-160777(9.8): /api/Tickets 인증 우회, 공개 공격 코드, 자체 설치형 공격 확인 → 2.250.115(stable)·2.264.9(beta) 수정, 12/31 KEV",
+            "HaloPSA 임시 조치(패치 전): WAF로 /api/tickets·/api/kbarticle/vote POST 차단 또는 오프라인",
+            "GLPI CVE-2026-52728(8.9): GenericObject 플러그인 코드 주입, 로그인 없이 코드 실행 체인 → 플러그인 2.14.16 권장, 12/29 KEV",
+            "GLPI CVE-2020-15175(7.4): 2020년 수정(9.5.2)된 파일 노출이 아직 악용 중",
+            "연방기관 마감: GLPI 1/1, HaloPSA는 1월 초"
+          ],
+          "why": "IT 관리 도구 두 개가 사흘 사이 연달아 KEV에 오르고, HaloPSA는 공개 공격 코드까지 나와서 The Hacker News·BleepingComputer·SecurityOnline 등이 다뤘어.",
+          "forUs": "사내 헬프데스크·자산 관리를 GLPI로 한다면 꼭 확인해. 사내 시스템이라 '안에만 있으니 괜찮다'고 버전 관리를 미루기 쉬운데, 이번 GLPI 2020년 취약점 악용이 딱 그런 경우야. 직접 만든 사내 헬프데스크가 있다면 '로그인 없이 열리는 API'가 없는지 점검할 계기로도 좋아.",
+          "glossary": [
+            {
+              "term": "헬프데스크 / ITSM",
+              "meaning": "IT 요청 접수·처리와 IT 서비스를 관리하는 시스템"
+            },
+            {
+              "term": "PSA",
+              "meaning": "IT 서비스 업체용 업무 관리 도구(요청·계약·청구 등). HaloPSA가 여기 속함"
+            },
+            {
+              "term": "GLPI",
+              "meaning": "IT 자산·헬프데스크를 관리하는 오픈소스 프로그램"
+            },
+            {
+              "term": "WAF",
+              "meaning": "웹 요청을 검사해 위험한 요청을 막는 웹 방화벽"
+            }
+          ],
+          "numbers": [
+            {
+              "label": "HaloPSA CVSS",
+              "value": "9.8 (인증 불필요)"
+            },
+            {
+              "label": "HaloPSA 고친 버전",
+              "value": "2.250.115 (stable)"
+            },
+            {
+              "label": "GLPI 플러그인 권장",
+              "value": "2.14.16 이상"
+            }
+          ],
+          "howTo": [
+            "해당 여부 확인: GLPI는 관리 화면 '설정 → 일반 → 시스템'에서 GLPI 버전, '설정 → 플러그인'에서 GenericObject 버전 확인. HaloPSA는 관리 화면 정보에서 빌드 확인",
+            "고친 버전 적용: HaloPSA stable 2.250.115 / beta 2.264.9 이상. GLPI GenericObject 플러그인 2.14.16 이상(안 쓰면 비활성화·삭제), GLPI 본체는 현재 지원되는 최신 버전으로(최소 9.5.2 이상)",
+            "임시 조치: 인터넷에서 헬프데스크 접근 차단(사내망·VPN만). HaloPSA는 패치 전 WAF로 /api/tickets·/api/kbarticle/vote POST 차단",
+            "침해 흔적 점검: 12월 중순 이후 웹 로그에서 해당 API로의 비정상 POST, 새 관리자 계정, 웹 폴더의 낯선 PHP·스크립트 파일 확인. GLPI의 files/ 폴더가 웹에서 직접 열리는지도 확인",
+            "의심되면 헬프데스크에 저장된 계정·API 키·연동(LDAP·메일) 비밀번호 교체"
+          ],
+          "caveats": [
+            "원문 미확인(네트워크 차단): 이 세션에서 CISA·벤더 원문 사이트 접속이 막혀서, 여러 매체의 검색 결과로 교차 확인한 내용만 씀",
+            "GLPI GenericObject 고친 버전이 매체마다 다름(2.14.15 vs 2.14.16). 2.14.15에도 추가 결함 보도가 있어 2.14.16 권장",
+            "GLPI 건은 12/29 등재라 기간(1/1) 전이지만, HaloPSA와 같은 종류라 함께 넣음"
+          ],
+          "sources": [
+            {
+              "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+              "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+              "site": "The Hacker News"
+            },
+            {
+              "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+              "url": "https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks",
+              "site": "BleepingComputer"
+            },
+            {
+              "title": "CVE-2026-160777: HaloPSA and Beta Unauthenticated Authentication Bypass via Slack Import in /API/Tickets",
+              "url": "https://securityonline.info/cve-watchtower/cve-2026-160777/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "CISA Adds 4 Exploited Flaws to KEV: GLPI, CAREL boss",
+              "url": "https://securityonline.info/cisa-kev-flaws-glpi-carel-boss/",
+              "site": "SecurityOnline"
+            },
+            {
+              "title": "GLPI CVE-2026-52728 exploited: fixed version has more holes",
+              "url": "https://cybersixt.com/originals/glpi-generic-object-exploited",
+              "site": "Cybersixt"
+            }
+          ]
+        }
+      }
+    ],
+    "etc": []
+  },
+  "continuing": [],
+  "tryThis": [
+    "사내 GLPI(또는 비슷한 헬프데스크) 버전과 플러그인 목록을 확인하고, 외부에서 접속되는지 한 번 점검해 보기"
+  ]
+}
